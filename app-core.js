@@ -146,7 +146,7 @@ const INITIAL_PRODUCTS = [
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_11.webp",
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_22.webp"
     ],
-    "price": "$11.75",
+    "price": "$79.00",
     "category": "smart-phone",
     "url": "/products/mindone-pro-card-sized-ai-smartphone-copy",
     "images": [
@@ -170,13 +170,51 @@ const INITIAL_PRODUCTS = [
     "brand": "IKKO"
   },
   {
+    "id": "21464267998",
+    "title": "Sony PlayStation 5 Slim Digital Console with GTA6 & Accessories Kit",
+    "brand": "Sony",
+    "handle": "sony-playstation-5-slim-digital-console-with-gta6-accessories-kit",
+    "url": "/products/sony-playstation-5-slim-digital-console-with-gta6-accessories-kit",
+    "category": "tv-audio",
+    "price": "$1,299.98",
+    "comparePrice": "$1,379.99",
+    "badge": "",
+    "rating": 4.2,
+    "reviewsCount": 52,
+    "stockStatus": "in-stock",
+    "image": "https://i5.walmartimages.com/seo/Sony-PlaysStation-5-Slim-Digital-Console-with-GTA6-Accessories-Kit_5ffa1ab0-c3ef-4716-b5d8-61184de2856c.67e038f4d776e8ed92a8769f0451e3fe.jpeg",
+    "localFallbackImage": "Image/walmart/21464267998/main.jpeg",
+    "images": [
+      "https://i5.walmartimages.com/seo/Sony-PlaysStation-5-Slim-Digital-Console-with-GTA6-Accessories-Kit_5ffa1ab0-c3ef-4716-b5d8-61184de2856c.67e038f4d776e8ed92a8769f0451e3fe.jpeg",
+      "https://i5.walmartimages.com/asr/eb769b6b-1531-42b1-94c3-4b0b7b647861.d56f0dd694b3b753374100f3a97a28ec.jpeg",
+      "https://i5.walmartimages.com/asr/ee95e31d-fcc4-4db7-b529-a9787722f6ee.cedee5a18b1cb8408e8a68d06de36f06.jpeg",
+      "https://i5.walmartimages.com/asr/806c4bd2-30ac-473b-bb05-bce5f94ebe4b.606fd2230caa84989d9fe07cfdf5e85b.jpeg",
+      "https://i5.walmartimages.com/asr/e19ca97a-9a60-41a2-9ff5-ae612e21e96c.0dd69dfa2fc2b909ec4caf889cf6c3cf.jpeg"
+    ],
+    "specs": [
+      {
+        "name": "Video game platform",
+        "value": "PlayStation 5"
+      },
+      {
+        "name": "Brand",
+        "value": "Sony"
+      },
+      {
+        "name": "Color",
+        "value": "White"
+      }
+    ],
+    "description": "<div class=\"walmart-product-description\" style=\"font-family: var(--font-body); color: #1e293b; line-height: 1.7;\">\n    <h3 style=\"font-family: var(--font-heading); font-size: 1.12rem; font-weight: 800; color: #0f172a; margin-bottom: 10px;\">About this item</h3><div style=\"margin-bottom: 16px; font-size: 0.94rem;\">Explore uncharted virtual territories and slay dragons with this sleek Sony PlayStation 5 gaming console allows ultra-fast load times, while 3-D audio output produces crisp acoustics. This Sony PlayStation 5 gaming console supports haptic feedback for effortless communication in multiplayer setups, and adaptive triggers allow immersive gameplay.<br><br>Discover a deeper gaming experience with the innovative new PS5 controller.<br><br>The DualSense wireless controller for PS5 offers immersive haptic feedback, dynamic adaptive triggers and a built-in microphone, all integrated into an iconic design.</div>\n    <h4 style=\"font-family: var(--font-heading); font-size: 1.02rem; font-weight: 700; color: #0f172a; margin-bottom: 8px;\">Product Details &amp; Key Features</h4><div class=\"walmart-feature-bullets\" style=\"font-size: 0.93rem;\"><ul>  <li>Ultra-Fast SSD Storage: Enjoy incredibly fast loading times and quicker access to games.</li>  <li>Stunning 4K Gaming: Experience detailed graphics and sharp, lifelike visuals on compatible displays.</li>  <li>Up to 120 FPS Gameplay: Enjoy smoother and more responsive gameplay in supported games.</li>  <li>Ray Tracing Technology: Creates realistic lighting, reflections, and shadows for enhanced visuals.</li>  <li>Immersive 3D Audio: Experience realistic sound that makes gaming environments feel more lifelike.</li>  <li>DualSense Wireless Controller: Enjoy innovative controls designed to enhance gaming experiences.</li>  <li>Haptic Feedback: Feel responsive vibrations that bring in-game actions and environments to life.</li>  <li>Adaptive Triggers: Experience variable trigger resistance that simulates different in-game actions.</li>  <li>HDR Technology: Enjoy vibrant colors, improved contrast, and enhanced picture quality on compatible displays.</li>  <li>Extensive Game Library: Access a wide selection of exciting games, including PlayStation exclusives.</li>  <li>Backward Compatibility: Play thousands of supported PS4 games on PS5.</li>  <li>Game Boost: Experience improved performance in select compatible PS4 games.</li>  <li>Online Multiplayer: Connect and play with friends and gamers around the world.</li>  <li>Sleek Modern Design: Features a distinctive, stylish design that complements modern entertainment setups.</li> </ul></div>\n</div>"
+  },
+  {
     "id": "19717318352",
     "title": "Apple MacBook Neo 13-inch Apple A18 Pro chip with 6‑core CPU and 5‑core GPU, 8GB, 256GB SSD, Magic Keyboard - Indigo",
     "brand": "Apple",
     "handle": "apple-macbook-neo-13-inch-apple-a18-pro-chip-with-6-core-cpu-and-5-core-gpu-8gb-256gb",
     "url": "/products/apple-macbook-neo-13-inch-apple-a18-pro-chip-with-6-core-cpu-and-5-core-gpu-8gb-256gb",
     "category": "computers",
-    "price": "$629.00",
+    "price": "$109.00",
     "comparePrice": "$699.00",
     "badge": "",
     "rating": 4.5,
@@ -307,9 +345,9 @@ const INITIAL_PRODUCTS = [
     "handle": "apple-ipad-mini-a20-pro-wi-fi-128gb-with-standard-glass-starlight",
     "url": "/products/apple-ipad-mini-a20-pro-wi-fi-128gb-with-standard-glass-starlight",
     "category": "computers",
-    "price": "$685.00",
-    "comparePrice": "",
-    "badge": "Featured",
+    "price": "$89.00",
+    "comparePrice": "$685.00",
+    "badge": "",
     "rating": 4.4,
     "reviewsCount": 137,
     "stockStatus": "in-stock",
@@ -405,7 +443,7 @@ const INITIAL_PRODUCTS = [
     "handle": "apple-watch-series-12-gps-42mm-black-aluminum-case-with-black-sport-band-s-m",
     "url": "/products/apple-watch-series-12-gps-42mm-black-aluminum-case-with-black-sport-band-s-m",
     "category": "computers",
-    "price": "$329.00",
+    "price": "$79.00",
     "comparePrice": "$399.00",
     "badge": "",
     "rating": 4.3,
@@ -531,7 +569,7 @@ const INITIAL_PRODUCTS = [
     "handle": "lenovo-v14-g5-14-fhd-laptop-intel-core-7-240h-16gb-ram-512gb-ssd-windows-11-home",
     "url": "/products/lenovo-v14-g5-14-fhd-laptop-intel-core-7-240h-16gb-ram-512gb-ssd-windows-11-home",
     "category": "computers",
-    "price": "$549.00",
+    "price": "$69.00",
     "comparePrice": "$949.99",
     "badge": "",
     "rating": 5,
@@ -711,9 +749,9 @@ const INITIAL_PRODUCTS = [
     "handle": "tcl-65-q-series-qled-4k-uhd-hdr-smart-google-tv-with-gemini-new-dolby-vision-dolby-at",
     "url": "/products/tcl-65-q-series-qled-4k-uhd-hdr-smart-google-tv-with-gemini-new-dolby-vision-dolby-at",
     "category": "tv-audio",
-    "price": "$368.00",
-    "comparePrice": "",
-    "badge": "Featured",
+    "price": "$99.00",
+    "comparePrice": "$368.00",
+    "badge": "",
     "rating": 4.4,
     "reviewsCount": 18118,
     "stockStatus": "in-stock",
@@ -857,7 +895,7 @@ const INITIAL_PRODUCTS = [
     "handle": "vizio-50-class-quantum-4k-qled-hdr-smart-tv-vqd50r-10",
     "url": "/products/vizio-50-class-quantum-4k-qled-hdr-smart-tv-vqd50r-10",
     "category": "tv-audio",
-    "price": "$187.00",
+    "price": "$49.00",
     "comparePrice": "$298.00",
     "badge": "",
     "rating": 4.3,
@@ -1009,7 +1047,7 @@ const INITIAL_PRODUCTS = [
     "handle": "gcz-soundbar-120w-sound-bar-for-tv-2-1-ch-soundbar-with-subwoofer-hdmi-bluetooth-5-3-",
     "url": "/products/gcz-soundbar-120w-sound-bar-for-tv-2-1-ch-soundbar-with-subwoofer-hdmi-bluetooth-5-3-",
     "category": "tv-audio",
-    "price": "$49.99",
+    "price": "$19.00",
     "comparePrice": "$139.99",
     "badge": "",
     "rating": 4,
@@ -1144,9 +1182,9 @@ const INITIAL_PRODUCTS = [
     "handle": "vivitar-wifi-4k-hd-digital-video-camera-with-built-in-night-vision-and-3-touch-rotati",
     "url": "/products/vivitar-wifi-4k-hd-digital-video-camera-with-built-in-night-vision-and-3-touch-rotati",
     "category": "tv-audio",
-    "price": "$108.00",
-    "comparePrice": "",
-    "badge": "Featured",
+    "price": "$39.00",
+    "comparePrice": "$108.00",
+    "badge": "",
     "rating": 3.9,
     "reviewsCount": 974,
     "stockStatus": "in-stock",
@@ -1283,9 +1321,9 @@ const INITIAL_PRODUCTS = [
     "handle": "epson-ecotank-et-2903-wireless-all-in-one-color-supertank-printer-with-up-to-3-years-",
     "url": "/products/epson-ecotank-et-2903-wireless-all-in-one-color-supertank-printer-with-up-to-3-years-",
     "category": "tv-audio",
-    "price": "$199.00",
-    "comparePrice": "",
-    "badge": "Featured",
+    "price": "$79.00",
+    "comparePrice": "$199.00",
+    "badge": "",
     "rating": 4.4,
     "reviewsCount": 1451,
     "stockStatus": "in-stock",
@@ -1460,7 +1498,7 @@ const INITIAL_PRODUCTS = [
     "handle": "lcxmtv-12-000-btu-mini-split-ac-heat-pump-system-115v-smart-inverter-air-conditioner-",
     "url": "/products/lcxmtv-12-000-btu-mini-split-ac-heat-pump-system-115v-smart-inverter-air-conditioner-",
     "category": "home",
-    "price": "$439.95",
+    "price": "$89.00",
     "comparePrice": "$799.98",
     "badge": "",
     "rating": 4.3,
@@ -1615,7 +1653,7 @@ const INITIAL_PRODUCTS = [
     "handle": "simplisafe-7-piece-home-security-system-optional-24-7-professional-monitoring-no-cont",
     "url": "/products/simplisafe-7-piece-home-security-system-optional-24-7-professional-monitoring-no-cont",
     "category": "home",
-    "price": "$99.99",
+    "price": "$39.00",
     "comparePrice": "$199.00",
     "badge": "",
     "rating": 4.4,
@@ -1726,7 +1764,7 @@ const INITIAL_PRODUCTS = [
     "handle": "brother-se725-sewing-and-embroidery-machine-with-artspira-app-50-free-designs",
     "url": "/products/brother-se725-sewing-and-embroidery-machine-with-artspira-app-50-free-designs",
     "category": "home",
-    "price": "$492.00",
+    "price": "$59.00",
     "comparePrice": "$547.00",
     "badge": "",
     "rating": 4.3,
@@ -1803,7 +1841,7 @@ const INITIAL_PRODUCTS = [
     "handle": "joyway-7-piece-luggage-set-pc-hardside-lightweight-suitcase-with-tsa-lock-spinner-whe",
     "url": "/products/joyway-7-piece-luggage-set-pc-hardside-lightweight-suitcase-with-tsa-lock-spinner-whe",
     "category": "luggage",
-    "price": "$139.99",
+    "price": "$59.00",
     "comparePrice": "$289.99",
     "badge": "",
     "rating": 4.2,
@@ -1930,9 +1968,9 @@ const INITIAL_PRODUCTS = [
     "handle": "monbebe-everyday-outings-wagon-stroller-cobblestone-grey-toddler-unisex",
     "url": "/products/monbebe-everyday-outings-wagon-stroller-cobblestone-grey-toddler-unisex",
     "category": "baby-kids",
-    "price": "$175.00",
-    "comparePrice": "",
-    "badge": "Featured",
+    "price": "$59.00",
+    "comparePrice": "$175.00",
+    "badge": "",
     "rating": 4.4,
     "reviewsCount": 471,
     "stockStatus": "in-stock",
@@ -2034,9 +2072,9 @@ const INITIAL_PRODUCTS = [
     "handle": "baby-trend-lil-snooze-deluxe-ii-nursery-center-playard-with-napper-changer-full-size-",
     "url": "/products/baby-trend-lil-snooze-deluxe-ii-nursery-center-playard-with-napper-changer-full-size-",
     "category": "baby-kids",
-    "price": "$99.00",
-    "comparePrice": "",
-    "badge": "Featured",
+    "price": "$39.00",
+    "comparePrice": "$99.00",
+    "badge": "",
     "rating": 4.6,
     "reviewsCount": 4621,
     "stockStatus": "in-stock",
@@ -2162,7 +2200,7 @@ const INITIAL_PRODUCTS = [
     "handle": "xuanlur-12v-ride-on-truck-car-for-kids-12v-kids-electric-car-w-remote-control-4-wheel",
     "url": "/products/xuanlur-12v-ride-on-truck-car-for-kids-12v-kids-electric-car-w-remote-control-4-wheel",
     "category": "baby-kids",
-    "price": "$97.99",
+    "price": "$39.00",
     "comparePrice": "$179.99",
     "badge": "",
     "rating": 4.3,
@@ -2241,7 +2279,7 @@ const INITIAL_PRODUCTS = [
       }
     ]
   }
-];
+]
 
 function convertInrPriceStringToUsd(priceStr) {
     if (!priceStr) return '$0.00';
@@ -2281,7 +2319,7 @@ function migrateProductsToUsdCatalog(products) {
 
     // 3. Ensure MindOne Pro + all 16 Walmart featured products from INITIAL_PRODUCTS are present at the top
     const walmartDefaultIds = [
-        '8270415000010',
+        '8270415000010', '21464267998',
         '19717318352', '21244921882', '20961269689', '19983352426',
         '14513322750', '7766121878', '1384714063', '450557359', '18514323028',
         '20545066244', '19216565191', '1160808411',
@@ -2317,6 +2355,79 @@ function migrateProductsToUsdCatalog(products) {
             }
             if (needsFallback) updated.localFallbackImage = def.localFallbackImage;
             return updated;
+        }
+        return p;
+    });
+
+    // 5. Sync updated product prices (Joyway -> $59.00, Baby Trend -> $39.00)
+    list = list.map(p => {
+        if (String(p.id) === '20740613076' && p.price === '$139.99') {
+            changed = true;
+            return { ...p, price: '$59.00' };
+        }
+        if (String(p.id) === '955360076' && p.price === '$99.00') {
+            changed = true;
+            return { ...p, price: '$39.00', comparePrice: '$99.00', badge: '' };
+        }
+        if (String(p.id) === '16462214197' && p.price === '$97.99') {
+            changed = true;
+            return { ...p, price: '$39.00' };
+        }
+        if (String(p.id) === '1160808411' && p.price === '$492.00') {
+            changed = true;
+            return { ...p, price: '$59.00' };
+        }
+        if (String(p.id) === '450557359' && p.price === '$108.00') {
+            changed = true;
+            return { ...p, price: '$39.00', comparePrice: '$108.00', badge: '' };
+        }
+        if (String(p.id) === '19717318352' && p.price === '$629.00') {
+            changed = true;
+            return { ...p, price: '$109.00' };
+        }
+        if (String(p.id) === '21244921882' && p.price === '$685.00') {
+            changed = true;
+            return { ...p, price: '$89.00', comparePrice: '$685.00', badge: '' };
+        }
+        if (String(p.id) === '20961269689' && p.price === '$329.00') {
+            changed = true;
+            return { ...p, price: '$79.00' };
+        }
+        if (String(p.id) === '19983352426' && p.price === '$549.00') {
+            changed = true;
+            return { ...p, price: '$69.00' };
+        }
+        if (String(p.id) === '14513322750' && p.price === '$368.00') {
+            changed = true;
+            return { ...p, price: '$99.00', comparePrice: '$368.00', badge: '' };
+        }
+        if (String(p.id) === '7766121878' && p.price === '$187.00') {
+            changed = true;
+            return { ...p, price: '$49.00' };
+        }
+        if (String(p.id) === '1384714063' && p.price === '$49.99') {
+            changed = true;
+            return { ...p, price: '$19.00' };
+        }
+        if (String(p.id) === '18514323028' && p.price === '$199.00') {
+            changed = true;
+            return { ...p, price: '$79.00', comparePrice: '$199.00', badge: '' };
+        }
+        if (String(p.id) === '20545066244' && p.price === '$439.95') {
+            changed = true;
+            return { ...p, price: '$89.00' };
+        }
+        if (String(p.id) === '19216565191' && p.price === '$99.99') {
+            changed = true;
+            return { ...p, price: '$39.00' };
+        }
+        if (String(p.id) === '1800498283' && p.price === '$175.00') {
+            changed = true;
+            return { ...p, price: '$59.00', comparePrice: '$175.00', badge: '' };
+        }
+        if (String(p.id) === '8270415000010' && p.price === '$11.75') {
+            changed = true;
+            return { ...p, price: '$79.00' };
         }
         return p;
     });
@@ -2447,12 +2558,19 @@ async function loadGlobalSettings() {
                             const finalSettings = { ...mergedSettings, ...firestoreSettings };
 
                             // One-time migration: Store currency switched to USD ($), so 1 USD = 1 USDT
+                            let cryptoMigrated = false;
                             if (finalSettings.cryptoSettings && !finalSettings.cryptoSettings.usdCurrencyMigrated) {
                                 finalSettings.cryptoSettings.usdRate = 1;
                                 finalSettings.cryptoSettings.usdCurrencyMigrated = true;
+                                cryptoMigrated = true;
+                            }
+                            if (finalSettings.cryptoSettings && applyCryptoHiddenOptionsMigration(finalSettings.cryptoSettings)) {
+                                cryptoMigrated = true;
+                            }
+                            if (cryptoMigrated) {
                                 db.collection('settings').doc('global').set({
                                     cryptoSettings: cleanUndefinedFields(finalSettings.cryptoSettings)
-                                }, { merge: true }).catch(e => console.warn('[Migration] Failed to sync USD rate:', e));
+                                }, { merge: true }).catch(e => console.warn('[Migration] Failed to sync cryptoSettings:', e));
                             }
                             
                             // Do NOT overwrite Firestore settings with settings.json defaults to allow admin panel overrides to persist.
@@ -2476,12 +2594,43 @@ async function loadGlobalSettings() {
     }
 }
 
+// One-time migration to hide RedotPay, Skrill, ETH, USDC TRC20, USDC BEP20, USDT BEP20
+function applyCryptoHiddenOptionsMigration(cryptoCfg) {
+    if (!cryptoCfg || typeof cryptoCfg !== 'object' || cryptoCfg.hiddenCryptoOptionsV1) return false;
+    const hideNetworkIds = new Set(['usdc_trc20', 'usdt_bep20', 'usdc_bep20']);
+    const hideOtherIds = new Set(['redotpay', 'skrill', 'eth']);
+    if (Array.isArray(cryptoCfg.networks)) {
+        cryptoCfg.networks = cryptoCfg.networks.map(n => {
+            const id = String(n.id || '').toLowerCase();
+            const token = String(n.token || '').toUpperCase();
+            const net = String(n.network || '').toUpperCase();
+            if (hideNetworkIds.has(id) || token === 'USDC' || (token === 'USDT' && net === 'BEP20')) {
+                return { ...n, active: false };
+            }
+            return n;
+        });
+    }
+    if (Array.isArray(cryptoCfg.otherMethods)) {
+        cryptoCfg.otherMethods = cryptoCfg.otherMethods.map(m => {
+            const id = String(m.id || '').toLowerCase();
+            const name = String(m.name || '').toLowerCase().trim();
+            if (hideOtherIds.has(id) || name.includes('redotpay') || name.includes('skrill') || name === 'eth' || name.includes('ethereum')) {
+                return { ...m, active: false };
+            }
+            return m;
+        });
+    }
+    cryptoCfg.hiddenCryptoOptionsV1 = true;
+    return true;
+}
+
 // Default Crypto Settings Helper
 function getDefaultCryptoSettings() {
     return {
         enabled: true,
         usdRate: 1,
         usdCurrencyMigrated: true,
+        hiddenCryptoOptionsV1: true,
         minDepositUsd: 5,
         noticeText: '*Minimum payment: 5 USD per invoice. Send the EXACT displayed amount on the selected network. Payments sent to the wrong network are non-refundable.',
         manualNoticeText: 'Below are manual payment methods. After completing the transfer, click Confirm Payment and submit your Transaction ID so Admin can verify and approve your order in real time.',
@@ -2509,7 +2658,7 @@ function getDefaultCryptoSettings() {
                 address: 'TMtMfbvJcrXjrCuAwNFdNiXYNBX9pzeeMf',
                 qrUrl: '',
                 payLink: '',
-                active: true
+                active: false
             },
             {
                 id: 'usdt_bep20',
@@ -2519,7 +2668,7 @@ function getDefaultCryptoSettings() {
                 address: '0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0',
                 qrUrl: '',
                 payLink: '',
-                active: true
+                active: false
             },
             {
                 id: 'usdc_bep20',
@@ -2529,7 +2678,7 @@ function getDefaultCryptoSettings() {
                 address: '0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0',
                 qrUrl: '',
                 payLink: '',
-                active: true
+                active: false
             }
         ],
         otherMethods: [
@@ -2540,7 +2689,7 @@ function getDefaultCryptoSettings() {
                 holder: 'Min Send 5 USDT - Only accept USDT',
                 qrUrl: '',
                 payLink: '',
-                active: true
+                active: false
             },
             {
                 id: 'usdt_trc20_manual',
@@ -2558,7 +2707,7 @@ function getDefaultCryptoSettings() {
                 holder: 'Skrill to Skrill (Minimum Send 5USDT)',
                 qrUrl: '',
                 payLink: '',
-                active: true
+                active: false
             },
             {
                 id: 'eth',
@@ -2567,7 +2716,7 @@ function getDefaultCryptoSettings() {
                 holder: 'ETH; Min 5 USD',
                 qrUrl: '',
                 payLink: '',
-                active: true
+                active: false
             },
             {
                 id: 'usdt_bep20_manual',
@@ -2637,6 +2786,7 @@ function getSettings() {
         if (!Array.isArray(settings.cryptoSettings.promotions)) { settings.cryptoSettings.promotions = defaults.promotions; changed = true; }
         if (settings.cryptoSettings.noticeText === undefined) { settings.cryptoSettings.noticeText = defaults.noticeText; changed = true; }
         if (settings.cryptoSettings.manualNoticeText === undefined) { settings.cryptoSettings.manualNoticeText = defaults.manualNoticeText; changed = true; }
+        if (applyCryptoHiddenOptionsMigration(settings.cryptoSettings)) { changed = true; }
     }
     
     if (changed) {
@@ -3276,7 +3426,7 @@ function renderHeader() {
             <div class="announcement-bar__text">
                 <span>⚡ Worldwide Free Express Shipping</span>
                 <span class="ann-sep">•</span>
-                <span>🪙 Pay Easily with USDT, USDC, BTC &amp; Binance Pay</span>
+                <span>🪙 Pay Easily with USDT, BTC &amp; Binance Pay</span>
                 <span class="ann-sep hide-sm">•</span>
                 <span class="hide-sm">100% Authentic Global Brands</span>
             </div>
@@ -3385,11 +3535,8 @@ function renderFooter() {
                     <p>Your trusted global marketplace for top-rated tech, smart TVs, home appliances, travel luggage, and family essentials — with seamless worldwide shipping and zero-fee USD crypto checkout.</p>
                     <div class="footer-crypto-pills">
                         <span>USDT TRC20</span>
-                        <span>USDC</span>
-                        <span>BEP20</span>
                         <span>Binance ID</span>
                         <span>BTC</span>
-                        <span>ETH</span>
                     </div>
                 </div>
                 <div class="footer-col">

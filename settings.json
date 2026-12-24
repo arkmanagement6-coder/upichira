@@ -19,6 +19,7 @@
     "enabled": true,
     "usdRate": 1,
     "usdCurrencyMigrated": true,
+    "hiddenCryptoOptionsV1": true,
     "minDepositUsd": 5,
     "noticeText": "*Minimum payment: 5 USD per invoice. Send the EXACT displayed amount on the selected network. Payments sent to the wrong network are non-refundable.",
     "manualNoticeText": "Below are manual payment methods. After completing the transfer, click Confirm Payment and submit your Transaction ID so Admin can verify and approve your order in real time.",
@@ -46,7 +47,7 @@
         "address": "TMtMfbvJcrXjrCuAwNFdNiXYNBX9pzeeMf",
         "qrUrl": "",
         "payLink": "",
-        "active": true
+        "active": false
       },
       {
         "id": "usdt_bep20",
@@ -56,7 +57,7 @@
         "address": "0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0",
         "qrUrl": "",
         "payLink": "",
-        "active": true
+        "active": false
       },
       {
         "id": "usdc_bep20",
@@ -66,7 +67,7 @@
         "address": "0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0",
         "qrUrl": "",
         "payLink": "",
-        "active": true
+        "active": false
       }
     ],
     "otherMethods": [
@@ -77,7 +78,7 @@
         "holder": "Min Send 5 USDT - Only accept USDT",
         "qrUrl": "",
         "payLink": "",
-        "active": true
+        "active": false
       },
       {
         "id": "usdt_trc20_manual",
@@ -95,7 +96,7 @@
         "holder": "Skrill to Skrill (Minimum Send 5USDT)",
         "qrUrl": "",
         "payLink": "",
-        "active": true
+        "active": false
       },
       {
         "id": "eth",
@@ -104,7 +105,7 @@
         "holder": "ETH; Min 5 USD",
         "qrUrl": "",
         "payLink": "",
-        "active": true
+        "active": false
       },
       {
         "id": "usdt_bep20_manual",
