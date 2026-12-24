@@ -3,9 +3,712 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payments | IKKO DIGITAL</title>
+    <title>Secure Crypto Checkout | IKKO DIGITAL</title>
     <link rel="stylesheet" href="style.css?v=2.7">
-    <!-- Firebase SDKs for fast parallel loading and caching -->
+    <style>
+        html, body {
+            background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);
+            color: #0f172a;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        .premium-checkout-wrap {
+            max-width: 1160px;
+            width: 100%;
+            margin: 24px auto 70px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            font-family: 'Inter', var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Top Header & Stepper */
+        .chk-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .chk-page-heading {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .chk-page-heading h1 {
+            margin: 0;
+            font-family: var(--font-heading);
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+        .chk-secure-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .chk-stepper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+        .chk-step-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .chk-step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #64748b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        .chk-step-item.active {
+            color: #0f172a;
+            font-weight: 700;
+        }
+        .chk-step-item.active .chk-step-circle {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+        }
+        .chk-step-item.completed {
+            color: #059669;
+        }
+        .chk-step-item.completed .chk-step-circle {
+            background: #d1fae5;
+            color: #059669;
+        }
+        .chk-step-divider {
+            flex: 1;
+            max-width: 110px;
+            height: 2px;
+            background: #e2e8f0;
+            margin: 0 16px;
+            border-radius: 2px;
+        }
+        .chk-step-divider.filled {
+            background: #10b981;
+        }
+
+        /* 2-Column Main Grid */
+        .chk-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+            gap: 24px;
+            align-items: start;
+        }
+        .chk-grid > * {
+            min-width: 0;
+        }
+
+        /* Cards */
+        .chk-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.045);
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+        .chk-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .chk-card-title {
+            margin: 0;
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .chk-title-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: #ecfdf5;
+            color: #059669;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Form Styling (Step 1) */
+        .chk-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .chk-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .chk-field.full {
+            grid-column: 1 / -1;
+        }
+        .chk-field label {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #334155;
+        }
+        .chk-field input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.94rem;
+            color: #0f172a;
+            background: #f8fafc;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.18s ease;
+        }
+        .chk-field input:focus {
+            background: #ffffff;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3.5px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Promo Crypto Hero Banner (Step 2) */
+        .crypto-promo-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #064e3b 55%, #047857 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 26px rgba(6, 78, 59, 0.22);
+        }
+        .crypto-promo-hero::after {
+            content: '';
+            position: absolute;
+            right: -30px;
+            top: -40px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .crypto-promo-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            flex: 1;
+        }
+        .crypto-promo-badge-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #34d399;
+            flex-shrink: 0;
+        }
+        .crypto-promo-text h3 {
+            margin: 0 0 4px 0;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .crypto-promo-text p {
+            margin: 0;
+            font-size: 0.82rem;
+            color: #d1fae5;
+            line-height: 1.4;
+        }
+        .crypto-promo-chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .crypto-promo-chip {
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* Address Mini-Strip on Step 2 */
+        .address-preview-bar {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 13px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .address-preview-info {
+            font-size: 0.85rem;
+            color: #334155;
+            line-height: 1.45;
+            min-width: 0;
+        }
+        .address-preview-info strong {
+            color: #0f172a;
+        }
+        .btn-edit-addr-pill {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+        .btn-edit-addr-pill:hover {
+            border-color: #10b981;
+            color: #059669;
+        }
+
+        /* Crypto Method Cards */
+        .crypto-options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .crypto-method-option {
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px 18px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .crypto-method-option:hover {
+            border-color: #94a3b8;
+            background: #f8fafc;
+        }
+        .crypto-method-option.active {
+            border-color: #10b981;
+            background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+        }
+        .cmo-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .cmo-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .cmo-radio {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+        .crypto-method-option.active .cmo-radio {
+            border-color: #10b981;
+            background: #10b981;
+        }
+        .crypto-method-option.active .cmo-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffffff;
+        }
+        .cmo-coin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+        .cmo-title-wrap {
+            min-width: 0;
+        }
+        .cmo-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #0f172a;
+            display: block;
+        }
+        .cmo-sub {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 2px;
+            display: block;
+        }
+        .cmo-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .cmo-badge.emerald {
+            background: #059669;
+            color: #ffffff;
+        }
+        .cmo-badge.indigo {
+            background: #eef2ff;
+            color: #4f46e5;
+            border: 1px solid #c7d2fe;
+        }
+        .cmo-pills-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #e2e8f0;
+        }
+        .coin-mini-pill {
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: #334155;
+            background: #f1f5f9;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+        .crypto-method-option.active .coin-mini-pill {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        /* Primary CTA Buttons */
+        .btn-crypto-cta {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 1.02rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+            transition: all 0.18s ease;
+            box-sizing: border-box;
+        }
+        .btn-crypto-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(16, 185, 129, 0.38);
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+        .btn-crypto-cta:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Order Summary Sidebar */
+        .chk-sidebar {
+            position: sticky;
+            top: 90px;
+        }
+        .summary-items-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .summary-item-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .summary-item-row:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .summary-item-img {
+            width: 58px;
+            height: 58px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            flex-shrink: 0;
+        }
+        .summary-item-meta {
+            flex: 1;
+            min-width: 0;
+        }
+        .summary-item-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #0f172a;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.35;
+        }
+        .summary-item-qty {
+            font-size: 0.76rem;
+            color: #64748b;
+            margin-top: 3px;
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        .summary-item-price {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: #0f172a;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .price-breakdown-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .pb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            color: #475569;
+            margin-bottom: 10px;
+        }
+        .pb-row.savings {
+            color: #059669;
+            font-weight: 700;
+        }
+        .pb-row.total {
+            margin-top: 12px;
+            padding-top: 12px;
+            margin-bottom: 0;
+            border-top: 1.5px dashed #cbd5e1;
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .pb-usdt-sub {
+            text-align: right;
+            font-size: 0.78rem;
+            color: #059669;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .chk-trust-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .chk-trust-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 6px;
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #475569;
+            line-height: 1.3;
+        }
+        .chk-trust-item span {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        /* Mobile Sticky Bottom Bar */
+        .mobile-crypto-sticky {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
+            padding: 10px 14px;
+            z-index: 1000;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-sizing: border-box;
+        }
+        .mcs-total-col {
+            display: flex;
+            flex-direction: column;
+        }
+        .mcs-label {
+            font-size: 0.72rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .mcs-price {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+        .mcs-btn {
+            flex: 1;
+            max-width: 240px;
+            padding: 12px 16px;
+            font-size: 0.92rem;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .chk-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
+            }
+            .chk-sidebar {
+                position: static;
+            }
+        }
+        @media (max-width: 640px) {
+            .premium-checkout-wrap {
+                padding: 0 12px;
+                margin: 14px auto 95px auto;
+            }
+            .chk-page-heading h1 {
+                font-size: 1.3rem;
+            }
+            .chk-stepper {
+                padding: 12px 12px;
+                margin-bottom: 16px;
+            }
+            .chk-step-item {
+                font-size: 0.8rem;
+                gap: 7px;
+            }
+            .chk-step-circle {
+                width: 26px;
+                height: 26px;
+                font-size: 0.78rem;
+            }
+            .chk-step-divider {
+                margin: 0 8px;
+                max-width: 45px;
+            }
+            .chk-card {
+                padding: 18px 15px;
+                border-radius: 14px;
+                margin-bottom: 14px;
+            }
+            .chk-form-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 12px;
+            }
+            .chk-field input {
+                font-size: 16px; /* Prevents iOS auto-zoom */
+                padding: 11px 12px;
+            }
+            .crypto-promo-hero {
+                padding: 16px 14px;
+            }
+            .crypto-promo-badge-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            .crypto-method-option {
+                padding: 14px 12px;
+            }
+            .cmo-coin-avatar {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+            }
+            .cmo-title {
+                font-size: 0.9rem;
+            }
+            .cmo-sub {
+                font-size: 0.75rem;
+            }
+            .desktop-pay-wrap {
+                display: none;
+            }
+        }
+    </style>
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <!-- Meta Pixel Code -->
@@ -24,342 +727,327 @@
     <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=1039324625032380&ev=PageView&noscript=1"
     /></noscript>
-    <!-- End Meta Pixel Code -->
 </head>
 <body>
 
-    <!-- Header will be rendered here by app-core.js?v=20.0 -->
     <div id="header-placeholder"></div>
 
-    <main class="checkout-container">
-        
-        <!-- Progress Stepper Tracker -->
-        <div class="checkout-progress-wrapper">
-            <div class="progress-bar-container">
-                <div class="progress-step active" id="step-indicator-address">
-                    <span class="step-icon">1</span>
-                    <span class="step-label">Address Details</span>
-                </div>
-                <div class="progress-line" id="line-1"></div>
-                <div class="progress-step" id="step-indicator-payment">
-                    <span class="step-icon">2</span>
-                    <span class="step-label">Payment & Summary</span>
-                </div>
+    <main class="premium-checkout-wrap">
+        <!-- Header Row -->
+        <div class="chk-header-bar">
+            <div class="chk-page-heading">
+                <h1>Secure Checkout</h1>
+            </div>
+            <div class="chk-secure-pill">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                256-Bit Encrypted Crypto Checkout
             </div>
         </div>
 
-        <div class="checkout-layout-grid">
-            
-            <!-- Wizard Step 1: Address Details Container -->
-            <div class="checkout-main-content" id="wizard-step-address">
-                <div class="checkout-card">
-                    <h2 class="section-title">Shipping & Delivery Details</h2>
-                    <form id="address-form" onsubmit="handleProceedToPayment(event)">
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="cust-name">Full Name *</label>
-                                <input type="text" id="cust-name" placeholder="John Doe" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="cust-phone">Mobile Number *</label>
-                                <input type="tel" id="cust-phone" placeholder="9876543210" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required>
-                            </div>
-                            <div class="form-group full-width">
-                                <label for="cust-address">Delivery Address *</label>
-                                <input type="text" id="cust-address" placeholder="Flat, House no., Building, Company, Apartment" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="cust-city">City *</label>
-                                <input type="text" id="cust-city" placeholder="Mumbai" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="cust-state">State *</label>
-                                <input type="text" id="cust-state" placeholder="Maharashtra" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="cust-pin">PIN Code *</label>
-                                <input type="text" id="cust-pin" placeholder="400001" pattern="[0-9]{6}" title="Please enter a valid 6-digit PIN code" required>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn-primary-action-orange" style="margin-top: 30px; width: 100%;">Proceed to Payment</button>
-                    </form>
-                </div>
+        <!-- Stepper -->
+        <div class="chk-stepper">
+            <div class="chk-step-item active" id="step-indicator-address">
+                <span class="chk-step-circle" id="step-circle-1">1</span>
+                <span>Shipping Details</span>
             </div>
+            <div class="chk-step-divider" id="step-divider-1"></div>
+            <div class="chk-step-item" id="step-indicator-payment">
+                <span class="chk-step-circle" id="step-circle-2">2</span>
+                <span>Crypto Payment</span>
+            </div>
+        </div>
 
-            <!-- Wizard Step 2: Payment Selector & Summary (Matches screenshot layout) -->
-            <div class="checkout-main-content" id="wizard-step-payment" style="display: none;">
-                
-                <!-- Promotional Yellow Banner -->
-                <div class="promo-discount-banner">
-                    <div class="banner-decor left">
-                        <svg viewBox="0 0 100 100" width="36" height="36">
-                            <path d="M20,60 C20,80 80,80 80,60 C80,60 70,65 50,65 C30,65 20,60 20,60 Z" fill="#d35400"/>
-                            <path d="M25,60 C35,63 65,63 75,60" stroke="#f1c40f" stroke-width="2" fill="none"/>
-                            <path d="M50,25 C55,42 60,47 50,62 C40,47 45,42 50,25 Z" fill="#f1c40f"/>
-                            <path d="M50,33 C52,43 54,46 50,56 C46,43 48,43 50,33 Z" fill="#e74c3c"/>
-                        </svg>
-                    </div>
-                    <div class="banner-message">
-                        Get up to 80% Discount on All UPI Payments
-                    </div>
-                    <div class="banner-decor right">
-                        <svg viewBox="0 0 100 100" width="36" height="36">
-                            <polygon points="50,20 62,35 38,35" fill="#e74c3c"/>
-                            <rect x="43" y="35" width="14" height="28" fill="#3498db"/>
-                            <line x1="50" y1="63" x2="50" y2="78" stroke="#f1c40f" stroke-width="3"/>
-                            <path d="M48,78 L42,86 M52,78 L58,86 M50,78 L50,90" stroke="#e67e22" stroke-width="2"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- Payment Method Selector Card -->
-                <div class="checkout-card" style="margin-top: 20px;">
-                    <h3 class="price-details-title" style="margin-bottom: 15px;">Select Payment App</h3>
-                    <div class="payment-apps-list" style="display: flex; flex-direction: column; gap: 10px;">
-                        
-                        <!-- Paytm Option -->
-                        <div class="payment-app-row-card" id="card-paytm" onclick="selectPaymentMethod('paytm')" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; border: 1.5px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.2s ease;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <input type="radio" name="payment-option" id="radio-paytm" checked style="width: 18px; height: 18px; accent-color: var(--accent);">
-                                <img src="Image/paytm-logo.svg" alt="Paytm" style="height: 20px; width: auto; object-fit: contain;">
-                                <span style="font-weight: 600; font-size: 0.95rem; color: var(--text-main);">Paytm</span>
-                            </div>
-                            <span style="font-size: 0.75rem; background: var(--accent-green); color: white; padding: 2px 6px; border-radius: 3px; font-weight: bold;">⚡ Fast</span>
+        <!-- 2-Column Layout -->
+        <div class="chk-grid">
+            <!-- LEFT COLUMN: Wizard Steps -->
+            <div>
+                <!-- STEP 1: Shipping Details -->
+                <div id="wizard-step-address">
+                    <div class="chk-card">
+                        <div class="chk-card-head">
+                            <h2 class="chk-card-title">
+                                <span class="chk-title-icon">
+                                    <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                </span>
+                                Shipping &amp; Delivery Address
+                            </h2>
+                            <span style="font-size: 0.78rem; color: #059669; font-weight: 700;">Worldwide Free Shipping</span>
                         </div>
 
-                        <!-- PhonePe Option -->
-                        <div class="payment-app-row-card" id="card-phonepe" onclick="selectPaymentMethod('phonepe')" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; border: 1.5px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.2s ease;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <input type="radio" name="payment-option" id="radio-phonepe" style="width: 18px; height: 18px; accent-color: var(--accent);">
-                                <img src="Image/phonepe-logo.svg" alt="PhonePe" style="height: 20px; width: auto; object-fit: contain;">
-                                <span style="font-weight: 600; font-size: 0.95rem; color: var(--text-main);">PhonePe</span>
-                            </div>
-                        </div>
-
-                        <!-- Crypto Payment Option -->
-                        <div class="payment-app-row-card" id="card-crypto" onclick="selectPaymentMethod('crypto')" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border: 1.5px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.2s ease;">
-                            <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
-                                <input type="radio" name="payment-option" id="radio-crypto" style="width: 18px; height: 18px; accent-color: #0fa97b; flex-shrink: 0;">
-                                <span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); color: white; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;">₮</span>
-                                <div style="display: flex; flex-direction: column; min-width: 0;">
-                                    <span style="font-weight: 700; font-size: 0.92rem; color: var(--text-main); line-height: 1.25;">Crypto Payment</span>
-                                    <span id="checkout-crypto-usd-hint" style="font-size: 0.74rem; color: #059669; font-weight: 600; line-height: 1.3;">USDT / USDC / BTC / Binance</span>
+                        <form id="address-form" onsubmit="handleProceedToPayment(event)">
+                            <div class="chk-form-grid">
+                                <div class="chk-field">
+                                    <label for="cust-name">Full Name *</label>
+                                    <input type="text" id="cust-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="cust-phone">Phone / WhatsApp Number *</label>
+                                    <input type="tel" id="cust-phone" placeholder="+1 555 123 4567" required>
+                                </div>
+                                <div class="chk-field full">
+                                    <label for="cust-address">Street Address / Apartment *</label>
+                                    <input type="text" id="cust-address" placeholder="House No., Street, Apartment, Suite" required>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="cust-city">City *</label>
+                                    <input type="text" id="cust-city" placeholder="New York" required>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="cust-state">State / Province *</label>
+                                    <input type="text" id="cust-state" placeholder="NY" required>
+                                </div>
+                                <div class="chk-field full">
+                                    <label for="cust-pin">ZIP / Postal Code *</label>
+                                    <input type="text" id="cust-pin" placeholder="10001" required>
                                 </div>
                             </div>
-                            <span style="font-size: 0.7rem; background: #0fa97b; color: white; padding: 3px 7px; border-radius: 4px; font-weight: 700; flex-shrink: 0; white-space: nowrap;">USDT</span>
-                        </div>
 
+                            <button type="submit" class="btn-crypto-cta" style="margin-top: 22px;">
+                                Continue to Crypto Payment
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                        </form>
                     </div>
                 </div>
 
-                <!-- Price Details Block (Matches screenshot block) -->
-                <div class="checkout-card" style="margin-top: 20px;">
-                    <h3 class="price-details-title">Price Details</h3>
-                    <div class="price-details-rows">
-                        <div class="price-row">
-                            <span class="price-row-label">Delivery Charges</span>
-                            <span class="price-row-value text-green">FREE</span>
+                <!-- STEP 2: Crypto Payment Selection (Crypto Only) -->
+                <div id="wizard-step-payment" style="display: none;">
+                    <!-- Premium Crypto Promo Hero -->
+                    <div class="crypto-promo-hero">
+                        <div class="crypto-promo-left">
+                            <div class="crypto-promo-badge-icon">₮</div>
+                            <div class="crypto-promo-text">
+                                <h3>Instant Global Crypto Checkout</h3>
+                                <p>Zero gateway fees, instant QR invoice &amp; real-time Admin confirmation.</p>
+                            </div>
                         </div>
-                        <div class="price-row total-row" style="margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed var(--border-color); margin-bottom: 20px;">
-                            <span class="price-row-label">Total Amount</span>
-                            <span class="price-row-value" id="price-final-total" style="font-weight: 800; font-size: 1.1rem; color: var(--primary);">$0.00</span>
+                        <div class="crypto-promo-chips">
+                            <span class="crypto-promo-chip">⚡ 0% Extra Fee</span>
+                            <span class="crypto-promo-chip">🚚 Free Shipping</span>
                         </div>
                     </div>
-                    <!-- Desktop checkout action button inside the card -->
-                    <div class="desktop-checkout-action-wrap">
-                        <button class="btn-primary-action-orange" onclick="handleOrangeOrderNowClick()">Pay Now</button>
-                    </div>
-                </div>
 
-                <!-- Inline Edit Address Option -->
-                <div style="text-align: center; margin-top: 15px; display: block;">
-                    <button type="button" class="link-edit-btn" onclick="showWizardStep(1)">✏️ Edit Shipping Address</button>
+                    <!-- Delivery Address Mini Preview -->
+                    <div class="address-preview-bar">
+                        <div class="address-preview-info" id="step2-address-preview">
+                            Delivering to: <strong>Customer</strong>
+                        </div>
+                        <button type="button" class="btn-edit-addr-pill" onclick="showWizardStep(1)">✏️ Edit</button>
+                    </div>
+
+                    <!-- Crypto Payment Method Card -->
+                    <div class="chk-card">
+                        <div class="chk-card-head">
+                            <h2 class="chk-card-title">
+                                <span class="chk-title-icon">₮</span>
+                                Choose Crypto Payment Method
+                            </h2>
+                            <span style="font-size: 0.78rem; color: #059669; font-weight: 700;">1 USD = 1 USDT</span>
+                        </div>
+
+                        <div class="crypto-options-stack">
+                            <!-- Option A: Direct USDT / USDC Invoice -->
+                            <div class="crypto-method-option active" id="card-crypto-direct" onclick="selectCryptoFlow('crypto')">
+                                <div class="cmo-top-row">
+                                    <div class="cmo-left">
+                                        <span class="cmo-radio"></span>
+                                        <span class="cmo-coin-avatar" style="background: linear-gradient(135deg, #10b981, #047857);">₮</span>
+                                        <div class="cmo-title-wrap">
+                                            <span class="cmo-title">USDT / USDC Direct Crypto</span>
+                                            <span class="cmo-sub" id="checkout-crypto-usd-hint">Exact $0.00 USDT • Instant QR &amp; Wallet Address</span>
+                                        </div>
+                                    </div>
+                                    <span class="cmo-badge emerald">⚡ Recommended</span>
+                                </div>
+                                <div class="cmo-pills-row">
+                                    <span class="coin-mini-pill">USDT TRC20</span>
+                                    <span class="coin-mini-pill">USDC TRC20</span>
+                                    <span class="coin-mini-pill">USDT BEP20</span>
+                                    <span class="coin-mini-pill">USDC BEP20</span>
+                                </div>
+                            </div>
+
+                            <!-- Option B: Other Crypto & Wallets -->
+                            <div class="crypto-method-option" id="card-crypto-other" onclick="selectCryptoFlow('other')">
+                                <div class="cmo-top-row">
+                                    <div class="cmo-left">
+                                        <span class="cmo-radio"></span>
+                                        <span class="cmo-coin-avatar" style="background: linear-gradient(135deg, #4f46e5, #2563eb);">₿</span>
+                                        <div class="cmo-title-wrap">
+                                            <span class="cmo-title">Other Crypto &amp; Wallets</span>
+                                            <span class="cmo-sub">Binance ID, RedotPay, Bitcoin, ETH, Skrill &amp; more</span>
+                                        </div>
+                                    </div>
+                                    <span class="cmo-badge indigo">Multi-Wallet</span>
+                                </div>
+                                <div class="cmo-pills-row">
+                                    <span class="coin-mini-pill">Binance ID</span>
+                                    <span class="coin-mini-pill">RedotPay</span>
+                                    <span class="coin-mini-pill">Bitcoin (BTC)</span>
+                                    <span class="coin-mini-pill">Ethereum (ETH)</span>
+                                    <span class="coin-mini-pill">Skrill</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Desktop Pay Now Button -->
+                        <div class="desktop-pay-wrap" style="margin-top: 22px;">
+                            <button type="button" class="btn-crypto-cta" id="desktop-pay-btn" onclick="handleProceedCryptoOrder()">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <span id="desktop-pay-btn-text">Pay with Crypto</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Sidebar Order Summary Block -->
-            <div class="checkout-sidebar-summary">
-                <div class="checkout-card">
-                    <h2 class="section-title">Order Items</h2>
-                    <div class="checkout-summary-list" id="checkout-items-summary">
+            <!-- RIGHT COLUMN: Sticky Order Summary -->
+            <aside class="chk-sidebar">
+                <div class="chk-card">
+                    <div class="chk-card-head" style="margin-bottom: 14px; padding-bottom: 12px;">
+                        <h2 class="chk-card-title" style="font-size: 1.05rem;">
+                            Order Summary
+                        </h2>
+                        <span id="summary-item-count-badge" style="font-size: 0.78rem; font-weight: 700; color: #475569; background: #f1f5f9; padding: 3px 9px; border-radius: 999px;">0 items</span>
+                    </div>
+
+                    <div class="summary-items-stack" id="checkout-items-summary">
                         <!-- Populated dynamically -->
                     </div>
-                </div>
-            </div>
 
+                    <div class="price-breakdown-box">
+                        <div class="pb-row">
+                            <span>Subtotal</span>
+                            <span id="price-subtotal-val">$0.00</span>
+                        </div>
+                        <div class="pb-row savings" id="price-savings-row" style="display: none;">
+                            <span>Instant Discount</span>
+                            <span id="price-savings-val">-$0.00</span>
+                        </div>
+                        <div class="pb-row">
+                            <span>Worldwide Shipping</span>
+                            <span style="color: #059669; font-weight: 800;">FREE</span>
+                        </div>
+                        <div class="pb-row total">
+                            <span>Total Payable</span>
+                            <span id="price-final-total">$0.00</span>
+                        </div>
+                        <div class="pb-usdt-sub" id="price-usdt-equiv">≈ 0.00 USDT</div>
+                    </div>
+
+                    <div class="chk-trust-grid">
+                        <div class="chk-trust-item"><span>🔒</span>Encrypted Payment</div>
+                        <div class="chk-trust-item"><span>⚡</span>Real-Time Approval</div>
+                        <div class="chk-trust-item"><span>🔄</span>7-Day Returns</div>
+                    </div>
+                </div>
+            </aside>
         </div>
     </main>
 
-    <!-- Payment Loading Redirect Overlay -->
-    <div class="verification-modal-overlay" id="payment-loading-overlay" style="display: none;">
-        <div class="verification-modal" style="max-width: 320px; text-align: center; padding: 30px; border-radius: 12px;">
-            <div class="bank-verification-loader">
-                <div class="verification-spinner"></div>
-            </div>
-            <h4 style="margin-top: 20px; font-family: var(--font-heading); font-size: 1.1rem; color: var(--primary); margin-bottom: 5px;">Redirecting to UPI Secure Payment...</h4>
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Please do not refresh or click back.</p>
+    <!-- Mobile Sticky Bottom Checkout Bar (Shown on Step 2 Mobile) -->
+    <div class="mobile-crypto-sticky" id="sticky-bottom-action-bar">
+        <div class="mcs-total-col">
+            <span class="mcs-label">Total Payable</span>
+            <span class="mcs-price" id="sticky-final-price">$0.00</span>
         </div>
-    </div>
-
-    <!-- Sticky Bottom Bar (For Mobile Layout) -->
-    <div class="mobile-sticky-checkout-bar" id="sticky-bottom-action-bar" style="display: none; align-items: center; justify-content: space-between; padding: 10px 15px; gap: 10px; background: white; box-shadow: 0 -3px 15px rgba(0,0,0,0.08); border-top: 1px solid #e2e8f0; position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; box-sizing: border-box;">
-        <!-- Left: Cart Icon Button -->
-        <a href="index.html" class="sticky-cart-icon-btn" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; color: #1a1a1a; text-decoration: none; box-sizing: border-box; flex-shrink: 0;">
-            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" style="display: block;"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-        </a>
-        
-        <!-- Center: Buy with EMI (Not Available) -->
-        <div class="sticky-emi-btn" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 48px; border-radius: 24px; background: #f7fafc; border: 1px solid #edf2f7; color: #718096; text-align: center; cursor: not-allowed; box-sizing: border-box; min-width: 100px;">
-            <span style="font-size: 0.85rem; font-weight: 700; color: #4a5568; line-height: 1.2;">Buy with EMI</span>
-            <span style="font-size: 0.65rem; color: #a0aec0; line-height: 1.2;">Not Available</span>
-        </div>
-        
-        <!-- Right: Buy now at Price -->
-        <button class="btn-orange-submit sticky-buynow-btn" onclick="handleOrangeOrderNowClick()" style="flex: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 48px; border-radius: 24px; border: none; background: linear-gradient(135deg, #ffa800 0%, #ff6f00 100%) !important; color: #1a1a1a !important; cursor: pointer; text-align: center; box-shadow: 0 4px 10px rgba(255, 111, 0, 0.25); box-sizing: border-box; min-width: 120px; padding: 0 !important; margin: 0 !important;">
-            <span style="font-size: 0.95rem; font-weight: 800; color: #1a1a1a !important; line-height: 1.2; display: block;">Buy now</span>
-            <span id="sticky-final-price" style="font-size: 0.75rem; font-weight: 700; color: #1a1a1a !important; opacity: 0.85; line-height: 1.2; display: block;">at $0.00</span>
+        <button type="button" class="btn-crypto-cta mcs-btn" id="mobile-pay-btn" onclick="handleProceedCryptoOrder()">
+            Pay with Crypto →
         </button>
     </div>
 
-    <!-- Footer will be rendered here by app-core.js?v=20.0 -->
     <div id="footer-placeholder"></div>
 
-    <!-- Core Scripts -->
-    <script src="app-core.js?v=33.0"></script>
+    <script src="app-core.js?v=34.0"></script>
     <script>
-        let selectedPaymentMethod = 'paytm'; // 'paytm'
+        let selectedCryptoTab = 'crypto'; // 'crypto' | 'other'
         let currentWizardStep = 1;
 
-        // Form wizard navigation
         function showWizardStep(step) {
             currentWizardStep = step;
             const addressSec = document.getElementById('wizard-step-address');
             const paymentSec = document.getElementById('wizard-step-payment');
             const stickyBar = document.getElementById('sticky-bottom-action-bar');
-            
             const indAddress = document.getElementById('step-indicator-address');
             const indPayment = document.getElementById('step-indicator-payment');
-            
+            const divider = document.getElementById('step-divider-1');
+            const circle1 = document.getElementById('step-circle-1');
+
             if (step === 1) {
                 addressSec.style.display = 'block';
                 paymentSec.style.display = 'none';
-                stickyBar.classList.remove('active-step2');
                 stickyBar.style.display = 'none';
-                
+
                 indAddress.classList.add('active');
                 indAddress.classList.remove('completed');
-                indAddress.querySelector('.step-icon').innerText = '1';
+                circle1.innerText = '1';
                 indPayment.classList.remove('active');
-            } else if (step === 2) {
+                divider.classList.remove('filled');
+            } else {
                 addressSec.style.display = 'none';
                 paymentSec.style.display = 'block';
-                stickyBar.classList.add('active-step2');
-                
-                // Show sticky bottom bar on mobile step 2
-                if (window.innerWidth <= 768) {
-                    stickyBar.style.display = 'flex';
-                } else {
-                    stickyBar.style.display = 'none';
-                }
-                
+                stickyBar.style.display = window.innerWidth <= 640 ? 'flex' : 'none';
+
                 indAddress.classList.remove('active');
                 indAddress.classList.add('completed');
-                indAddress.querySelector('.step-icon').innerHTML = `
-                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                `;
+                circle1.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="3" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
                 indPayment.classList.add('active');
-                
-                // Calculate pricing
-                renderCheckoutSummary();
+                divider.classList.add('filled');
 
-                // Pre-select Crypto by default for USD checkout
-                selectPaymentMethod('crypto');
+                // Update compact address preview
+                const name = document.getElementById('cust-name').value.trim();
+                const phone = document.getElementById('cust-phone').value.trim();
+                const address = document.getElementById('cust-address').value.trim();
+                const city = document.getElementById('cust-city').value.trim();
+                const state = document.getElementById('cust-state').value.trim();
+                const pin = document.getElementById('cust-pin').value.trim();
+                document.getElementById('step2-address-preview').innerHTML = `
+                    <div>Delivering to: <strong>${name}</strong> (${phone})</div>
+                    <div style="font-size:0.8rem; color:#64748b;">${address}, ${city}, ${state} ${pin}</div>
+                `;
+
+                renderCheckoutSummary();
+                selectCryptoFlow(selectedCryptoTab);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
 
         function handleProceedToPayment(e) {
             e.preventDefault();
-            
             const name = document.getElementById('cust-name').value.trim();
             const phone = document.getElementById('cust-phone').value.trim();
             const address = document.getElementById('cust-address').value.trim();
             const city = document.getElementById('cust-city').value.trim();
             const state = document.getElementById('cust-state').value.trim();
             const pin = document.getElementById('cust-pin').value.trim();
-            
+
             if (!name || !phone || !address || !city || !state || !pin) {
                 alert('Please fill out all shipping details.');
                 return;
             }
-            if (phone.length !== 10 || isNaN(phone)) {
-                alert('Please enter a valid 10-digit mobile number.');
+            if (phone.replace(/\D/g, '').length < 7) {
+                alert('Please enter a valid phone number.');
                 return;
             }
-            if (pin.length !== 6 || isNaN(pin)) {
-                alert('Please enter a valid 6-digit PIN code.');
-                return;
-            }
-            
-            // Save customer details to localStorage for future checkout convenience
+
             try {
-                const customerDetails = {
-                    name,
-                    phone,
-                    address,
-                    city,
-                    state,
-                    pin
-                };
-                localStorage.setItem('ikko_customer', JSON.stringify(customerDetails));
-            } catch (e) {
-                console.error("Error saving ikko_customer to localStorage:", e);
-            }
-            
+                localStorage.setItem('ikko_customer', JSON.stringify({ name, phone, address, city, state, pin }));
+            } catch (err) {}
+
             showWizardStep(2);
         }
 
-        // Selection of PhonePe, Paytm, SCAN PAY
-        function selectPaymentMethod(method, autoRedirect = false) {
-            selectedPaymentMethod = method;
-            
-            // Toggle active card styles
-            document.querySelectorAll('.payment-app-row-card').forEach(card => {
-                card.classList.remove('active');
-                card.style.borderColor = 'var(--border-color)';
-                card.style.background = 'rgba(255, 255, 255, 0.02)';
-            });
-            
-            const cardId = 'card-' + method;
-            const selectedCard = document.getElementById(cardId);
-            if (selectedCard) {
-                selectedCard.classList.add('active');
-                selectedCard.style.borderColor = 'var(--accent)';
-                selectedCard.style.background = 'rgba(196, 36, 36, 0.05)';
-            }
-
-            // Sync radio inputs
-            const radioId = 'radio-' + method;
-            const selectedRadio = document.getElementById(radioId);
-            if (selectedRadio) {
-                selectedRadio.checked = true;
-            }
-            
-            // Immediately initiate payment redirection if explicitly clicked by user
-            if (autoRedirect) {
-                setTimeout(() => {
-                    handleOrangeOrderNowClick();
-                }, 250);
-            }
+        function selectCryptoFlow(flow) {
+            selectedCryptoTab = flow;
+            document.getElementById('card-crypto-direct').classList.toggle('active', flow === 'crypto');
+            document.getElementById('card-crypto-other').classList.toggle('active', flow === 'other');
         }
 
-        // Calculate and render original price, discount, and total
         function getOriginalTotal() {
             const cart = getCart();
             return cart.reduce((total, item) => {
-                const originalPriceStr = item.comparePrice || item.price;
-                return total + (parsePrice(originalPriceStr) * item.qty);
+                const orig = parsePrice(item.comparePrice || item.price);
+                return total + (orig * item.qty);
             }, 0);
         }
 
@@ -374,53 +1062,49 @@
                 return;
             }
 
-            // Render summary items
+            const totalItemsCount = cart.reduce((sum, i) => sum + (parseInt(i.qty) || 1), 0);
+            document.getElementById('summary-item-count-badge').innerText = `${totalItemsCount} ${totalItemsCount === 1 ? 'item' : 'items'}`;
+
             summaryContainer.innerHTML = cart.map(item => `
-                <div class="checkout-summary-item">
-                    <img src="${item.image}" alt="${item.title}">
-                    <div class="checkout-summary-item-info">
-                        <span class="checkout-summary-item-title">${item.title}</span>
-                        <span class="checkout-summary-item-qty">Qty: ${item.qty}</span>
+                <div class="summary-item-row">
+                    <img src="${item.image}" alt="${item.title}" class="summary-item-img">
+                    <div class="summary-item-meta">
+                        <div class="summary-item-name">${item.title}</div>
+                        <span class="summary-item-qty">Qty: ${item.qty}</span>
                     </div>
-                    <span class="checkout-summary-item-price">${item.price}</span>
+                    <span class="summary-item-price">${item.price}</span>
                 </div>
             `).join('');
 
             const originalTotal = getOriginalTotal();
             const finalTotal = getCartTotal();
-            const discount = originalTotal - finalTotal;
+            const savings = Math.max(0, originalTotal - finalTotal);
 
-            // Update main details
-            const origEl = document.getElementById('price-original-sum');
-            if (origEl) origEl.innerText = formatPrice(originalTotal);
-            const discEl = document.getElementById('price-discount-sum');
-            if (discEl) discEl.innerText = '-' + formatPrice(discount);
+            document.getElementById('price-subtotal-val').innerText = formatPrice(finalTotal);
+            const savingsRow = document.getElementById('price-savings-row');
+            if (savings > 0.01) {
+                savingsRow.style.display = 'flex';
+                document.getElementById('price-savings-val').innerText = '-' + formatPrice(savings);
+            } else {
+                savingsRow.style.display = 'none';
+            }
+
             document.getElementById('price-final-total').innerText = formatPrice(finalTotal);
+            document.getElementById('sticky-final-price').innerText = formatPrice(finalTotal);
 
-            // Update bottom sticky bar
-            const stickyOrigEl = document.getElementById('sticky-original-price');
-            if (stickyOrigEl) stickyOrigEl.innerText = formatPrice(originalTotal);
-            document.getElementById('sticky-final-price').innerText = 'at ' + formatPrice(finalTotal);
+            const settings = getSettings();
+            const cryptoCfg = settings.cryptoSettings || {};
+            const rate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 1;
+            const usdAmt = (finalTotal / rate).toFixed(2);
 
-            // Update Crypto option visibility & USD estimate
-            try {
-                const settings = getSettings();
-                const cryptoCfg = settings.cryptoSettings || {};
-                const cryptoCard = document.getElementById('card-crypto');
-                if (cryptoCard) {
-                    cryptoCard.style.display = cryptoCfg.enabled === false ? 'none' : 'flex';
-                }
-                const rate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 1;
-                const usdAmt = (finalTotal / rate).toFixed(2);
-                const hintEl = document.getElementById('checkout-crypto-usd-hint');
-                if (hintEl) {
-                    hintEl.innerText = `Exact $${usdAmt} USD / USDT • QR & Wallet`;
-                }
-            } catch (e) {}
+            document.getElementById('price-usdt-equiv').innerText = `≈ ${usdAmt} USDT (1 USD = 1 USDT)`;
+            const hintEl = document.getElementById('checkout-crypto-usd-hint');
+            if (hintEl) hintEl.innerText = `Exact $${usdAmt} USDT • Instant QR & Wallet Address`;
+            const payBtnText = document.getElementById('desktop-pay-btn-text');
+            if (payBtnText) payBtnText.innerText = `Pay $${usdAmt} with Crypto`;
         }
 
-        // Redirect directly to PhonePe Checkout Gateway when customer clicks "Order Now"
-        async function handleOrangeOrderNowClick() {
+        async function handleProceedCryptoOrder() {
             const name = document.getElementById('cust-name').value.trim();
             const phone = document.getElementById('cust-phone').value.trim();
             const address = document.getElementById('cust-address').value.trim();
@@ -429,7 +1113,7 @@
             const pin = document.getElementById('cust-pin').value.trim();
 
             if (!name || !phone || !address || !city || !state || !pin) {
-                alert('Shipping details are incomplete. Please edit address.');
+                alert('Shipping details are incomplete. Please enter your address.');
                 showWizardStep(1);
                 return;
             }
@@ -441,176 +1125,59 @@
                 return;
             }
 
-            const total = getCartTotal();
-            const orderNum = Math.floor(100000 + Math.random() * 900000);
-            const orderId = `IKKO-${orderNum}`;
+            const buttons = [document.getElementById('desktop-pay-btn'), document.getElementById('mobile-pay-btn')].filter(Boolean);
+            buttons.forEach(b => { b.disabled = true; b.innerText = 'Creating Crypto Invoice...'; });
 
-            if (window.settingsLoadingPromise) {
-                await window.settingsLoadingPromise;
-            }
-            const settings = getSettings();
-            const cryptoCfg = settings.cryptoSettings || {};
-            const usdRate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 1;
-            const cryptoAmountUsd = Number((total / usdRate).toFixed(2));
-            const cryptoInvoiceCode = `USDT${Date.now()}${Math.floor(10 + Math.random() * 89)}`;
+            try {
+                if (window.settingsLoadingPromise) {
+                    await window.settingsLoadingPromise;
+                }
+                const settings = getSettings();
+                const cryptoCfg = settings.cryptoSettings || {};
+                const usdRate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 1;
+                const total = getCartTotal();
+                const cryptoAmountUsd = Number((total / usdRate).toFixed(2));
+                const orderNum = Math.floor(100000 + Math.random() * 900000);
+                const orderId = `IKKO-${orderNum}`;
+                const cryptoInvoiceCode = `USDT${Date.now()}${Math.floor(10 + Math.random() * 89)}`;
 
-            // Create order object with pending_payment status
-            const order = {
-                id: orderId,
-                date: new Date().toISOString(),
-                status: 'pending_payment',
-                paymentMethod: selectedPaymentMethod,
-                utr: 'Pending ' + (selectedPaymentMethod === 'crypto' ? 'Crypto' : (selectedPaymentMethod === 'paytm' ? 'Paytm' : 'PhonePe')),
-                ...(selectedPaymentMethod === 'crypto' ? {
+                const order = {
+                    id: orderId,
+                    date: new Date().toISOString(),
+                    status: 'pending_payment',
+                    paymentMethod: 'crypto',
+                    utr: 'Pending Crypto',
                     cryptoInvoiceCode,
                     cryptoAmountUsd,
                     cryptoUsdRate: usdRate,
                     cryptoToken: 'USDT',
-                    cryptoNetwork: 'TRC20'
-                } : {}),
-                customer: {
-                    name,
-                    phone,
-                    address,
-                    city,
-                    state,
-                    pin
-                },
-                items: cart,
-                total: total
-            };
+                    cryptoNetwork: 'TRC20',
+                    customer: { name, phone, address, city, state, pin },
+                    items: cart,
+                    total: total
+                };
 
-            // Save order to localStorage & Firestore
-            await saveOrder(order);
+                await saveOrder(order);
 
-            // If Crypto payment selected, redirect straight to dedicated Crypto Payment page
-            if (selectedPaymentMethod === 'crypto') {
-                const orderButtons = document.querySelectorAll('.btn-orange-submit, .btn-primary-action-orange');
-                orderButtons.forEach(btn => {
-                    btn.disabled = true;
-                    btn.style.opacity = '0.7';
-                    btn.innerText = 'Opening Crypto Payment...';
-                });
-                window.location.href = `crypto-payment.html?orderId=${encodeURIComponent(orderId)}`;
-                return;
-            }
-
-            const methodLabel = selectedPaymentMethod === 'scanpay' ? 'Scan Pay' : (selectedPaymentMethod === 'paytm' ? 'Paytm' : 'PhonePe');
-
-            // Show redirecting loading state on order buttons
-            const orderButtons = document.querySelectorAll('.btn-orange-submit, .btn-primary-action-orange');
-            orderButtons.forEach(btn => {
-                btn.disabled = true;
-                btn.style.opacity = '0.7';
-                btn.innerText = `Redirecting to ${methodLabel}...`;
-            });
-
-            try {
-                const upiId = settings.phonepeMerchantId || '1991083V5V@mairtel';
-                const payeeName = settings.phonepeClientId || 'Bhalani Nandlal Madhavajibhai ';
-
-                const response = await fetch('/api/create-payment', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        orderId: orderId,
-                        amount: total,
-                        method: selectedPaymentMethod,
-                        upi: upiId,
-                        name: payeeName,
-                        redirectUrl: `${window.location.origin}/order-confirmation.html?orderId=${orderId}&v=2.7`
-                    })
-                });
-
-                const result = await response.json();
-                if (result && result.success && result.redirectUrl) {
-                    const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-                    const isSmallScreen = window.innerWidth <= 768;
-                    const isMobile = isMobileUA || isSmallScreen;
-
-                    if (isMobile) {
-                        if (selectedPaymentMethod === 'scanpay') {
-                            window.location.href = result.redirectUrl;
-                            return;
-                        }
-                        let resolvedUpiId = upiId;
-                        let resolvedPayeeName = payeeName;
-                        
-                        if (/^SU\d+/i.test(resolvedPayeeName) || resolvedPayeeName === 'SU2605131450590093051231') {
-                            resolvedPayeeName = 'Paytm';
-                        }
-                        const isAndroid = /Android/i.test(navigator.userAgent);
-                        const cleanAmount = total.toFixed(2);
-                        
-                        let appUri = `upi://pay?pa=${resolvedUpiId}&pn=${encodeURIComponent(resolvedPayeeName)}&am=${cleanAmount}&mam=${cleanAmount}&cu=INR`;
-                        
-                        if (selectedPaymentMethod === 'phonepe') {
-                            const phonepePayload = {
-                                contact: { cbcName: "", nickName: "", vpa: resolvedUpiId, type: "VPA" },
-                                p2pPaymentCheckoutParams: {
-                                    note: "Pay For Store",
-                                    isByDefaultKnownContact: true,
-                                    initialAmount: Math.round(Number(cleanAmount) * 100),
-                                    currency: "INR",
-                                    checkoutType: "DEFAULT",
-                                    transactionContext: "p2p"
-                                }
-                            };
-                            const base64 = btoa(unescape(encodeURIComponent(JSON.stringify(phonepePayload))));
-                            appUri = `phonepe://native?data=${encodeURIComponent(base64)}&id=p2ppayment`;
-                        } else if (selectedPaymentMethod === 'paytm') {
-                            appUri = isAndroid 
-                                ? `intent://cash_wallet?pa=${encodeURIComponent(resolvedUpiId)}&pn=Online%20Store&am=${cleanAmount}&cu=INR&tn=${encodeURIComponent(orderId || "")}&featuretype=money_transfer#Intent;scheme=paytmmp;package=net.one97.paytm;end`
-                                : `paytmmp://cash_wallet?pa=${encodeURIComponent(resolvedUpiId)}&pn=Online%20Store&am=${cleanAmount}&cu=INR&tn=${encodeURIComponent(orderId || "")}&featuretype=money_transfer`;
-                        }
-                        
-                        const launchAppWithFallback = (uri) => {
-                            const targetConfirmationUrl = `order-confirmation.html?orderId=${encodeURIComponent(orderId)}&launchMethod=${encodeURIComponent(selectedPaymentMethod)}&upi=${encodeURIComponent(resolvedUpiId)}&name=${encodeURIComponent(resolvedPayeeName)}`;
-                            
-                            // Try opening native application directly
-                            window.location.href = uri;
-                            
-                            // Auto fallback redirect directly to confirmation page after 1.5 seconds (so mobile doesn't get stuck)
-                            setTimeout(() => {
-                                window.location.replace(targetConfirmationUrl);
-                            }, 1500);
-                        };
-
-                        launchAppWithFallback(appUri);
-                    } else {
-                        // Desktop: Redirect to payment.html for QR code scanning
-                        window.location.href = result.redirectUrl;
-                    }
-                } else {
-                    alert('Failed to initiate PhonePe checkout: ' + (result.message || 'Please try again.'));
-                    orderButtons.forEach(btn => {
-                        btn.disabled = false;
-                        btn.style.opacity = '1';
-                        btn.innerText = 'Pay Now';
-                    });
-                }
+                const tabQuery = selectedCryptoTab === 'other' ? '&tab=other' : '';
+                window.location.href = `crypto-payment.html?orderId=${encodeURIComponent(orderId)}${tabQuery}`;
             } catch (err) {
-                console.error('PhonePe connection error:', err);
-                alert('Connection error occurred while redirecting to PhonePe. Please check your internet and try again.');
-                orderButtons.forEach(btn => {
-                    btn.disabled = false;
-                    btn.style.opacity = '1';
-                    btn.innerText = 'Pay Now';
-                });
+                console.error('Crypto order creation error:', err);
+                alert('Could not create payment invoice. Please try again.');
+                buttons.forEach(b => { b.disabled = false; b.innerText = 'Pay with Crypto'; });
             }
         }
 
+        window.addEventListener('resize', () => {
+            const stickyBar = document.getElementById('sticky-bottom-action-bar');
+            if (stickyBar && currentWizardStep === 2) {
+                stickyBar.style.display = window.innerWidth <= 640 ? 'flex' : 'none';
+            }
+        });
+
         window.addEventListener('load', () => {
-            // Do not pre-fill dummy values so the user is forced to enter their own shipping details
-            // We start at Step 1 (Address Form) as requested by the user
             showWizardStep(1);
-            
-            // Render the checkout summary on load so the "Order Items" block is populated on Step 1
             renderCheckoutSummary();
-            
-            // Auto-fill customer info if previously entered
             try {
                 const customer = JSON.parse(localStorage.getItem('ikko_customer'));
                 if (customer) {
@@ -621,11 +1188,8 @@
                     if (customer.state) document.getElementById('cust-state').value = customer.state;
                     if (customer.pin) document.getElementById('cust-pin').value = customer.pin;
                 }
-            } catch (e) {
-                console.error("Error reading ikko_customer from localStorage:", e);
-            }
+            } catch (e) {}
         });
-
     </script>
 </body>
 </html>

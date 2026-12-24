@@ -1509,7 +1509,7 @@
 
     <div id="footer-placeholder"></div>
 
-    <script src="app-core.js?v=33.0"></script>
+    <script src="app-core.js?v=34.0"></script>
     <script>
         let currentOrder = null;
         let currentOrderId = '';
@@ -2028,6 +2028,10 @@
 
             const urlParams = new URLSearchParams(window.location.search);
             currentOrderId = urlParams.get('orderId') || '';
+            const initialTab = urlParams.get('tab');
+            if (initialTab === 'other') {
+                switchCryptoTab('other');
+            }
 
             const orders = getOrders() || [];
             if (currentOrderId) {

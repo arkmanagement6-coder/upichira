@@ -1799,8 +1799,24 @@ async function saveOrder(order) {
 
 // Cart State Management Helpers
 function getCart() {
-    const cart = localStorage.getItem('ikko_cart');
-    return cart ? JSON.parse(cart) : [];
+    const raw = localStorage.getItem('ikko_cart');
+    const cart = raw ? JSON.parse(raw) : [];
+    let changed = false;
+    const normalized = cart.map(item => {
+        if (item && item.price && !String(item.price).trim().startsWith('$')) {
+            changed = true;
+            return {
+                ...item,
+                price: convertInrPriceStringToUsd(item.price),
+                ...(item.comparePrice ? { comparePrice: convertInrPriceStringToUsd(item.comparePrice) } : {})
+            };
+        }
+        return item;
+    });
+    if (changed) {
+        localStorage.setItem('ikko_cart', JSON.stringify(normalized));
+    }
+    return normalized;
 }
 
 function saveCart(cart) {
