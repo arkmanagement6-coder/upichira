@@ -398,6 +398,19 @@
     };
 
     window.renderAdminCryptoSettings = function (settings) {
+        // Hydrate Meta Pixel & Conversions API inputs if present
+        const metaCfg = (settings && settings.metaPixelSettings) ? settings.metaPixelSettings : (typeof getDefaultMetaPixelSettings === 'function' ? getDefaultMetaPixelSettings() : {});
+        const metaEnabledEl = document.getElementById('setting-meta-enabled');
+        if (metaEnabledEl) {
+            metaEnabledEl.checked = metaCfg.enabled === true;
+            const pidEl = document.getElementById('setting-meta-pixel-id');
+            const tokEl = document.getElementById('setting-meta-capi-token');
+            const testEl = document.getElementById('setting-meta-test-code');
+            if (pidEl) pidEl.value = metaCfg.pixelId || '';
+            if (tokEl) tokEl.value = metaCfg.capiAccessToken || '';
+            if (testEl) testEl.value = metaCfg.testEventCode || '';
+        }
+
         const cfg = (settings && settings.cryptoSettings) ? settings.cryptoSettings : (typeof getDefaultCryptoSettings === 'function' ? getDefaultCryptoSettings() : {});
         const enabledEl = document.getElementById('setting-crypto-enabled');
         if (!enabledEl) return;
@@ -471,6 +484,8 @@
             enabled: enabledEl.checked,
             usdRate: (!isNaN(usdRate) && usdRate > 0) ? usdRate : 1,
             usdCurrencyMigrated: true,
+            hiddenCryptoOptionsV1: true,
+            hiddenCryptoOptionsV2: true,
             minDepositUsd: 5,
             noticeText: document.getElementById('setting-crypto-notice').value.trim(),
             manualNoticeText: document.getElementById('setting-crypto-manual-notice').value.trim(),
@@ -478,6 +493,32 @@
             otherMethods,
             promotions
         };
+    };
+
+    // Individual save handler for Meta Pixel & Conversions API settings
+    window.saveMetaPixelSettingsOnly = function (btnEl) {
+        const enabledEl = document.getElementById('setting-meta-enabled');
+        const pidEl = document.getElementById('setting-meta-pixel-id');
+        const tokEl = document.getElementById('setting-meta-capi-token');
+        const testEl = document.getElementById('setting-meta-test-code');
+        if (!enabledEl || !pidEl) return;
+
+        const pixelId = pidEl.value.trim();
+        if (enabledEl.checked && !pixelId) {
+            showQuickAdminNotice('Please enter your Meta Pixel ID before enabling.', true);
+            return;
+        }
+
+        runPartialSave(btnEl, (settings) => {
+            settings.metaPixelSettings = {
+                enabled: enabledEl.checked,
+                pixelId: pixelId,
+                capiAccessToken: tokEl ? tokEl.value.trim() : '',
+                testEventCode: testEl ? testEl.value.trim() : '',
+                firePurchaseOnlyOnAdminApproval: true,
+                metaPixelConfiguredV1: true
+            };
+        }, 'Meta Pixel & CAPI Settings');
     };
 
     // Real-time pending verification notification banner & sidebar badge

@@ -419,6 +419,32 @@
                     Settings updated below will only apply to your local browser session. To publish these settings (UPI details, payment keys, or Firebase configuration) live to all customers globally, please copy the configuration parameters and save them in the <strong><a href="file:///e:/Websites/chiragbhai/settings.json" style="color: #2563eb; font-weight: bold; text-decoration: underline;">settings.json</a></strong> file in your codebase and redeploy the site.
                 </div>
 
+                <div class="settings-card" style="background-color: white; border-radius: 8px; border: 1px solid #bfdbfe; padding: 26px 30px; max-width: 600px; margin-top: 20px; box-shadow: var(--shadow-sm);">
+                    <h2 style="font-family: var(--font-heading); font-size: 1.25rem; color: #1e3a8a; margin-top: 0; margin-bottom: 10px; border-bottom: 1px solid #dbeafe; padding-bottom: 10px;">🎯 Meta Pixel &amp; Conversions API (Admin-Approved Purchase Only)</h2>
+                    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 10px 12px; font-size: 0.82rem; color: #065f46; margin-bottom: 16px; line-height: 1.45;">
+                        <strong>Strict Rule Active:</strong> The Meta <strong>Purchase</strong> event will <u>NEVER</u> fire on unpaid or pending orders. It fires <strong>ONLY AFTER</strong> you click <strong>Approve Payment</strong> in the Orders tab (via both Server CAPI + Customer's Live Browser with automatic deduplication).
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 700; font-size: 0.94rem; color: var(--primary);">
+                            <input type="checkbox" id="setting-meta-enabled" style="width: 18px; height: 18px;">
+                            Enable Meta Pixel Tracking across Website
+                        </label>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <label for="setting-meta-pixel-id" style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; color: var(--primary);">Meta Pixel ID *</label>
+                        <input type="text" id="setting-meta-pixel-id" placeholder="Paste your Meta Pixel ID here (e.g. 123456789012345)" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 0.94rem; box-sizing: border-box; font-family: monospace;">
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <label for="setting-meta-capi-token" style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; color: var(--primary);">Meta Conversions API Access Token (Optional — Recommended)</label>
+                        <input type="password" id="setting-meta-capi-token" placeholder="Paste CAPI Access Token from Meta Events Manager (fires Purchase even if buyer closed browser)" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 0.9rem; box-sizing: border-box; font-family: monospace;">
+                    </div>
+                    <div style="margin-bottom: 18px;">
+                        <label for="setting-meta-test-code" style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; color: var(--primary);">Test Event Code (Optional)</label>
+                        <input type="text" id="setting-meta-test-code" placeholder="e.g. TEST12345 (leave blank for live production)" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 0.9rem; box-sizing: border-box; font-family: monospace;">
+                    </div>
+                    <button type="button" onclick="saveMetaPixelSettingsOnly(this)" style="background: #1d4ed8; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; cursor: pointer;">Save Meta Pixel Settings</button>
+                </div>
+
                 <div class="settings-card" style="background-color: white; border-radius: 8px; border: 1px solid var(--border-color); padding: 30px; max-width: 600px; margin-top: 20px; box-shadow: var(--shadow-sm);">
                     <form id="store-settings-form" onsubmit="handleSaveSettings(event)">
                         <!-- UPI QR Gateway Config -->
@@ -664,8 +690,8 @@
     </div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=43.0"></script>
-    <script src="admin-crypto.js?v=2.0"></script>
+    <script src="app-core.js?v=45.0"></script>
+    <script src="admin-crypto.js?v=3.0"></script>
     <script>
         let currentAdminTab = 'dash';
         let isEditing = false;
@@ -745,8 +771,10 @@
                 }
             }
 
-            // Preserve existing Crypto settings untouched when saving Store Settings (UPI/Firebase)
-            const cryptoSettings = getSettings().cryptoSettings || getDefaultCryptoSettings();
+            // Preserve existing Crypto & Meta Pixel settings untouched when saving Store Settings (UPI/Firebase)
+            const existing = getSettings();
+            const cryptoSettings = existing.cryptoSettings || getDefaultCryptoSettings();
+            const metaPixelSettings = existing.metaPixelSettings || getDefaultMetaPixelSettings();
 
             await saveSettings({
                 phonepeEnabled,
@@ -757,6 +785,7 @@
                 customQrUrl,
                 firebaseEnabled,
                 firebaseConfig,
+                metaPixelSettings,
                 cryptoSettings
             });
 
@@ -1054,7 +1083,14 @@
                         <td>${customerHtml}</td>
                         <td>${itemsHtml}</td>
                         <td>${priceDisplayHtml}</td>
-                        <td><span class="badge badge-${o.status}">${o.status}</span></td>
+                        <td>
+                            <span class="badge badge-${o.status}">${o.status}</span>
+                            ${o.pixelFired
+                                ? `<div style="margin-top:4px; font-size:0.7rem; font-weight:700; color:#059669;">🎯 Purchase Pixel Fired</div>`
+                                : (['pending', 'success', 'delivered', 'completed'].includes(o.status)
+                                    ? `<div style="margin-top:4px; font-size:0.7rem; font-weight:600; color:#2563eb;">🎯 Approved (Ready for Pixel)</div>`
+                                    : `<div style="margin-top:4px; font-size:0.7rem; color:#64748b;">⏳ Pixel waits for approval</div>`)}
+                        </td>
                         <td><div style="display: flex; gap: 5px;">${actionsHtml}</div></td>
                     </tr>
                 `;
@@ -1066,18 +1102,32 @@
             const orderIndex = orders.findIndex(o => o.id === orderId);
             if (orderIndex !== -1) {
                 const order = orders[orderIndex];
-                const oldStatus = order.status;
+                const approvalStatuses = ['pending', 'success', 'delivered', 'completed'];
+                const isApproval = approvalStatuses.includes(newStatus);
                 order.status = newStatus;
+                if (isApproval) {
+                    order.adminApproved = true;
+                    order.adminApprovedAt = order.adminApprovedAt || new Date().toISOString();
+                } else if (newStatus === 'cancelled') {
+                    order.adminApproved = false;
+                }
                 
                 localStorage.setItem('ikko_orders', JSON.stringify(orders));
                 
                 // Sync to Firestore if enabled
                 const settings = getSettings();
+                const updatePayload = { status: newStatus };
+                if (isApproval) {
+                    updatePayload.adminApproved = true;
+                    updatePayload.adminApprovedAt = order.adminApprovedAt;
+                } else if (newStatus === 'cancelled') {
+                    updatePayload.adminApproved = false;
+                }
                 if (settings.firebaseEnabled) {
                     const db = await initFirebase();
                     if (db) {
                         try {
-                            await db.collection('orders').doc(orderId).update({ status: newStatus });
+                            await db.collection('orders').doc(orderId).update(updatePayload);
                             console.log("Order status synced to Firestore:", orderId, newStatus);
                         } catch (e) {
                             console.error("Failed to sync order status to Firestore:", e);
@@ -1085,38 +1135,40 @@
                     }
                 }
 
-                // Fire Conversions API tracking if approved and not already fired
-                const approvalStatuses = ['pending', 'success', 'delivered', 'completed'];
-                if (approvalStatuses.includes(newStatus) && !order.pixelFired) {
-                    console.log(`[CAPI] Firing Conversions API Purchase tracking request for order: ${orderId}`);
-                    fetch('/api/track-purchase', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ order: order })
-                    }).then(res => res.json())
-                      .then(async (resData) => {
-                          if (resData.success) {
-                              console.log(`[CAPI] Order purchase successfully tracked via server.`);
-                              order.pixelFired = true;
-                              
-                              // Update LocalStorage
-                              localStorage.setItem('ikko_orders', JSON.stringify(orders));
-                              
-                              // Sync pixelFired: true to Firestore
-                              if (settings.firebaseEnabled) {
-                                  const db = await initFirebase();
-                                  if (db) {
-                                      db.collection('orders').doc(orderId).update({ pixelFired: true })
-                                        .then(() => console.log("[CAPI] Synced pixelFired=true to Firestore."))
-                                        .catch(e => console.error("[CAPI] Failed to sync pixelFired to Firestore:", e));
+                // Fire Meta Conversions API Purchase event ONLY when Admin approves payment
+                if (isApproval && !order.pixelFired) {
+                    const metaCfg = settings.metaPixelSettings || {};
+                    if (metaCfg.enabled && metaCfg.pixelId) {
+                        console.log(`[CAPI] Firing Admin-Approved Purchase tracking request for order: ${orderId}`);
+                        fetch('/api/track-purchase', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ order: order, metaPixelSettings: metaCfg })
+                        }).then(res => res.json())
+                          .then(async (resData) => {
+                              if (resData.success) {
+                                  console.log(`[CAPI] Order purchase successfully tracked via server.`);
+                                  order.pixelFired = true;
+                                  order.capiFiredAt = new Date().toISOString();
+                                  localStorage.setItem('ikko_orders', JSON.stringify(orders));
+                                  if (settings.firebaseEnabled) {
+                                      const db = await initFirebase();
+                                      if (db) {
+                                          db.collection('orders').doc(orderId).update({ pixelFired: true, capiFiredAt: order.capiFiredAt })
+                                            .then(() => console.log("[CAPI] Synced pixelFired=true to Firestore."))
+                                            .catch(e => console.error("[CAPI] Failed to sync pixelFired to Firestore:", e));
+                                      }
                                   }
+                                  if (currentAdminTab === 'orders') renderOrders();
+                              } else {
+                                  console.log(`[CAPI] Info:`, resData.message || resData.detail);
                               }
-                          } else {
-                              console.error(`[CAPI] Meta Conversions API failed:`, resData.message, resData.detail);
-                          }
-                      }).catch(err => {
-                          console.error("[CAPI] Network error tracking purchase:", err);
-                      });
+                          }).catch(err => {
+                              console.error("[CAPI] Network error tracking purchase:", err);
+                          });
+                    } else {
+                        console.log('[CAPI] Meta Pixel not enabled/configured yet — skipping CAPI.');
+                    }
                 }
                 
                 // Re-render the active tab

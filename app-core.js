@@ -1,66 +1,142 @@
 // Global State and Core Logic for IKKO Digital E-commerce Store
 
-// Meta Pixel Initialization & Tracking Logic
+// Helper to read browser cookies (_fbp, _fbc) for Meta Conversions API match quality
+function getCookieValue(name) {
+    try {
+        const match = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : '';
+    } catch (e) {
+        return '';
+    }
+}
+
+window.getMetaBrowserTrackingData = function() {
+    let fbc = getCookieValue('_fbc');
+    if (!fbc) {
+        try {
+            const fbclid = new URLSearchParams(window.location.search).get('fbclid');
+            if (fbclid) {
+                fbc = `fb.1.${Date.now()}.${fbclid}`;
+                localStorage.setItem('ikko_meta_fbc', fbc);
+            } else {
+                fbc = localStorage.getItem('ikko_meta_fbc') || '';
+            }
+        } catch (e) {}
+    }
+    return {
+        fbp: getCookieValue('_fbp') || '',
+        fbc: fbc || '',
+        userAgent: navigator.userAgent || '',
+        sourceUrl: window.location.href || ''
+    };
+};
+
+// Dynamic Meta Pixel Initialization & Tracking Logic (configured via Admin -> Store Settings -> Meta Pixel)
+window._metaPixelInitializedId = null;
+window._metaPageTracked = false;
+
+window.initDynamicMetaPixel = function(metaCfg) {
+    try {
+        const cfg = metaCfg || (typeof getSettings === 'function' ? (getSettings().metaPixelSettings || {}) : {});
+        const pixelId = String(cfg.pixelId || '').trim();
+        if (!cfg.enabled || !pixelId) return false;
+
+        // Avoid re-initializing the same Pixel ID twice on the same page
+        if (window._metaPixelInitializedId === pixelId && typeof window.fbq === 'function') {
+            return true;
+        }
+
+        if (typeof window.fbq !== 'function') {
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        }
+
+        window.fbq('init', pixelId);
+        window.fbq('track', 'PageView');
+        window._metaPixelInitializedId = pixelId;
+        console.log(`[Pixel] Dynamically initialized Meta Pixel ID: ${pixelId}`);
+        return true;
+    } catch (e) {
+        console.warn('[Pixel] Init failed:', e);
+        return false;
+    }
+};
+
 (function() {
-    const runTracking = () => {
-        // Track page-specific actions dynamically
+    // Capture fbclid early if landing from Meta Ads
+    try {
+        const fbclid = new URLSearchParams(window.location.search).get('fbclid');
+        if (fbclid) {
+            localStorage.setItem('ikko_meta_fbc', `fb.1.${Date.now()}.${fbclid}`);
+        }
+    } catch (e) {}
+
+    const runTracking = async () => {
+        if (window.settingsLoadingPromise) {
+            try { await window.settingsLoadingPromise; } catch (e) {}
+        }
+
+        // Skip tracking on Admin pages
         const path = window.location.pathname.toLowerCase();
-        
-        console.log(`[Pixel] Core tracking running for path: ${path}`);
-        
+        if (path.includes('admin.html') || path.includes('live-admin.html')) return;
+
+        const initialized = window.initDynamicMetaPixel();
+        if (!initialized || window._metaPageTracked) return;
+        window._metaPageTracked = true;
+
         // Track Checkout Page (InitiateCheckout)
         if (path.includes('checkout.html') || path.endsWith('/checkout') || path.includes('/checkout?')) {
             if (typeof fbq === 'function') {
                 const cart = JSON.parse(localStorage.getItem('ikko_cart')) || [];
                 let totalVal = 0;
                 cart.forEach(item => {
-                    let price = 999;
+                    let price = 0;
                     if (item.price) {
                         const cleaned = String(item.price).replace(/[^\d.]/g, '');
                         const parsed = parseFloat(cleaned);
                         if (!isNaN(parsed)) price = parsed;
                     }
-                    totalVal += price * item.qty;
+                    totalVal += price * (Number(item.qty) || 1);
                 });
-                
-                console.log(`[Pixel] Firing InitiateCheckout with value $${totalVal} and ${cart.length} items`);
+
+                console.log(`[Pixel] Firing InitiateCheckout with value $${totalVal.toFixed(2)} and ${cart.length} items`);
                 fbq('track', 'InitiateCheckout', {
-                    value: totalVal,
+                    value: Number(totalVal.toFixed(2)),
                     currency: 'USD',
                     content_ids: cart.map(item => String(item.id)),
                     content_type: 'product',
-                    num_items: cart.reduce((sum, item) => sum + item.qty, 0)
+                    num_items: cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0)
                 });
-            } else {
-                console.warn('[Pixel] fbq function not found. Could not track InitiateCheckout.');
             }
         }
-        
+
         // Track Product Page (ViewContent)
         if (path.includes('product.html') || path.endsWith('/product') || path.includes('/product?')) {
             const urlParams = new URLSearchParams(window.location.search);
             const productId = urlParams.get('id');
             const products = JSON.parse(localStorage.getItem('ikko_products')) || [];
             const prod = products.find(p => String(p.id) === String(productId));
-            if (prod) {
-                if (typeof fbq === 'function') {
-                    let priceVal = 999;
-                    if (prod.price) {
-                        const cleaned = String(prod.price).replace(/[^\d.]/g, '');
-                        const parsed = parseFloat(cleaned);
-                        if (!isNaN(parsed)) priceVal = parsed;
-                    }
-                    console.log(`[Pixel] Firing ViewContent for product: ${prod.title} (ID: ${prod.id})`);
-                    fbq('track', 'ViewContent', {
-                        content_ids: [String(prod.id)],
-                        content_name: prod.title,
-                        content_type: 'product',
-                        value: priceVal,
-                        currency: 'USD'
-                    });
-                } else {
-                    console.warn('[Pixel] fbq function not found. Could not track ViewContent.');
+            if (prod && typeof fbq === 'function') {
+                let priceVal = 0;
+                if (prod.price) {
+                    const cleaned = String(prod.price).replace(/[^\d.]/g, '');
+                    const parsed = parseFloat(cleaned);
+                    if (!isNaN(parsed)) priceVal = parsed;
                 }
+                console.log(`[Pixel] Firing ViewContent for product: ${prod.title} (ID: ${prod.id})`);
+                fbq('track', 'ViewContent', {
+                    content_ids: [String(prod.id)],
+                    content_name: prod.title,
+                    content_type: 'product',
+                    value: Number(priceVal.toFixed(2)),
+                    currency: 'USD'
+                });
             }
         }
     };
@@ -72,66 +148,77 @@
     }
 })();
 
-// Expose global helper to track purchase event dynamically on demand
+// Expose global helper to track Purchase event STRICTLY AFTER Admin payment approval
 window.trackPurchaseEvent = function(order) {
-    if (!order) return;
-    
-    // Check if pixel was already fired (on the order object or in local storage) to avoid double tracking
-    const orders = JSON.parse(localStorage.getItem('ikko_orders')) || [];
-    const localOrder = orders.find(o => o.id === order.id);
-    
-    if (order.pixelFired || (localOrder && localOrder.pixelFired)) {
-        console.log(`[Pixel] Purchase event already fired for order ${order.id}. Skipping.`);
-        order.pixelFired = true;
-        // Make sure local storage is also marked
-        if (localOrder && !localOrder.pixelFired) {
-            localOrder.pixelFired = true;
-            localStorage.setItem('ikko_orders', JSON.stringify(orders));
-        }
-        return;
+    if (!order || !order.id) return false;
+
+    // STRICT APPROVAL CHECK: Never fire Purchase while payment is unpaid, pending verification, or cancelled
+    const approvedStatuses = ['pending', 'success', 'delivered', 'completed'];
+    const st = String(order.status || '').toLowerCase();
+    if (!approvedStatuses.includes(st) && !order.adminApproved) {
+        console.log(`[Pixel] Blocked Purchase event for ${order.id} (status: ${st} — waiting for Admin approval).`);
+        return false;
     }
 
-    if (typeof fbq === 'function') {
-        let totalVal = 999;
-        if (order.total) {
-            const cleaned = String(order.total).replace(/[^\d.]/g, '');
-            const parsed = parseFloat(cleaned);
-            if (!isNaN(parsed)) totalVal = parsed;
-        }
-        
-        console.log(`[Pixel] Firing Purchase event for order ${order.id} with value $${totalVal}`);
-        fbq('track', 'Purchase', {
-            value: totalVal,
-            currency: 'USD',
-            content_type: 'product',
-            content_ids: order.items.map(item => String(item.id))
-        }, { eventID: order.id });
-        
-        // Mark order as tracked in localStorage
-        order.pixelFired = true;
-        const idx = orders.findIndex(o => o.id === order.id);
-        if (idx !== -1) {
-            orders[idx] = order;
-            localStorage.setItem('ikko_orders', JSON.stringify(orders));
-        } else {
-            orders.push(order);
-            localStorage.setItem('ikko_orders', JSON.stringify(orders));
-        }
-        
-        // Sync pixelFired: true to Firestore to prevent duplicate tracking on other devices/sessions
-        const settings = getSettings();
-        if (settings.firebaseEnabled) {
-            initFirebase().then(db => {
-                if (db) {
-                    db.collection('orders').doc(order.id).update({ pixelFired: true })
-                      .then(() => console.log(`[Pixel] Synced pixelFired=true to Firestore for order ${order.id}`))
-                      .catch(e => console.error("Failed to sync pixelFired to Firestore:", e));
-                }
-            });
-        }
-    } else {
-        console.warn('[Pixel] fbq function not found. Could not track Purchase.');
+    // Deduplicate across localStorage & order document so Purchase fires ONLY ONCE
+    const dedupKey = `ikko_pixel_fired_${order.id}`;
+    const orders = JSON.parse(localStorage.getItem('ikko_orders')) || [];
+    const localOrder = orders.find(o => o.id === order.id);
+
+    if (order.pixelFired || (localOrder && localOrder.pixelFired) || localStorage.getItem(dedupKey) === '1') {
+        console.log(`[Pixel] Purchase event already fired for order ${order.id}. Skipping duplicate.`);
+        return false;
     }
+
+    // Ensure dynamic Meta Pixel is initialized before firing
+    const ready = window.initDynamicMetaPixel();
+    if (!ready || typeof fbq !== 'function') {
+        console.log(`[Pixel] Meta Pixel not configured/enabled yet — skipping browser Purchase for ${order.id}.`);
+        return false;
+    }
+
+    const rawVal = (order.paymentPlan === 'partial' && order.payableNow)
+        ? order.payableNow
+        : (order.cryptoAmountUsd || order.total || 0);
+    const parsed = parseFloat(String(rawVal).replace(/[^\d.]/g, ''));
+    const totalVal = !isNaN(parsed) && parsed > 0 ? Number(parsed.toFixed(2)) : 0;
+
+    const items = Array.isArray(order.items) ? order.items : [];
+    const contentIds = items.map(item => String(item.id));
+    const contents = items.map(item => ({ id: String(item.id), quantity: Number(item.qty) || 1 }));
+    const numItems = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+
+    console.log(`[Pixel] Firing ADMIN-APPROVED Purchase event for ${order.id} — $${totalVal} USD (eventID: purchase_${order.id})`);
+    fbq('track', 'Purchase', {
+        value: totalVal,
+        currency: 'USD',
+        content_type: 'product',
+        content_ids: contentIds,
+        contents: contents,
+        num_items: numItems,
+        order_id: String(order.id)
+    }, { eventID: `purchase_${order.id}` });
+
+    // Mark order as tracked locally & in Firestore
+    localStorage.setItem(dedupKey, '1');
+    order.pixelFired = true;
+    const idx = orders.findIndex(o => o.id === order.id);
+    if (idx !== -1) {
+        orders[idx] = { ...orders[idx], pixelFired: true };
+        localStorage.setItem('ikko_orders', JSON.stringify(orders));
+    }
+
+    const settings = getSettings();
+    if (settings.firebaseEnabled) {
+        initFirebase().then(db => {
+            if (db) {
+                db.collection('orders').doc(order.id).update({ pixelFired: true, browserPixelFiredAt: new Date().toISOString() })
+                  .then(() => console.log(`[Pixel] Synced pixelFired=true to Firestore for ${order.id}`))
+                  .catch(e => console.warn('[Pixel] Failed to sync pixelFired to Firestore:', e));
+            }
+        });
+    }
+    return true;
 };
 
 const INITIAL_PRODUCTS = [
@@ -2520,6 +2607,10 @@ async function loadGlobalSettings() {
                     if (key === 'phonepeEnabled' && globalSettings.phonepeEnabled) {
                         continue;
                     }
+                    // Crucial fix: Do not let empty local metaPixelSettings overwrite configured server Pixel ID
+                    if (key === 'metaPixelSettings' && globalSettings.metaPixelSettings && globalSettings.metaPixelSettings.pixelId && (!localVal.pixelId || !localVal.metaPixelConfiguredV1)) {
+                        continue;
+                    }
                     mergedSettings[key] = localVal;
                 }
             }
@@ -2575,6 +2666,15 @@ async function loadGlobalSettings() {
                                 db.collection('settings').doc('global').set({
                                     cryptoSettings: cleanUndefinedFields(finalSettings.cryptoSettings)
                                 }, { merge: true }).catch(e => console.warn('[Migration] Failed to sync cryptoSettings:', e));
+                            }
+
+                            // One-time migration: Sync configured Meta Pixel ID & CAPI Token from settings.json into Firestore
+                            if (globalSettings.metaPixelSettings && globalSettings.metaPixelSettings.pixelId &&
+                                (!finalSettings.metaPixelSettings || !finalSettings.metaPixelSettings.metaPixelConfiguredV1 || !finalSettings.metaPixelSettings.pixelId)) {
+                                finalSettings.metaPixelSettings = { ...globalSettings.metaPixelSettings, metaPixelConfiguredV1: true };
+                                db.collection('settings').doc('global').set({
+                                    metaPixelSettings: cleanUndefinedFields(finalSettings.metaPixelSettings)
+                                }, { merge: true }).catch(e => console.warn('[Migration] Failed to sync metaPixelSettings:', e));
                             }
                             
                             // Do NOT overwrite Firestore settings with settings.json defaults to allow admin panel overrides to persist.
@@ -2644,6 +2744,18 @@ function applyCryptoHiddenOptionsMigration(cryptoCfg) {
         changed = true;
     }
     return changed;
+}
+
+// Default Meta Pixel Settings Helper
+function getDefaultMetaPixelSettings() {
+    return {
+        enabled: true,
+        pixelId: '2199158620637192',
+        capiAccessToken: 'EAAYZB5eGCk0sBTZACDJMerZAgigLNmZAZCRHXeozbLlgN7POHNM5m7EFakZBOOD4ZAa43Q06b0xZC7FjBaDXBOWmDlPsvZB6jQXsmJsZCu2ARdO4Cma2xFS8PZAmSSPYzbhO15cdhZCmX4vYKKZAFZAk1oeSxQZCRPj2zOoEanUbJcYN21aPeU5XwhYboNIRmL1EU1SnwZDZD',
+        testEventCode: '',
+        firePurchaseOnlyOnAdminApproval: true,
+        metaPixelConfiguredV1: true
+    };
 }
 
 // Default Crypto Settings Helper
@@ -2795,6 +2907,18 @@ function getSettings() {
         settings.firebaseEnabled = false;
         settings.firebaseConfig = '';
         changed = true;
+    }
+
+    if (!settings.metaPixelSettings || typeof settings.metaPixelSettings !== 'object' || !settings.metaPixelSettings.metaPixelConfiguredV1) {
+        settings.metaPixelSettings = getDefaultMetaPixelSettings();
+        changed = true;
+    } else {
+        const metaDefaults = getDefaultMetaPixelSettings();
+        if (settings.metaPixelSettings.enabled === undefined) { settings.metaPixelSettings.enabled = metaDefaults.enabled; changed = true; }
+        if (settings.metaPixelSettings.pixelId === undefined) { settings.metaPixelSettings.pixelId = ''; changed = true; }
+        if (settings.metaPixelSettings.capiAccessToken === undefined) { settings.metaPixelSettings.capiAccessToken = ''; changed = true; }
+        if (settings.metaPixelSettings.testEventCode === undefined) { settings.metaPixelSettings.testEventCode = ''; changed = true; }
+        if (settings.metaPixelSettings.firePurchaseOnlyOnAdminApproval === undefined) { settings.metaPixelSettings.firePurchaseOnlyOnAdminApproval = true; changed = true; }
     }
 
     if (!settings.cryptoSettings || typeof settings.cryptoSettings !== 'object') {
@@ -3441,8 +3565,24 @@ function renderHeader() {
     if (!headerPlaceholder) return;
     
     const cartCount = getCartCount();
-    const customer = JSON.parse(localStorage.getItem('ikko_customer'));
-    const accountText = customer ? 'My Account' : 'Account';
+    let customer = null;
+    try { customer = JSON.parse(localStorage.getItem('ikko_customer')); } catch (e) {}
+    const firstName = customer && customer.name ? customer.name.trim().split(/\s+/)[0] : '';
+    const accountText = firstName ? firstName : (customer ? 'My Account' : 'Account');
+    let hasPendingConfirm = false;
+    try {
+        const allOrders = JSON.parse(localStorage.getItem('ikko_orders')) || [];
+        if (customer && (customer.phone || customer.email)) {
+            const custPhoneDigits = String(customer.phone || '').replace(/\D/g, '');
+            hasPendingConfirm = allOrders.some(o => {
+                if (o.status !== 'pending_verification') return false;
+                const oPhone = String((o.customer && o.customer.phone) || '').replace(/\D/g, '');
+                const oEmail = String((o.customer && o.customer.email) || '').toLowerCase();
+                return (custPhoneDigits && oPhone && (oPhone === custPhoneDigits || oPhone.endsWith(custPhoneDigits) || custPhoneDigits.endsWith(oPhone)))
+                    || (customer.email && oEmail && oEmail === String(customer.email).toLowerCase());
+            });
+        }
+    } catch (e) {}
     
     headerPlaceholder.innerHTML = `
         <div class="announcement-bar modern-announcement">
@@ -3472,9 +3612,10 @@ function renderHeader() {
                 </div>
                 
                 <div class="header-actions">
-                    <a href="account.html" class="header-pill-link" title="My Orders & Account">
+                    <a href="account.html" class="header-pill-link" title="My Orders & Account" style="position: relative;">
                         <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                         <span class="hide-xs">${accountText}</span>
+                        ${hasPendingConfirm ? '<span title="Payment Confirmation Pending" style="position:absolute; top:4px; right:6px; width:8px; height:8px; background:#f59e0b; border-radius:50%; border:2px solid #fff;"></span>' : ''}
                     </a>
                     <button class="header-action-btn cart-toggle-btn modern-cart-btn" onclick="openCartDrawer()" title="View Cart">
                         <div class="cart-icon-wrapper">

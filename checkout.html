@@ -851,22 +851,7 @@
     </style>
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1039324625032380');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1039324625032380&ev=PageView&noscript=1"
-    /></noscript>
+    <!-- Meta Pixel loaded dynamically by app-core.js from Admin -> Store Settings -->
 </head>
 <body>
 
@@ -1166,7 +1151,7 @@
 
     <div id="footer-placeholder"></div>
 
-    <script src="app-core.js?v=43.0"></script>
+    <script src="app-core.js?v=45.0"></script>
     <script>
         let selectedCryptoTab = 'crypto'; // 'crypto' | 'other'
         let selectedPaymentPlan = 'full'; // 'full' (10% extra off) | 'partial' (30% advance + 70% COD)
@@ -1447,10 +1432,14 @@
                 const orderId = `IKKO-${orderNum}`;
                 const cryptoInvoiceCode = `USDT${Date.now()}${Math.floor(10 + Math.random() * 89)}`;
 
+                const savedCust = (() => { try { return JSON.parse(localStorage.getItem('ikko_customer')) || {}; } catch (e) { return {}; } })();
+                const customerEmail = savedCust.email || '';
                 const order = {
                     id: orderId,
                     date: new Date().toISOString(),
                     status: 'pending_payment',
+                    adminApproved: false,
+                    pixelFired: false,
                     paymentMethod: 'crypto',
                     paymentPlan: planCalc.plan,
                     paymentPlanLabel: planCalc.plan === 'partial'
@@ -1466,10 +1455,19 @@
                     cryptoUsdRate: usdRate,
                     cryptoToken: 'USDT',
                     cryptoNetwork: 'TRC20',
-                    customer: { name, phone, address, city, state, pin },
+                    metaTracking: typeof window.getMetaBrowserTrackingData === 'function' ? window.getMetaBrowserTrackingData() : {},
+                    customer: { name, phone, email: customerEmail, address, city, state, pin },
                     items: cart,
                     total: planCalc.finalOrderTotal
                 };
+
+                // Keep customer profile synced locally so My Account immediately shows this order
+                try {
+                    localStorage.setItem('ikko_customer', JSON.stringify({
+                        ...savedCust,
+                        name, phone, email: customerEmail, address, city, state, pin
+                    }));
+                } catch (e) {}
 
                 await saveOrder(order);
 
