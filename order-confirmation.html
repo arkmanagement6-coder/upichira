@@ -212,7 +212,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=31.0"></script>
+    <script src="app-core.js?v=32.0"></script>
     <script>
         function compressImage(file, maxWidth, maxHeight, quality) {
             return new Promise((resolve, reject) => {
@@ -355,8 +355,15 @@
                             </div>
                             <div class="confirmation-price-row" style="display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; border-top: 1px solid var(--border-color); padding-top: 15px; color: var(--primary);">
                                 <span>Total Paid</span>
-                                <span>${formatPrice(order.total)}</span>
+                                <span>${formatPrice(order.total)}${order.paymentMethod === 'crypto' && order.cryptoAmountUsd ? ` ($${Number(order.cryptoAmountUsd).toFixed(2)} USD)` : ''}</span>
                             </div>
+                            ${order.paymentMethod === 'crypto' ? `
+                                <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-color); font-size: 0.85rem; color: #4a5568;">
+                                    <div><strong>Payment Method:</strong> ${order.cryptoMethodName || 'Crypto'}</div>
+                                    ${order.cryptoInvoiceCode ? `<div><strong>Invoice Code:</strong> ${order.cryptoInvoiceCode}</div>` : ''}
+                                    ${order.cryptoTxId || order.utr ? `<div style="word-break: break-all;"><strong>TxID / Ref:</strong> <code>${order.cryptoTxId || order.utr}</code></div>` : ''}
+                                </div>
+                            ` : ''}
                         </div>
 
                         <div style="margin-top: 10px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
@@ -395,7 +402,9 @@
                             Thank you, <strong>${order.customer.name}</strong>! Your order has been placed.
                         </p>
                         <p style="color: var(--text-muted); margin: 0 auto 25px auto; max-width: 480px; font-size: 0.95rem; line-height: 1.5;">
-                            We are verifying your payment UTR <strong>${order.utr}</strong> manually. Your order will be processed and shipped as soon as the payment is confirmed.
+                            ${order.paymentMethod === 'crypto'
+                                ? `We are verifying your crypto payment (${order.cryptoMethodName || 'Crypto'} — <strong>$${Number(order.cryptoAmountUsd || 0).toFixed(2)} USD</strong>, TxID: <strong style="word-break:break-all;">${order.cryptoTxId || order.utr}</strong>). This page updates automatically once Admin approves your order.`
+                                : `We are verifying your payment UTR <strong>${order.utr}</strong> manually. Your order will be processed and shipped as soon as the payment is confirmed.`}
                         </p>
                         
                         <div class="order-badge-id" style="margin-bottom: 25px; background-color: #f7fafc; color: var(--text-dark); padding: 8px 16px; display: inline-block; border-radius: 20px; font-weight: bold; border: 1px solid #e2e8f0;">
@@ -664,6 +673,10 @@
                         renderPendingVerificationUI(order);
                     }
                 } else if (status === 'pending_payment') {
+                    if (order.paymentMethod === 'crypto') {
+                        window.location.replace(`crypto-payment.html?orderId=${encodeURIComponent(order.id)}`);
+                        return;
+                    }
                     renderUtrSubmissionUI(order);
                 } else if (status === 'cancelled' || order.utr === 'Payment Failed') {
                     renderFailedUI(order);

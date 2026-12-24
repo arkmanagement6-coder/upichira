@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Payment | IKKO DIGITAL</title>
+    <link rel="stylesheet" href="style.css?v=2.7">
+    <style>
+        body {
+            background-color: #f4f6fb;
+            color: #1e293b;
+        }
+        .crypto-page-wrapper {
+            max-width: 1220px;
+            margin: 28px auto 60px auto;
+            padding: 0 20px;
+            font-family: 'Inter', var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        .crypto-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .crypto-page-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0;
+        }
+        .crypto-breadcrumb {
+            font-size: 0.85rem;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .crypto-breadcrumb a {
+            color: #111827;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .crypto-breadcrumb a:hover {
+            color: #0fa97b;
+        }
+        .order-pill-bar {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        }
+        .order-pill-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+        .order-id-chip {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: monospace;
+        }
+        .order-amount-chip {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+        }
+        .live-sync-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: #059669;
+            font-weight: 600;
+        }
+        .live-sync-dot::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+            animation: pulseDot 1.8s infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 0.6; }
+        }
+
+        /* Main White Card & Tabs (Matches Reference Screenshot) */
+        .crypto-shell-card {
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            padding: 20px 24px 28px 24px;
+            margin-bottom: 24px;
+        }
+        .crypto-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 24px;
+        }
+        .crypto-tab-btn {
+            position: relative;
+            background: transparent;
+            border: 1px solid transparent;
+            border-bottom: none;
+            padding: 11px 20px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #4b5563;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 6px 6px 0 0;
+            margin-bottom: -1px;
+            transition: all 0.15s ease;
+        }
+        .crypto-tab-btn:hover {
+            color: #4f46e5;
+        }
+        .crypto-tab-btn.active {
+            background: #ffffff;
+            color: #5b46f6;
+            border-color: #e5e7eb;
+            border-bottom: 2px solid #ffffff;
+        }
+        .crypto-tab-btn.active::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 6px solid #5b46f6;
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Tab 1: Crypto Layout (Screenshot 1) */
+        .crypto-main-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.95fr;
+            gap: 24px;
+            align-items: start;
+        }
+        .crypto-form-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+        .crypto-green-hero {
+            background: linear-gradient(135deg, #16a374 0%, #0d9468 100%);
+            color: #ffffff;
+            padding: 28px 20px;
+            text-align: center;
+        }
+        .crypto-hero-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2.5px solid rgba(255, 255, 255, 0.9);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+        .crypto-hero-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 0.2px;
+        }
+        .crypto-hero-sub {
+            font-size: 0.82rem;
+            opacity: 0.92;
+            margin-top: 6px;
+        }
+        .crypto-form-body {
+            padding: 22px;
+        }
+        .section-heading-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 14px;
+        }
+        .field-sub-label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .network-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .network-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .network-card:hover {
+            border-color: #94a3b8;
+            background: #f8fafc;
+        }
+        .network-card.selected {
+            border-color: #1e3a5f;
+            background: #eef2f9;
+            box-shadow: 0 0 0 1px #1e3a5f inset;
+        }
+        .network-coin-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .network-card-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .network-token-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.2;
+        }
+        .network-chain-name {
+            font-size: 0.78rem;
+            color: #6b7280;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .network-check-icon {
+            margin-left: auto;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #1e2959;
+            color: #ffffff;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .network-card.selected .network-check-icon {
+            display: inline-flex;
+        }
+
+        .amount-input-group {
+            display: flex;
+            align-items: stretch;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #ffffff;
+            margin-bottom: 8px;
+        }
+        .amount-prefix {
+            background: #f3f4f6;
+            color: #374151;
+            font-weight: 700;
+            padding: 10px 14px;
+            border-right: 1px solid #d1d5db;
+            display: flex;
+            align-items: center;
+        }
+        .amount-input-field {
+            border: none;
+            padding: 10px 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #111827;
+            width: 100%;
+            outline: none;
+            background: #f9fafb;
+        }
+        .conversion-note {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-bottom: 18px;
+        }
+        .btn-create-invoice {
+            width: 100%;
+            background: #0fa97b;
+            color: #ffffff;
+            border: none;
+            padding: 13px 18px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.18s ease, transform 0.1s ease;
+        }
+        .btn-create-invoice:hover {
+            background: #0b8f67;
+        }
+
+        /* Active Invoice Payment Box */
+        .active-invoice-box {
+            display: none;
+            margin-top: 22px;
+            border: 1.5px solid #a7f3d0;
+            background: #f8fffc;
+            border-radius: 10px;
+            padding: 20px;
+            animation: fadeSlideIn 0.25s ease;
+        }
+        .active-invoice-box.visible {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .invoice-header-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px dashed #a7f3d0;
+        }
+        .invoice-code-badge {
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #065f46;
+            background: #d1fae5;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .invoice-timer-pill {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #b45309;
+            background: #fef3c7;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .invoice-qr-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            margin: 14px 0;
+        }
+        .invoice-qr-frame {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #0fa97b;
+            box-shadow: 0 4px 14px rgba(15, 169, 123, 0.12);
+        }
+        .invoice-qr-frame img {
+            width: 210px;
+            height: 210px;
+            object-fit: contain;
+            display: block;
+        }
+        .exact-send-box {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-sizing: border-box;
+        }
+        .exact-send-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            font-weight: 600;
+            display: block;
+            text-align: left;
+        }
+        .exact-send-value {
+            font-family: monospace;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #0f766e;
+            word-break: break-all;
+            text-align: left;
+        }
+        .copy-mini-btn {
+            border: 1px solid #d1d5db;
+            background: #ffffff;
+            color: #374151;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+        .copy-mini-btn:hover {
+            border-color: #0fa97b;
+            color: #0fa97b;
+            background: #ecfdf5;
+        }
+        .crypto-direct-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px 16px;
+            border-radius: 7px;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            margin-top: 6px;
+            box-sizing: border-box;
+            transition: background 0.15s ease;
+        }
+        .crypto-direct-link-btn:hover {
+            background: #1d4ed8;
+        }
+        .btn-confirm-paid {
+            width: 100%;
+            margin-top: 14px;
+            background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+            color: #ffffff;
+            border: none;
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.15);
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .btn-confirm-paid:hover {
+            transform: translateY(-1px);
+            background: #0f172a;
+        }
+
+        /* Right Side: How to pay card */
+        .how-to-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 22px 24px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            margin-bottom: 18px;
+        }
+        .how-to-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0 0 18px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .how-to-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+        .how-to-step:last-child {
+            margin-bottom: 0;
+        }
+        .step-num-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #e6f7f2;
+            color: #0fa97b;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Real-Time Status Banner */
+        .realtime-status-banner {
+            display: none;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 22px;
+            text-align: center;
+        }
+        .realtime-status-banner.awaiting {
+            display: block;
+            background: #eff6ff;
+            border: 1.5px solid #93c5fd;
+            color: #1e3a8a;
+        }
+        .realtime-status-banner.approved {
+            display: block;
+            background: #ecfdf5;
+            border: 1.5px solid #6ee7b7;
+            color: #065f46;
+        }
+        .realtime-status-banner.rejected {
+            display: block;
+            background: #fef2f2;
+            border: 1.5px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        /* History Table Card (Screenshot 2) */
+        .history-card {
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            padding: 22px 24px;
+        }
+        .history-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0 0 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .history-table-wrap {
+            overflow-x: auto;
+        }
+        .clean-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        .clean-table th {
+            text-align: left;
+            padding: 12px 14px;
+            background: #f8fafc;
+            color: #111827;
+            font-weight: 700;
+            border-bottom: 1px solid #e5e7eb;
+            white-space: nowrap;
+        }
+        .clean-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #374151;
+            vertical-align: middle;
+        }
+        .status-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: lowercase;
+        }
+        .status-pill.pending_payment {
+            background: #fef3c7;
+            color: #b45309;
+        }
+        .status-pill.pending_verification {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        .status-pill.approved {
+            background: #d1fae5;
+            color: #047857;
+        }
+        .status-pill.rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        .status-pill.expired {
+            background: #e0e7ff;
+            color: #4f46e5;
+        }
+
+        /* Tab 2: Other Methods Layout (Screenshot 3) */
+        .other-methods-grid {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        .notice-lavender-box {
+            background: #eef1f9;
+            border: 1px solid #d5ddf0;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 18px;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+        .notice-red-line {
+            color: #dc2626;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+        }
+        .notice-blue-line {
+            color: #1e3a8a;
+            margin: 0;
+        }
+        .promo-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .promo-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .promo-card-header h4 {
+            margin: 0;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .currently-avail-pill {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #2563eb;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .promo-bonus-pill {
+            background: #fff1f2;
+            color: #e11d48;
+            border: 1px solid #fecdd3;
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .methods-table-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow-x: auto;
+            background: #ffffff;
+        }
+        .method-brand-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: #111827;
+            white-space: nowrap;
+        }
+        .method-icon-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .account-copy-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .account-teal-text {
+            color: #0d9488;
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+            word-break: break-all;
+        }
+        .copy-square-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+        .copy-square-btn:hover {
+            border-color: #0fa97b;
+            color: #0fa97b;
+            background: #ecfdf5;
+        }
+        .active-status-pill {
+            display: inline-block;
+            border: 1px solid #6ee7b7;
+            background: #ecfdf5;
+            color: #059669;
+            font-weight: 700;
+            font-size: 0.76rem;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        .btn-pay-method {
+            background: #0fa97b;
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-pay-method:hover {
+            background: #0b8f67;
+        }
+
+        /* Modal Styles */
+        .crypto-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .crypto-modal-overlay.open {
+            display: flex;
+        }
+        .crypto-modal-box {
+            background: #ffffff;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+        }
+        .crypto-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: #6b7280;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .crypto-modal-title {
+            margin: 0 0 6px 0;
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #111827;
+        }
+        .modal-form-group {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .modal-form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+        .modal-form-group input,
+        .modal-form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 0.92rem;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .modal-form-group input:focus,
+        .modal-form-group textarea:focus {
+            border-color: #0fa97b;
+        }
+
+        /* Toast Notification */
+        .copy-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #111827;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 10000;
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .crypto-main-grid,
+            .other-methods-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 520px) {
+            .network-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .crypto-shell-card,
+            .history-card {
+                padding: 16px;
+            }
+        }
+    </style>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="crypto-page-wrapper">
+        <div class="crypto-topbar">
+            <h1 class="crypto-page-title">Crypto Payment</h1>
+            <div class="crypto-breadcrumb">
+                <a href="index.html">Home</a>
+                <span>&rsaquo;</span>
+                <a href="checkout.html">Checkout</a>
+                <span>&rsaquo;</span>
+                <span>Crypto Payment</span>
+            </div>
+        </div>
+
+        <!-- Order Summary Bar -->
+        <div class="order-pill-bar">
+            <div class="order-pill-left">
+                <span>Order: <span class="order-id-chip" id="top-order-id">Loading...</span></span>
+                <span class="order-amount-chip" id="top-order-amount">$0.00 USD (Rs. 0.00)</span>
+            </div>
+            <div class="live-sync-dot" id="live-sync-indicator">Real-time Admin Sync Active</div>
+        </div>
+
+        <!-- Real-Time Order Verification Status Banner -->
+        <div class="realtime-status-banner" id="realtime-status-banner"></div>
+
+        <!-- Main Tabbed Card -->
+        <div class="crypto-shell-card">
+            <div class="crypto-tabs">
+                <button class="crypto-tab-btn active" id="tab-btn-crypto" onclick="switchCryptoTab('crypto')">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                    Crypto
+                </button>
+                <button class="crypto-tab-btn" id="tab-btn-other" onclick="switchCryptoTab('other')">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 21h18"></path><path d="M3 10h18"></path><path d="M5 6l7-3 7 3"></path><path d="M4 10v11"></path><path d="M20 10v11"></path><path d="M8 14v3"></path><path d="M12 14v3"></path><path d="M16 14v3"></path></svg>
+                    Other methods
+                </button>
+            </div>
+
+            <!-- TAB 1: CRYPTO -->
+            <div class="tab-pane active" id="tab-pane-crypto">
+                <div class="crypto-main-grid">
+                    <!-- Left: Create Invoice & Active QR Card -->
+                    <div class="crypto-form-card">
+                        <div class="crypto-green-hero">
+                            <div class="crypto-hero-icon">₮</div>
+                            <h2 class="crypto-hero-title">Pay with Crypto (USDT / USDC)</h2>
+                            <div class="crypto-hero-sub" id="hero-order-sub">Exact order amount auto-filled below</div>
+                        </div>
+
+                        <div class="crypto-form-body">
+                            <div class="section-heading-row">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="#0fa97b" stroke-width="2" fill="none"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                                <span>Create payment invoice</span>
+                            </div>
+
+                            <label class="field-sub-label">Choose network / token</label>
+                            <div class="network-cards-grid" id="network-cards-container">
+                                <!-- Populated dynamically from Admin settings -->
+                            </div>
+
+                            <label class="field-sub-label" for="crypto-usd-amount">Amount (USD)</label>
+                            <div class="amount-input-group">
+                                <span class="amount-prefix">$</span>
+                                <input type="text" id="crypto-usd-amount" class="amount-input-field" readonly value="0.00">
+                            </div>
+                            <div class="conversion-note" id="conversion-rate-note">
+                                Conversion ≈ 1.00$ / 1 USDT. Send the exact amount shown.
+                            </div>
+
+                            <button type="button" class="btn-create-invoice" id="btn-create-invoice" onclick="createOrShowInvoice()">
+                                <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2.2" fill="none"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                Create payment invoice
+                            </button>
+
+                            <!-- Active Invoice Box (QR + Address + Link + Confirm Button) -->
+                            <div class="active-invoice-box" id="active-invoice-box">
+                                <div class="invoice-header-strip">
+                                    <span class="invoice-code-badge" id="inv-code-display">USDT000000000</span>
+                                    <span class="invoice-timer-pill">⏱ Expires in <span id="inv-countdown">15:00</span></span>
+                                </div>
+
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.85rem;">
+                                    <span>Selected Network: <strong id="inv-network-label" style="color: #065f46;">USDT (TRC20)</strong></span>
+                                    <span style="color: #dc2626; font-weight: 700; font-size: 0.78rem;">Send EXACT amount!</span>
+                                </div>
+
+                                <div class="invoice-qr-section">
+                                    <div class="invoice-qr-frame">
+                                        <img id="inv-qr-img" src="" alt="Crypto QR Code">
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: #4b5563;">
+                                        Scan QR with Binance, Trust Wallet, MetaMask, Bybit, or any crypto wallet
+                                    </div>
+                                </div>
+
+                                <div class="exact-send-box" style="margin-bottom: 10px;">
+                                    <div>
+                                        <span class="exact-send-label">Exact Amount to Send</span>
+                                        <span class="exact-send-value" id="inv-exact-amount">0.00 USDT</span>
+                                    </div>
+                                    <button type="button" class="copy-mini-btn" onclick="copyTextValue(currentOrderUsdAmount.toFixed(2), 'Amount copied!')">Copy</button>
+                                </div>
+
+                                <div class="exact-send-box" style="margin-bottom: 10px;">
+                                    <div style="min-width: 0; flex: 1;">
+                                        <span class="exact-send-label" id="inv-address-label">Wallet Address</span>
+                                        <span class="exact-send-value" id="inv-wallet-address">-</span>
+                                    </div>
+                                    <button type="button" class="copy-mini-btn" onclick="copyTextValue(document.getElementById('inv-wallet-address').innerText, 'Wallet address copied!')">Copy</button>
+                                </div>
+
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="crypto-direct-link-btn" id="inv-pay-link-btn" style="display: none;">
+                                    🔗 Open Direct Crypto Payment Link
+                                </a>
+
+                                <button type="button" class="btn-confirm-paid" onclick="openConfirmPaymentModal('network')">
+                                    ✅ I Have Paid — Send Confirmation to Admin
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: How to Pay + Order Summary -->
+                    <div>
+                        <div class="how-to-card">
+                            <h3 class="how-to-title">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="#0fa97b" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                How to pay
+                            </h3>
+                            <div class="how-to-step">
+                                <span class="step-num-circle">1</span>
+                                <div>Choose your preferred <strong>network / token</strong>, check your auto-filled order amount, then click <strong>Create payment invoice</strong>.</div>
+                            </div>
+                            <div class="how-to-step">
+                                <span class="step-num-circle">2</span>
+                                <div>Scan the <strong>QR code</strong>, copy the wallet address, or use the direct crypto payment link and send the <strong>EXACT displayed amount</strong> on the matching network.</div>
+                            </div>
+                            <div class="how-to-step">
+                                <span class="step-num-circle">3</span>
+                                <div>Click <strong>"I Have Paid — Send Confirmation to Admin"</strong> and submit your Transaction ID (TxID). Admin will receive it in real time and approve your order (usually 1–3 minutes).</div>
+                            </div>
+                        </div>
+
+                        <!-- Order Items Summary Card -->
+                        <div class="how-to-card" id="crypto-order-items-card">
+                            <h3 class="how-to-title">Order Summary</h3>
+                            <div id="crypto-order-items-list" style="display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem;"></div>
+                            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e5e7eb; display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem;">
+                                <span>Total Payable</span>
+                                <span id="sidebar-total-payable" style="color: #059669;">$0.00 USD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: OTHER METHODS (Matches Screenshot 3) -->
+            <div class="tab-pane" id="tab-pane-other">
+                <div class="other-methods-grid">
+                    <!-- Left Column: Notice & Promotions -->
+                    <div>
+                        <div class="notice-lavender-box">
+                            <p class="notice-red-line" id="other-notice-red"></p>
+                            <p class="notice-blue-line" id="other-notice-manual"></p>
+                        </div>
+
+                        <div class="promo-card">
+                            <div class="promo-card-header">
+                                <h4>🎁 Additional promotion</h4>
+                                <span class="currently-avail-pill">Currently available</span>
+                            </div>
+                            <table class="clean-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Deposit amount</th>
+                                        <th>Additional promotion</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="other-promotions-tbody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Manual Payment Methods Table -->
+                    <div class="methods-table-card">
+                        <table class="clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Account number / Wallet</th>
+                                    <th>Account holder / Network</th>
+                                    <th>Status</th>
+                                    <th>Pay</th>
+                                </tr>
+                            </thead>
+                            <tbody id="other-methods-tbody">
+                                <!-- Populated dynamically from Admin settings -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crypto Payment History Table (Matches Screenshot 2) -->
+        <div class="history-card">
+            <h3 class="history-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="#374151" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                USDT / Crypto Payment History
+            </h3>
+            <div class="history-table-wrap">
+                <table class="clean-table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Order ID</th>
+                            <th>USDT / USD</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="crypto-history-tbody">
+                        <tr><td colspan="6" style="text-align: center; color: #9ca3af; padding: 24px;">No crypto invoices yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Other Method QR & Pay Modal -->
+    <div class="crypto-modal-overlay" id="other-method-modal">
+        <div class="crypto-modal-box">
+            <button class="crypto-modal-close" onclick="closeOtherMethodModal()">&times;</button>
+            <h3 class="crypto-modal-title" id="om-modal-title">Pay via Method</h3>
+            <p id="om-modal-holder" style="font-size: 0.85rem; color: #6b7280; margin: 0 0 16px 0;"></p>
+
+            <div class="invoice-qr-section" style="margin-top: 0;">
+                <div class="invoice-qr-frame">
+                    <img id="om-modal-qr" src="" alt="Payment QR Code">
+                </div>
+            </div>
+
+            <div class="exact-send-box" style="margin-bottom: 10px;">
+                <div>
+                    <span class="exact-send-label">Exact Product Payment Amount</span>
+                    <span class="exact-send-value" id="om-modal-amount">$0.00 USD</span>
+                </div>
+                <button type="button" class="copy-mini-btn" onclick="copyTextValue(currentOrderUsdAmount.toFixed(2), 'Amount copied!')">Copy</button>
+            </div>
+
+            <div class="exact-send-box" style="margin-bottom: 12px;">
+                <div style="min-width: 0; flex: 1;">
+                    <span class="exact-send-label">Account / Wallet Address</span>
+                    <span class="exact-send-value" id="om-modal-account">-</span>
+                </div>
+                <button type="button" class="copy-mini-btn" onclick="copyTextValue(document.getElementById('om-modal-account').innerText, 'Copied!')">Copy</button>
+            </div>
+
+            <a href="#" target="_blank" rel="noopener noreferrer" class="crypto-direct-link-btn" id="om-modal-paylink" style="display: none;">
+                🔗 Open Payment Link
+            </a>
+
+            <button type="button" class="btn-confirm-paid" onclick="closeOtherMethodModal(); openConfirmPaymentModal('other');">
+                ✅ I Have Paid — Send Confirmation to Admin
+            </button>
+        </div>
+    </div>
+
+    <!-- Payment Confirmation Submission Modal (Sends Real-Time Notification to Admin) -->
+    <div class="crypto-modal-overlay" id="confirm-paid-modal">
+        <div class="crypto-modal-box">
+            <button class="crypto-modal-close" onclick="closeConfirmPaymentModal()">&times;</button>
+            <h3 class="crypto-modal-title">Confirm Crypto Payment</h3>
+            <p style="font-size: 0.85rem; color: #4b5563; margin: 0 0 16px 0; line-height: 1.45;">
+                Enter your Transaction Hash (TxID) or Payment Reference below so Admin can verify and approve your order in real time.
+            </p>
+
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: 0.84rem;">
+                <div><strong>Method:</strong> <span id="confirm-method-summary">-</span></div>
+                <div><strong>Amount:</strong> <span id="confirm-amount-summary" style="color: #059669; font-weight: 700;">$0.00 USD</span></div>
+            </div>
+
+            <form onsubmit="submitCryptoConfirmation(event)">
+                <div class="modal-form-group">
+                    <label for="crypto-txid-input">Transaction Hash (TxID) / Reference ID *</label>
+                    <input type="text" id="crypto-txid-input" required placeholder="Paste TxID, Binance Order ID, or RedotPay Ref..." autocomplete="off">
+                </div>
+
+                <div class="modal-form-group">
+                    <label for="crypto-screenshot-input">Payment Screenshot (Optional but speeds up approval)</label>
+                    <input type="file" id="crypto-screenshot-input" accept="image/*" onchange="handleCryptoScreenshotUpload(this)">
+                    <div id="crypto-screenshot-preview-wrap" style="display: none; margin-top: 8px;">
+                        <img id="crypto-screenshot-preview" src="" style="max-height: 120px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    </div>
+                </div>
+
+                <div class="modal-form-group">
+                    <label for="crypto-note-input">Sender Wallet / Note (Optional)</label>
+                    <input type="text" id="crypto-note-input" placeholder="e.g. Sent from Binance / Trust Wallet">
+                </div>
+
+                <button type="submit" class="btn-create-invoice" id="btn-submit-crypto-confirm" style="padding: 13px;">
+                    🚀 Submit Payment Confirmation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="copy-toast" id="copy-toast">Copied!</div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="app-core.js?v=32.0"></script>
+    <script>
+        let currentOrder = null;
+        let currentOrderId = '';
+        let currentOrderInr = 0;
+        let currentOrderUsdAmount = 0;
+        let cryptoCfg = null;
+        let selectedNetwork = null;
+        let selectedOtherMethod = null;
+        let activeConfirmSource = 'network';
+        let uploadedScreenshotBase64 = '';
+        let invoiceTimerInterval = null;
+        let orderUnsubscribe = null;
+
+        function showToast(msg) {
+            const toast = document.getElementById('copy-toast');
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 2200);
+        }
+
+        function copyTextValue(text, msg = 'Copied!') {
+            if (!text) return;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✓ ' + msg);
+            }).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('✓ ' + msg);
+            });
+        }
+
+        function switchCryptoTab(tab) {
+            document.getElementById('tab-btn-crypto').classList.toggle('active', tab === 'crypto');
+            document.getElementById('tab-btn-other').classList.toggle('active', tab === 'other');
+            document.getElementById('tab-pane-crypto').classList.toggle('active', tab === 'crypto');
+            document.getElementById('tab-pane-other').classList.toggle('active', tab === 'other');
+        }
+
+        function resolveCryptoPayLink(rawLink, amountUsd, orderId) {
+            if (!rawLink || !rawLink.trim()) return '';
+            let link = rawLink.trim();
+            link = link.replace(/\{amount\}/gi, encodeURIComponent(amountUsd.toFixed(2)));
+            link = link.replace(/\{orderId\}/gi, encodeURIComponent(orderId || ''));
+            return link;
+        }
+
+        function buildQrUrl(customQr, fallbackData) {
+            if (customQr && customQr.trim()) return customQr.trim();
+            return `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(fallbackData || 'crypto')}`;
+        }
+
+        function getMethodBadgeStyle(name) {
+            const n = (name || '').toLowerCase();
+            if (n.includes('usdt')) return { bg: '#10b981', text: '₮' };
+            if (n.includes('usdc')) return { bg: '#2563eb', text: '$' };
+            if (n.includes('redot')) return { bg: '#e11d48', text: 'R' };
+            if (n.includes('skrill')) return { bg: '#7c3aed', text: 'S' };
+            if (n.includes('eth')) return { bg: '#4f46e5', text: 'Ξ' };
+            if (n.includes('binance')) return { bg: '#eab308', text: 'B' };
+            if (n.includes('bit') || n.includes('btc')) return { bg: '#f97316', text: '₿' };
+            return { bg: '#0f766e', text: (name || 'C').charAt(0).toUpperCase() };
+        }
+
+        function renderNetworksGrid() {
+            const container = document.getElementById('network-cards-container');
+            const networks = (cryptoCfg.networks || []).filter(n => n.active !== false);
+
+            if (networks.length === 0) {
+                container.innerHTML = '<div style="grid-column: 1/-1; color: #6b7280; font-size: 0.9rem;">No active crypto networks configured in Admin.</div>';
+                return;
+            }
+
+            if (!selectedNetwork || !networks.find(n => n.id === selectedNetwork.id)) {
+                selectedNetwork = networks[0];
+            }
+
+            container.innerHTML = networks.map(net => {
+                const isSelected = selectedNetwork && selectedNetwork.id === net.id;
+                const badgeColor = net.color || (net.token === 'USDC' ? '#2563eb' : '#10b981');
+                const symbol = net.token === 'BTC' ? '₿' : (net.token === 'ETH' ? 'Ξ' : (net.token === 'USDC' ? '$' : '₮'));
+                return `
+                    <div class="network-card ${isSelected ? 'selected' : ''}" onclick="selectCryptoNetwork('${net.id}')">
+                        <div class="network-coin-badge" style="background: ${badgeColor};">${symbol}</div>
+                        <div class="network-card-info">
+                            <span class="network-token-name">${net.token || 'USDT'}</span>
+                            <span class="network-chain-name">${net.network || 'TRC20'}</span>
+                        </div>
+                        <span class="network-check-icon">
+                            <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="3" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectCryptoNetwork(netId) {
+            const networks = (cryptoCfg.networks || []).filter(n => n.active !== false);
+            const found = networks.find(n => n.id === netId);
+            if (!found) return;
+            selectedNetwork = found;
+            renderNetworksGrid();
+
+            // If invoice panel is already open, live-update its QR/address/link immediately
+            const invBox = document.getElementById('active-invoice-box');
+            if (invBox.classList.contains('visible')) {
+                populateActiveInvoice(found);
+            }
+        }
+
+        async function createOrShowInvoice() {
+            if (!selectedNetwork) {
+                alert('Please select a crypto network first.');
+                return;
+            }
+            populateActiveInvoice(selectedNetwork);
+            const invBox = document.getElementById('active-invoice-box');
+            invBox.classList.add('visible');
+            invBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            // Sync selected network & invoice code to Firestore in real-time so Admin can see active invoice
+            if (currentOrder) {
+                currentOrder.cryptoToken = selectedNetwork.token;
+                currentOrder.cryptoNetwork = selectedNetwork.network;
+                currentOrder.cryptoMethodName = `${selectedNetwork.token} (${selectedNetwork.network})`;
+                currentOrder.cryptoAddressUsed = selectedNetwork.address;
+                currentOrder.cryptoAmountUsd = currentOrderUsdAmount;
+                if (!currentOrder.cryptoInvoiceCode) {
+                    currentOrder.cryptoInvoiceCode = `USDT${Date.now()}${Math.floor(10 + Math.random() * 89)}`;
+                }
+                await saveOrder(currentOrder);
+                renderHistoryTable();
+            }
+
+            startInvoiceTimer(900); // 15 minutes
+        }
+
+        function populateActiveInvoice(net) {
+            const invoiceCode = (currentOrder && currentOrder.cryptoInvoiceCode) ? currentOrder.cryptoInvoiceCode : `USDT${Date.now()}`;
+            document.getElementById('inv-code-display').innerText = invoiceCode;
+            document.getElementById('inv-network-label').innerText = `${net.token} (${net.network})`;
+            document.getElementById('inv-exact-amount').innerText = `${currentOrderUsdAmount.toFixed(2)} ${net.token}`;
+            document.getElementById('inv-address-label').innerText = `${net.token} (${net.network}) Wallet Address`;
+            document.getElementById('inv-wallet-address').innerText = net.address || 'Not configured in Admin';
+
+            const payLink = resolveCryptoPayLink(net.payLink, currentOrderUsdAmount, currentOrderId);
+            const linkBtn = document.getElementById('inv-pay-link-btn');
+            if (payLink) {
+                linkBtn.href = payLink;
+                linkBtn.style.display = 'inline-flex';
+            } else {
+                linkBtn.style.display = 'none';
+            }
+
+            const qrData = payLink || net.address || '';
+            document.getElementById('inv-qr-img').src = buildQrUrl(net.qrUrl, qrData);
+        }
+
+        function startInvoiceTimer(seconds) {
+            clearInterval(invoiceTimerInterval);
+            let remaining = seconds;
+            const el = document.getElementById('inv-countdown');
+            function tick() {
+                const mins = Math.floor(remaining / 60);
+                const secs = remaining % 60;
+                el.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                if (remaining <= 0) {
+                    clearInterval(invoiceTimerInterval);
+                    el.innerText = 'EXPIRED';
+                }
+                remaining--;
+            }
+            tick();
+            invoiceTimerInterval = setInterval(tick, 1000);
+        }
+
+        function renderOtherMethodsTab() {
+            document.getElementById('other-notice-red').innerText = cryptoCfg.noticeText || '';
+            document.getElementById('other-notice-manual').innerText = '• ' + (cryptoCfg.manualNoticeText || '');
+
+            // Promotions
+            const promoTbody = document.getElementById('other-promotions-tbody');
+            const promos = cryptoCfg.promotions || [];
+            if (promos.length === 0) {
+                promoTbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #9ca3af;">No active promotions</td></tr>';
+            } else {
+                promoTbody.innerHTML = promos.map((p, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td style="font-weight: 700; color: #1e3a8a;">${p.amount}</td>
+                        <td><span class="promo-bonus-pill">${p.bonus}</span></td>
+                    </tr>
+                `).join('');
+            }
+
+            // Other methods rows
+            const tbody = document.getElementById('other-methods-tbody');
+            const methods = (cryptoCfg.otherMethods || []).filter(m => m.active !== false);
+            if (methods.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #9ca3af; padding: 24px;">No manual methods configured in Admin.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = methods.map(m => {
+                const badge = getMethodBadgeStyle(m.name);
+                const safeAccount = (m.account || '').replace(/'/g, "\\'");
+                return `
+                    <tr>
+                        <td>
+                            <div class="method-brand-cell">
+                                <span class="method-icon-circle" style="background: ${badge.bg};">${badge.text}</span>
+                                <span>${m.name}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="account-copy-wrap">
+                                <span class="account-teal-text">${m.account || '-'}</span>
+                                <button type="button" class="copy-square-btn" title="Copy" onclick="copyTextValue('${safeAccount}', '${m.name} account copied!')">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </td>
+                        <td style="color: #4b5563; font-size: 0.85rem;">${m.holder || ''}</td>
+                        <td><span class="active-status-pill">Active</span></td>
+                        <td>
+                            <button type="button" class="btn-pay-method" onclick="openOtherMethodModal('${m.id}')">QR / Pay</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openOtherMethodModal(methodId) {
+            const methods = (cryptoCfg.otherMethods || []).filter(m => m.active !== false);
+            const method = methods.find(m => m.id === methodId);
+            if (!method) return;
+            selectedOtherMethod = method;
+
+            document.getElementById('om-modal-title').innerText = `Pay via ${method.name}`;
+            document.getElementById('om-modal-holder').innerText = method.holder || 'Manual Transfer';
+            document.getElementById('om-modal-amount').innerText = `$${currentOrderUsdAmount.toFixed(2)} USD (${formatPrice(currentOrderInr)})`;
+            document.getElementById('om-modal-account').innerText = method.account || '-';
+
+            const payLink = resolveCryptoPayLink(method.payLink, currentOrderUsdAmount, currentOrderId);
+            const linkBtn = document.getElementById('om-modal-paylink');
+            if (payLink) {
+                linkBtn.href = payLink;
+                linkBtn.style.display = 'inline-flex';
+            } else {
+                linkBtn.style.display = 'none';
+            }
+
+            document.getElementById('om-modal-qr').src = buildQrUrl(method.qrUrl, payLink || method.account);
+            document.getElementById('other-method-modal').classList.add('open');
+        }
+
+        function closeOtherMethodModal() {
+            document.getElementById('other-method-modal').classList.remove('open');
+        }
+
+        function openConfirmPaymentModal(source) {
+            activeConfirmSource = source;
+            let methodText = 'Crypto';
+            if (source === 'other' && selectedOtherMethod) {
+                methodText = `${selectedOtherMethod.name} (${selectedOtherMethod.holder || selectedOtherMethod.account})`;
+            } else if (selectedNetwork) {
+                methodText = `${selectedNetwork.token} (${selectedNetwork.network})`;
+            }
+            document.getElementById('confirm-method-summary').innerText = methodText;
+            document.getElementById('confirm-amount-summary').innerText = `$${currentOrderUsdAmount.toFixed(2)} USD (${formatPrice(currentOrderInr)})`;
+            document.getElementById('crypto-txid-input').value = '';
+            document.getElementById('crypto-note-input').value = '';
+            document.getElementById('crypto-screenshot-input').value = '';
+            document.getElementById('crypto-screenshot-preview-wrap').style.display = 'none';
+            uploadedScreenshotBase64 = '';
+            document.getElementById('confirm-paid-modal').classList.add('open');
+            setTimeout(() => document.getElementById('crypto-txid-input').focus(), 100);
+        }
+
+        function closeConfirmPaymentModal() {
+            document.getElementById('confirm-paid-modal').classList.remove('open');
+        }
+
+        function handleCryptoScreenshotUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 750;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+                    else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    uploadedScreenshotBase64 = canvas.toDataURL('image/jpeg', 0.72);
+                    document.getElementById('crypto-screenshot-preview').src = uploadedScreenshotBase64;
+                    document.getElementById('crypto-screenshot-preview-wrap').style.display = 'block';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function submitCryptoConfirmation(e) {
+            e.preventDefault();
+            const txId = document.getElementById('crypto-txid-input').value.trim();
+            const note = document.getElementById('crypto-note-input').value.trim();
+            if (!txId || txId.length < 4) {
+                alert('Please enter a valid Transaction Hash (TxID) or Payment Reference.');
+                return;
+            }
+
+            const submitBtn = document.getElementById('btn-submit-crypto-confirm');
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Sending Confirmation to Admin...';
+
+            try {
+                let methodName = 'Crypto';
+                let token = 'USDT';
+                let network = 'TRC20';
+                let addressUsed = '';
+
+                if (activeConfirmSource === 'other' && selectedOtherMethod) {
+                    methodName = selectedOtherMethod.name;
+                    token = selectedOtherMethod.name;
+                    network = selectedOtherMethod.holder || 'Manual';
+                    addressUsed = selectedOtherMethod.account || '';
+                } else if (selectedNetwork) {
+                    methodName = `${selectedNetwork.token} (${selectedNetwork.network})`;
+                    token = selectedNetwork.token;
+                    network = selectedNetwork.network;
+                    addressUsed = selectedNetwork.address || '';
+                }
+
+                if (currentOrder) {
+                    currentOrder.status = 'pending_verification';
+                    currentOrder.paymentMethod = 'crypto';
+                    currentOrder.utr = txId;
+                    currentOrder.cryptoTxId = txId;
+                    currentOrder.cryptoNote = note;
+                    currentOrder.cryptoMethodName = methodName;
+                    currentOrder.cryptoToken = token;
+                    currentOrder.cryptoNetwork = network;
+                    currentOrder.cryptoAddressUsed = addressUsed;
+                    currentOrder.cryptoAmountUsd = currentOrderUsdAmount;
+                    currentOrder.cryptoPaidAt = new Date().toISOString();
+                    if (!currentOrder.cryptoInvoiceCode) {
+                        currentOrder.cryptoInvoiceCode = `USDT${Date.now()}${Math.floor(10 + Math.random() * 89)}`;
+                    }
+                    if (uploadedScreenshotBase64) {
+                        currentOrder.screenshot = uploadedScreenshotBase64;
+                    }
+
+                    await saveOrder(currentOrder);
+                }
+
+                // Clear cart now that payment confirmation has been sent
+                if (typeof clearCart === 'function') clearCart();
+
+                closeConfirmPaymentModal();
+                renderStatusBanner(currentOrder);
+                renderHistoryTable();
+                showToast('✓ Payment confirmation sent to Admin in real time!');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+                console.error('Error submitting crypto confirmation:', err);
+                alert('Failed to send confirmation: ' + err.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = '🚀 Submit Payment Confirmation';
+            }
+        }
+
+        function renderStatusBanner(order) {
+            const banner = document.getElementById('realtime-status-banner');
+            if (!order) {
+                banner.className = 'realtime-status-banner';
+                banner.innerHTML = '';
+                return;
+            }
+            const status = (order.status || '').toLowerCase();
+            if (status === 'pending_verification') {
+                banner.className = 'realtime-status-banner awaiting';
+                banner.innerHTML = `
+                    <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">⏳ Payment Confirmation Sent — Waiting for Admin Approval</div>
+                    <div style="font-size: 0.9rem; margin-bottom: 10px;">
+                        Method: <strong>${order.cryptoMethodName || 'Crypto'}</strong> &bull;
+                        Amount: <strong>$${Number(order.cryptoAmountUsd || currentOrderUsdAmount).toFixed(2)} USD</strong> &bull;
+                        TxID: <code style="background: rgba(255,255,255,0.7); padding: 2px 6px; border-radius: 4px;">${order.cryptoTxId || order.utr}</code>
+                    </div>
+                    <div style="font-size: 0.82rem; opacity: 0.85;">This page updates automatically in real time as soon as Admin approves your payment.</div>
+                `;
+            } else if (['pending', 'success', 'delivered', 'completed'].includes(status)) {
+                banner.className = 'realtime-status-banner approved';
+                banner.innerHTML = `
+                    <div style="font-size: 1.25rem; font-weight: 800; margin-bottom: 6px;">✅ Payment Approved! Your Order is Confirmed</div>
+                    <div style="font-size: 0.92rem; margin-bottom: 14px;">
+                        Order <strong>${order.id}</strong> ($${Number(order.cryptoAmountUsd || currentOrderUsdAmount).toFixed(2)} USD) has been verified and approved by Admin.
+                    </div>
+                    <a href="order-confirmation.html?orderId=${encodeURIComponent(order.id)}" style="display: inline-block; background: #059669; color: white; padding: 10px 22px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">View Order Receipt →</a>
+                `;
+            } else if (status === 'cancelled') {
+                banner.className = 'realtime-status-banner rejected';
+                banner.innerHTML = `
+                    <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">❌ Payment Not Verified / Rejected</div>
+                    <div style="font-size: 0.88rem;">Admin could not verify TxID <strong>${order.cryptoTxId || order.utr || 'N/A'}</strong>. Please verify your transfer and submit confirmation again below.</div>
+                `;
+            } else {
+                banner.className = 'realtime-status-banner';
+                banner.innerHTML = '';
+            }
+        }
+
+        function renderOrderSummary() {
+            const listEl = document.getElementById('crypto-order-items-list');
+            const totalEl = document.getElementById('sidebar-total-payable');
+            if (!currentOrder || !Array.isArray(currentOrder.items) || currentOrder.items.length === 0) {
+                listEl.innerHTML = '<div style="color: #6b7280;">No order items found.</div>';
+                totalEl.innerText = `$${currentOrderUsdAmount.toFixed(2)} USD`;
+                return;
+            }
+            listEl.innerHTML = currentOrder.items.map(item => `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <img src="${item.image}" alt="" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; border: 1px solid #e5e7eb;">
+                    <div style="flex: 1; min-width: 0;">
+                        <div style="font-weight: 600; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.title}</div>
+                        <div style="font-size: 0.78rem; color: #6b7280;">Qty: ${item.qty}</div>
+                    </div>
+                    <div style="font-weight: 700; color: #111827;">${item.price}</div>
+                </div>
+            `).join('');
+            totalEl.innerText = `$${currentOrderUsdAmount.toFixed(2)} USD (${formatPrice(currentOrderInr)})`;
+        }
+
+        function renderHistoryTable() {
+            const tbody = document.getElementById('crypto-history-tbody');
+            const orders = (getOrders() || []).filter(o => o.paymentMethod === 'crypto');
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #9ca3af; padding: 24px;">No crypto payment invoices yet.</td></tr>';
+                return;
+            }
+            const sorted = [...orders].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 15);
+            tbody.innerHTML = sorted.map(o => {
+                const st = (o.status || '').toLowerCase();
+                let pillClass = 'pending_payment';
+                let pillLabel = 'pending';
+                if (st === 'pending_verification') { pillClass = 'pending_verification'; pillLabel = 'awaiting approval'; }
+                else if (['pending', 'success', 'delivered', 'completed'].includes(st)) { pillClass = 'approved'; pillLabel = 'approved'; }
+                else if (st === 'cancelled') { pillClass = 'rejected'; pillLabel = 'rejected'; }
+
+                const dt = new Date(o.date);
+                const formattedDate = `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+                const rate = Number(cryptoCfg && cryptoCfg.usdRate) || 85;
+                const usd = o.cryptoAmountUsd !== undefined ? Number(o.cryptoAmountUsd) : (Number(o.total || 0) / rate);
+
+                return `
+                    <tr>
+                        <td style="font-family: monospace; color: #4b5563;">${o.cryptoInvoiceCode || o.id}</td>
+                        <td><strong>${o.id}</strong></td>
+                        <td style="font-weight: 700; color: #111827;">${usd.toFixed(2)}</td>
+                        <td style="font-size: 0.82rem; color: #4b5563;">${o.cryptoMethodName || (o.cryptoToken ? o.cryptoToken + ' ' + (o.cryptoNetwork || '') : 'Crypto')}</td>
+                        <td><span class="status-pill ${pillClass}">${pillLabel}</span></td>
+                        <td style="color: #6b7280;">${formattedDate}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function subscribeOrderRealtime(orderId) {
+            const settings = getSettings();
+            if (!settings.firebaseEnabled || !orderId) return;
+            const db = await initFirebase();
+            if (!db) return;
+
+            orderUnsubscribe = db.collection('orders').doc(orderId).onSnapshot((doc) => {
+                if (!doc.exists) return;
+                const remoteOrder = doc.data();
+                const orders = getOrders() || [];
+                const idx = orders.findIndex(o => o.id === orderId);
+                if (idx !== -1) {
+                    orders[idx] = { ...orders[idx], ...remoteOrder };
+                    currentOrder = orders[idx];
+                } else {
+                    orders.push(remoteOrder);
+                    currentOrder = remoteOrder;
+                }
+                localStorage.setItem('ikko_orders', JSON.stringify(orders));
+                renderStatusBanner(currentOrder);
+                renderHistoryTable();
+            }, err => {
+                console.error('[Crypto Real-Time] Listener error:', err);
+            });
+        }
+
+        window.addEventListener('load', async () => {
+            if (typeof window.renderHeader === 'function') window.renderHeader();
+            if (typeof window.renderFooter === 'function') window.renderFooter();
+
+            if (window.settingsLoadingPromise) {
+                await window.settingsLoadingPromise;
+            }
+
+            const settings = getSettings();
+            cryptoCfg = settings.cryptoSettings || getDefaultCryptoSettings();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            currentOrderId = urlParams.get('orderId') || '';
+
+            const orders = getOrders() || [];
+            if (currentOrderId) {
+                currentOrder = orders.find(o => o.id === currentOrderId) || null;
+            }
+            // Fallback: fetch from Firestore if not in localStorage
+            if (!currentOrder && currentOrderId && settings.firebaseEnabled) {
+                const db = await initFirebase();
+                if (db) {
+                    try {
+                        const doc = await db.collection('orders').doc(currentOrderId).get();
+                        if (doc.exists) {
+                            currentOrder = doc.data();
+                            orders.push(currentOrder);
+                            localStorage.setItem('ikko_orders', JSON.stringify(orders));
+                        }
+                    } catch (e) {}
+                }
+            }
+            // Fallback: use most recent crypto order if opened without orderId
+            if (!currentOrder) {
+                const cryptoOrders = orders.filter(o => o.paymentMethod === 'crypto');
+                if (cryptoOrders.length > 0) {
+                    currentOrder = cryptoOrders[cryptoOrders.length - 1];
+                    currentOrderId = currentOrder.id;
+                }
+            }
+
+            const rate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 85;
+            if (currentOrder) {
+                currentOrderInr = Number(currentOrder.total) || 0;
+                currentOrderUsdAmount = currentOrder.cryptoAmountUsd
+                    ? Number(currentOrder.cryptoAmountUsd)
+                    : Number((currentOrderInr / rate).toFixed(2));
+            } else {
+                currentOrderInr = typeof getCartTotal === 'function' ? getCartTotal() : 0;
+                currentOrderUsdAmount = Number((currentOrderInr / rate).toFixed(2));
+                currentOrderId = 'PREVIEW';
+            }
+
+            // Populate UI amounts automatically
+            document.getElementById('top-order-id').innerText = currentOrderId;
+            document.getElementById('top-order-amount').innerText = `$${currentOrderUsdAmount.toFixed(2)} USD (${formatPrice(currentOrderInr)})`;
+            document.getElementById('hero-order-sub').innerText = `Order ${currentOrderId} • Auto-filled Total: $${currentOrderUsdAmount.toFixed(2)} USD (${formatPrice(currentOrderInr)})`;
+            document.getElementById('crypto-usd-amount').value = currentOrderUsdAmount.toFixed(2);
+            document.getElementById('conversion-rate-note').innerText = `Order Total: ${formatPrice(currentOrderInr)} • Rate: 1 USD/USDT = Rs. ${rate}. Send the exact amount shown.`;
+
+            renderNetworksGrid();
+            renderOtherMethodsTab();
+            renderOrderSummary();
+            renderStatusBanner(currentOrder);
+            renderHistoryTable();
+
+            if (currentOrder && currentOrder.id) {
+                subscribeOrderRealtime(currentOrder.id);
+            }
+        });
+    </script>
+</body>
+</html>

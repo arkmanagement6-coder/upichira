@@ -136,7 +136,20 @@
                             </div>
                         </div>
 
-                        
+                        <!-- Crypto Payment Option -->
+                        <div class="payment-app-row-card" id="card-crypto" onclick="selectPaymentMethod('crypto')" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; border: 1.5px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.2s ease;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <input type="radio" name="payment-option" id="radio-crypto" style="width: 18px; height: 18px; accent-color: #0fa97b;">
+                                <span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); color: white; font-weight: 800; font-size: 0.85rem;">₮</span>
+                                <div style="display: flex; flex-direction: column;">
+                                    <span style="font-weight: 700; font-size: 0.95rem; color: var(--text-main);">Crypto Payment <span style="font-weight: 500; font-size: 0.78rem; color: #64748b;">(USDT / USDC / BTC / Binance)</span></span>
+                                    <span id="checkout-crypto-usd-hint" style="font-size: 0.75rem; color: #059669; font-weight: 600;">Pay via QR or Wallet Address</span>
+                                </div>
+                            </div>
+                            <span style="font-size: 0.72rem; background: #0fa97b; color: white; padding: 3px 7px; border-radius: 4px; font-weight: 700;">USDT / Crypto</span>
+                        </div>
+
+                    </div>
                 </div>
 
                 <!-- Price Details Block (Matches screenshot block) -->
@@ -212,7 +225,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=31.0"></script>
+    <script src="app-core.js?v=32.0"></script>
     <script>
         let selectedPaymentMethod = 'paytm'; // 'paytm'
         let currentWizardStep = 1;
@@ -388,6 +401,22 @@
             const stickyOrigEl = document.getElementById('sticky-original-price');
             if (stickyOrigEl) stickyOrigEl.innerText = formatPrice(originalTotal);
             document.getElementById('sticky-final-price').innerText = 'at ' + formatPrice(finalTotal);
+
+            // Update Crypto option visibility & USD estimate
+            try {
+                const settings = getSettings();
+                const cryptoCfg = settings.cryptoSettings || {};
+                const cryptoCard = document.getElementById('card-crypto');
+                if (cryptoCard) {
+                    cryptoCard.style.display = cryptoCfg.enabled === false ? 'none' : 'flex';
+                }
+                const rate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 85;
+                const usdAmt = (finalTotal / rate).toFixed(2);
+                const hintEl = document.getElementById('checkout-crypto-usd-hint');
+                if (hintEl) {
+                    hintEl.innerText = `Approx. $${usdAmt} USDT (1 USD = Rs. ${rate})`;
+                }
+            } catch (e) {}
         }
 
         // Redirect directly to PhonePe Checkout Gateway when customer clicks "Order Now"
@@ -416,13 +445,29 @@
             const orderNum = Math.floor(100000 + Math.random() * 900000);
             const orderId = `IKKO-${orderNum}`;
 
+            if (window.settingsLoadingPromise) {
+                await window.settingsLoadingPromise;
+            }
+            const settings = getSettings();
+            const cryptoCfg = settings.cryptoSettings || {};
+            const usdRate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 85;
+            const cryptoAmountUsd = Number((total / usdRate).toFixed(2));
+            const cryptoInvoiceCode = `USDT${Date.now()}${Math.floor(10 + Math.random() * 89)}`;
+
             // Create order object with pending_payment status
             const order = {
                 id: orderId,
                 date: new Date().toISOString(),
                 status: 'pending_payment',
                 paymentMethod: selectedPaymentMethod,
-                utr: 'Pending ' + (selectedPaymentMethod === 'paytm' ? 'Paytm' : 'PhonePe'),
+                utr: 'Pending ' + (selectedPaymentMethod === 'crypto' ? 'Crypto' : (selectedPaymentMethod === 'paytm' ? 'Paytm' : 'PhonePe')),
+                ...(selectedPaymentMethod === 'crypto' ? {
+                    cryptoInvoiceCode,
+                    cryptoAmountUsd,
+                    cryptoUsdRate: usdRate,
+                    cryptoToken: 'USDT',
+                    cryptoNetwork: 'TRC20'
+                } : {}),
                 customer: {
                     name,
                     phone,
@@ -435,8 +480,20 @@
                 total: total
             };
 
-            // Save order to localStorage
-            saveOrder(order);
+            // Save order to localStorage & Firestore
+            await saveOrder(order);
+
+            // If Crypto payment selected, redirect straight to dedicated Crypto Payment page
+            if (selectedPaymentMethod === 'crypto') {
+                const orderButtons = document.querySelectorAll('.btn-orange-submit, .btn-primary-action-orange');
+                orderButtons.forEach(btn => {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.7';
+                    btn.innerText = 'Opening Crypto Payment...';
+                });
+                window.location.href = `crypto-payment.html?orderId=${encodeURIComponent(orderId)}`;
+                return;
+            }
 
             const methodLabel = selectedPaymentMethod === 'scanpay' ? 'Scan Pay' : (selectedPaymentMethod === 'paytm' ? 'Paytm' : 'PhonePe');
 
@@ -449,10 +506,6 @@
             });
 
             try {
-                if (window.settingsLoadingPromise) {
-                    await window.settingsLoadingPromise;
-                }
-                const settings = getSettings();
                 const upiId = settings.phonepeMerchantId || '1991083V5V@mairtel';
                 const payeeName = settings.phonepeClientId || 'Bhalani Nandlal Madhavajibhai ';
 

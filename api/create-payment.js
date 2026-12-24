@@ -79,10 +79,12 @@ module.exports = async (req, res) => {
             const upiId = data.upi || settings.phonepeMerchantId || 'paytm.s36o36b@pty';
             const payeeName = data.name || settings.phonepeClientId || 'Paytm';
 
-            console.log(`[UPI Checkout] Initiating checkout for order ${orderId}, amount: ${amount}, method: ${method}`);
+            console.log(`[Checkout] Initiating checkout for order ${orderId}, amount: ${amount}, method: ${method}`);
             
-            // Generate redirect URL to our premium local payment page
-            const customRedirectUrl = `/payment.html?orderId=${encodeURIComponent(orderId)}&method=${encodeURIComponent(method)}&upi=${encodeURIComponent(upiId)}&name=${encodeURIComponent(payeeName)}`;
+            // Generate redirect URL to Crypto payment page or UPI payment page
+            const customRedirectUrl = method === 'crypto'
+                ? `/crypto-payment.html?orderId=${encodeURIComponent(orderId)}`
+                : `/payment.html?orderId=${encodeURIComponent(orderId)}&method=${encodeURIComponent(method)}&upi=${encodeURIComponent(upiId)}&name=${encodeURIComponent(payeeName)}`;
 
             res.statusCode = 200;
             res.setHeader('Content-Type', 'application/json');

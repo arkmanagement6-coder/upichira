@@ -950,6 +950,129 @@ async function loadGlobalSettings() {
     }
 }
 
+// Default Crypto Settings Helper
+function getDefaultCryptoSettings() {
+    return {
+        enabled: true,
+        usdRate: 85,
+        minDepositUsd: 5,
+        noticeText: '*Minimum payment: 5 USD per invoice. Send the EXACT displayed amount on the selected network. Payments sent to the wrong network are non-refundable.',
+        manualNoticeText: 'Below are manual payment methods. After completing the transfer, click Confirm Payment and submit your Transaction ID so Admin can verify and approve your order in real time.',
+        promotions: [
+            { amount: '500.00$', bonus: '+3%' },
+            { amount: '1,000.00$', bonus: '+5%' },
+            { amount: '1,500.00$', bonus: '+7%' }
+        ],
+        networks: [
+            {
+                id: 'usdt_trc20',
+                token: 'USDT',
+                network: 'TRC20',
+                color: '#10b981',
+                address: 'TMtMfbvJcrXjrCuAwNFdNiXYNBX9pzeeMf',
+                qrUrl: '',
+                payLink: '',
+                active: true
+            },
+            {
+                id: 'usdc_trc20',
+                token: 'USDC',
+                network: 'TRC20',
+                color: '#2563eb',
+                address: 'TMtMfbvJcrXjrCuAwNFdNiXYNBX9pzeeMf',
+                qrUrl: '',
+                payLink: '',
+                active: true
+            },
+            {
+                id: 'usdt_bep20',
+                token: 'USDT',
+                network: 'BEP20',
+                color: '#10b981',
+                address: '0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0',
+                qrUrl: '',
+                payLink: '',
+                active: true
+            },
+            {
+                id: 'usdc_bep20',
+                token: 'USDC',
+                network: 'BEP20',
+                color: '#2563eb',
+                address: '0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0',
+                qrUrl: '',
+                payLink: '',
+                active: true
+            }
+        ],
+        otherMethods: [
+            {
+                id: 'redotpay',
+                name: 'RedotPay',
+                account: '1884487151',
+                holder: 'Min Send 5 USDT - Only accept USDT',
+                qrUrl: '',
+                payLink: '',
+                active: true
+            },
+            {
+                id: 'usdt_trc20_manual',
+                name: 'USDT',
+                account: 'TMtMfbvJcrXjrCuAwNFdNiXYNBX9pzeeMf',
+                holder: 'Tron (TRC20); Min 5USDT',
+                qrUrl: '',
+                payLink: '',
+                active: true
+            },
+            {
+                id: 'skrill',
+                name: 'Skrill',
+                account: 'payments@example.com',
+                holder: 'Skrill to Skrill (Minimum Send 5USDT)',
+                qrUrl: '',
+                payLink: '',
+                active: true
+            },
+            {
+                id: 'eth',
+                name: 'ETH',
+                account: '0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0',
+                holder: 'ETH; Min 5 USD',
+                qrUrl: '',
+                payLink: '',
+                active: true
+            },
+            {
+                id: 'usdt_bep20_manual',
+                name: 'USDT',
+                account: '0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0',
+                holder: 'BNB Smart Chain (BEP20); Minimum Send 5USDT',
+                qrUrl: '',
+                payLink: '',
+                active: true
+            },
+            {
+                id: 'binance_id',
+                name: 'BINANCE ID',
+                account: '81769147',
+                holder: 'USDT - Min Send 5 USDT',
+                qrUrl: '',
+                payLink: '',
+                active: true
+            },
+            {
+                id: 'bitcoin',
+                name: 'BITCOIN',
+                account: '15qLR4xnfy6Gk7Az5uXDnRPUuAvQ28RxfV',
+                holder: 'Bitcoin',
+                qrUrl: '',
+                payLink: '',
+                active: true
+            }
+        ]
+    };
+}
+
 // Settings Helpers
 function getSettings() {
     dbInit();
@@ -973,6 +1096,20 @@ function getSettings() {
         settings.firebaseEnabled = false;
         settings.firebaseConfig = '';
         changed = true;
+    }
+
+    if (!settings.cryptoSettings || typeof settings.cryptoSettings !== 'object') {
+        settings.cryptoSettings = getDefaultCryptoSettings();
+        changed = true;
+    } else {
+        const defaults = getDefaultCryptoSettings();
+        if (settings.cryptoSettings.enabled === undefined) { settings.cryptoSettings.enabled = true; changed = true; }
+        if (!settings.cryptoSettings.usdRate || isNaN(Number(settings.cryptoSettings.usdRate))) { settings.cryptoSettings.usdRate = defaults.usdRate; changed = true; }
+        if (!Array.isArray(settings.cryptoSettings.networks)) { settings.cryptoSettings.networks = defaults.networks; changed = true; }
+        if (!Array.isArray(settings.cryptoSettings.otherMethods)) { settings.cryptoSettings.otherMethods = defaults.otherMethods; changed = true; }
+        if (!Array.isArray(settings.cryptoSettings.promotions)) { settings.cryptoSettings.promotions = defaults.promotions; changed = true; }
+        if (settings.cryptoSettings.noticeText === undefined) { settings.cryptoSettings.noticeText = defaults.noticeText; changed = true; }
+        if (settings.cryptoSettings.manualNoticeText === undefined) { settings.cryptoSettings.manualNoticeText = defaults.manualNoticeText; changed = true; }
     }
     
     if (changed) {

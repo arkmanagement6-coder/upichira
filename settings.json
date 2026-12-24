@@ -14,5 +14,124 @@
     "messagingSenderId": "704785555671",
     "appId": "1:704785555671:web:3cfb4238d8aa6cd4a11092",
     "measurementId": "G-8L7SY6BD3Y"
+  },
+  "cryptoSettings": {
+    "enabled": true,
+    "usdRate": 85,
+    "minDepositUsd": 5,
+    "noticeText": "*Minimum payment: 5 USD per invoice. Send the EXACT displayed amount on the selected network. Payments sent to the wrong network are non-refundable.",
+    "manualNoticeText": "Below are manual payment methods. After completing the transfer, click Confirm Payment and submit your Transaction ID so Admin can verify and approve your order in real time.",
+    "promotions": [
+      { "amount": "500.00$", "bonus": "+3%" },
+      { "amount": "1,000.00$", "bonus": "+5%" },
+      { "amount": "1,500.00$", "bonus": "+7%" }
+    ],
+    "networks": [
+      {
+        "id": "usdt_trc20",
+        "token": "USDT",
+        "network": "TRC20",
+        "color": "#10b981",
+        "address": "TMtMfbvJcrXjrCuAwNFdNiXYNBX9pzeeMf",
+        "qrUrl": "",
+        "payLink": "",
+        "active": true
+      },
+      {
+        "id": "usdc_trc20",
+        "token": "USDC",
+        "network": "TRC20",
+        "color": "#2563eb",
+        "address": "TMtMfbvJcrXjrCuAwNFdNiXYNBX9pzeeMf",
+        "qrUrl": "",
+        "payLink": "",
+        "active": true
+      },
+      {
+        "id": "usdt_bep20",
+        "token": "USDT",
+        "network": "BEP20",
+        "color": "#10b981",
+        "address": "0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0",
+        "qrUrl": "",
+        "payLink": "",
+        "active": true
+      },
+      {
+        "id": "usdc_bep20",
+        "token": "USDC",
+        "network": "BEP20",
+        "color": "#2563eb",
+        "address": "0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0",
+        "qrUrl": "",
+        "payLink": "",
+        "active": true
+      }
+    ],
+    "otherMethods": [
+      {
+        "id": "redotpay",
+        "name": "RedotPay",
+        "account": "1884487151",
+        "holder": "Min Send 5 USDT - Only accept USDT",
+        "qrUrl": "",
+        "payLink": "",
+        "active": true
+      },
+      {
+        "id": "usdt_trc20_manual",
+        "name": "USDT",
+        "account": "TMtMfbvJcrXjrCuAwNFdNiXYNBX9pzeeMf",
+        "holder": "Tron (TRC20); Min 5USDT",
+        "qrUrl": "",
+        "payLink": "",
+        "active": true
+      },
+      {
+        "id": "skrill",
+        "name": "Skrill",
+        "account": "payments@example.com",
+        "holder": "Skrill to Skrill (Minimum Send 5USDT)",
+        "qrUrl": "",
+        "payLink": "",
+        "active": true
+      },
+      {
+        "id": "eth",
+        "name": "ETH",
+        "account": "0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0",
+        "holder": "ETH; Min 5 USD",
+        "qrUrl": "",
+        "payLink": "",
+        "active": true
+      },
+      {
+        "id": "usdt_bep20_manual",
+        "name": "USDT",
+        "account": "0x82B6a992EB13BCf66e6Ee21919De769FacF8c8C0",
+        "holder": "BNB Smart Chain (BEP20); Minimum Send 5USDT",
+        "qrUrl": "",
+        "payLink": "",
+        "active": true
+      },
+      {
+        "id": "binance_id",
+        "name": "BINANCE ID",
+        "account": "81769147",
+        "holder": "USDT - Min Send 5 USDT",
+        "qrUrl": "",
+        "payLink": "",
+        "active": true
+      },
+      {
+        "id": "bitcoin",
+        "name": "BITCOIN",
+        "account": "15qLR4xnfy6Gk7Az5uXDnRPUuAvQ28RxfV",
+        "holder": "Bitcoin",
+        "qrUrl": "",
+        "payLink": "",
+        "active": true
+      }
+    ]
   }
 }
