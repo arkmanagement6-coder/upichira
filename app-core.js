@@ -176,7 +176,7 @@ const INITIAL_PRODUCTS = [
     "handle": "sony-playstation-5-slim-digital-console-with-gta6-accessories-kit",
     "url": "/products/sony-playstation-5-slim-digital-console-with-gta6-accessories-kit",
     "category": "tv-audio",
-    "price": "$1,299.98",
+    "price": "$99.00",
     "comparePrice": "$1,379.99",
     "badge": "",
     "rating": 4.2,
@@ -443,7 +443,7 @@ const INITIAL_PRODUCTS = [
     "handle": "apple-watch-series-12-gps-42mm-black-aluminum-case-with-black-sport-band-s-m",
     "url": "/products/apple-watch-series-12-gps-42mm-black-aluminum-case-with-black-sport-band-s-m",
     "category": "computers",
-    "price": "$79.00",
+    "price": "$59.00",
     "comparePrice": "$399.00",
     "badge": "",
     "rating": 4.3,
@@ -1321,7 +1321,7 @@ const INITIAL_PRODUCTS = [
     "handle": "epson-ecotank-et-2903-wireless-all-in-one-color-supertank-printer-with-up-to-3-years-",
     "url": "/products/epson-ecotank-et-2903-wireless-all-in-one-color-supertank-printer-with-up-to-3-years-",
     "category": "tv-audio",
-    "price": "$79.00",
+    "price": "$59.00",
     "comparePrice": "$199.00",
     "badge": "",
     "rating": 4.4,
@@ -2389,9 +2389,9 @@ function migrateProductsToUsdCatalog(products) {
             changed = true;
             return { ...p, price: '$89.00', comparePrice: '$685.00', badge: '' };
         }
-        if (String(p.id) === '20961269689' && p.price === '$329.00') {
+        if (String(p.id) === '20961269689' && (p.price === '$329.00' || p.price === '$79.00')) {
             changed = true;
-            return { ...p, price: '$79.00' };
+            return { ...p, price: '$59.00' };
         }
         if (String(p.id) === '19983352426' && p.price === '$549.00') {
             changed = true;
@@ -2409,9 +2409,9 @@ function migrateProductsToUsdCatalog(products) {
             changed = true;
             return { ...p, price: '$19.00' };
         }
-        if (String(p.id) === '18514323028' && p.price === '$199.00') {
+        if (String(p.id) === '18514323028' && (p.price === '$199.00' || p.price === '$79.00')) {
             changed = true;
-            return { ...p, price: '$79.00', comparePrice: '$199.00', badge: '' };
+            return { ...p, price: '$59.00', comparePrice: '$199.00', badge: '' };
         }
         if (String(p.id) === '20545066244' && p.price === '$439.95') {
             changed = true;
@@ -2428,6 +2428,10 @@ function migrateProductsToUsdCatalog(products) {
         if (String(p.id) === '8270415000010' && p.price === '$11.75') {
             changed = true;
             return { ...p, price: '$79.00' };
+        }
+        if (String(p.id) === '21464267998' && p.price === '$1,299.98') {
+            changed = true;
+            return { ...p, price: '$99.00' };
         }
         return p;
     });
@@ -2594,34 +2598,52 @@ async function loadGlobalSettings() {
     }
 }
 
-// One-time migration to hide RedotPay, Skrill, ETH, USDC TRC20, USDC BEP20, USDT BEP20
+// One-time migration to hide RedotPay, Skrill, ETH, USDC TRC20, USDC BEP20, USDT BEP20 (both tabs)
 function applyCryptoHiddenOptionsMigration(cryptoCfg) {
-    if (!cryptoCfg || typeof cryptoCfg !== 'object' || cryptoCfg.hiddenCryptoOptionsV1) return false;
-    const hideNetworkIds = new Set(['usdc_trc20', 'usdt_bep20', 'usdc_bep20']);
-    const hideOtherIds = new Set(['redotpay', 'skrill', 'eth']);
-    if (Array.isArray(cryptoCfg.networks)) {
-        cryptoCfg.networks = cryptoCfg.networks.map(n => {
-            const id = String(n.id || '').toLowerCase();
-            const token = String(n.token || '').toUpperCase();
-            const net = String(n.network || '').toUpperCase();
-            if (hideNetworkIds.has(id) || token === 'USDC' || (token === 'USDT' && net === 'BEP20')) {
-                return { ...n, active: false };
-            }
-            return n;
-        });
+    if (!cryptoCfg || typeof cryptoCfg !== 'object') return false;
+    let changed = false;
+    if (!cryptoCfg.hiddenCryptoOptionsV1) {
+        const hideNetworkIds = new Set(['usdc_trc20', 'usdt_bep20', 'usdc_bep20']);
+        const hideOtherIds = new Set(['redotpay', 'skrill', 'eth']);
+        if (Array.isArray(cryptoCfg.networks)) {
+            cryptoCfg.networks = cryptoCfg.networks.map(n => {
+                const id = String(n.id || '').toLowerCase();
+                const token = String(n.token || '').toUpperCase();
+                const net = String(n.network || '').toUpperCase();
+                if (hideNetworkIds.has(id) || token === 'USDC' || (token === 'USDT' && net === 'BEP20')) {
+                    return { ...n, active: false };
+                }
+                return n;
+            });
+        }
+        if (Array.isArray(cryptoCfg.otherMethods)) {
+            cryptoCfg.otherMethods = cryptoCfg.otherMethods.map(m => {
+                const id = String(m.id || '').toLowerCase();
+                const name = String(m.name || '').toLowerCase().trim();
+                if (hideOtherIds.has(id) || name.includes('redotpay') || name.includes('skrill') || name === 'eth' || name.includes('ethereum')) {
+                    return { ...m, active: false };
+                }
+                return m;
+            });
+        }
+        cryptoCfg.hiddenCryptoOptionsV1 = true;
+        changed = true;
     }
-    if (Array.isArray(cryptoCfg.otherMethods)) {
-        cryptoCfg.otherMethods = cryptoCfg.otherMethods.map(m => {
-            const id = String(m.id || '').toLowerCase();
-            const name = String(m.name || '').toLowerCase().trim();
-            if (hideOtherIds.has(id) || name.includes('redotpay') || name.includes('skrill') || name === 'eth' || name.includes('ethereum')) {
-                return { ...m, active: false };
-            }
-            return m;
-        });
+    if (!cryptoCfg.hiddenCryptoOptionsV2) {
+        if (Array.isArray(cryptoCfg.otherMethods)) {
+            cryptoCfg.otherMethods = cryptoCfg.otherMethods.map(m => {
+                const id = String(m.id || '').toLowerCase();
+                const holder = String(m.holder || '').toLowerCase();
+                if (id === 'usdt_bep20_manual' || holder.includes('bep20') || holder.includes('bnb smart chain')) {
+                    return { ...m, active: false };
+                }
+                return m;
+            });
+        }
+        cryptoCfg.hiddenCryptoOptionsV2 = true;
+        changed = true;
     }
-    cryptoCfg.hiddenCryptoOptionsV1 = true;
-    return true;
+    return changed;
 }
 
 // Default Crypto Settings Helper
@@ -2631,6 +2653,7 @@ function getDefaultCryptoSettings() {
         usdRate: 1,
         usdCurrencyMigrated: true,
         hiddenCryptoOptionsV1: true,
+        hiddenCryptoOptionsV2: true,
         minDepositUsd: 5,
         noticeText: '*Minimum payment: 5 USD per invoice. Send the EXACT displayed amount on the selected network. Payments sent to the wrong network are non-refundable.',
         manualNoticeText: 'Below are manual payment methods. After completing the transfer, click Confirm Payment and submit your Transaction ID so Admin can verify and approve your order in real time.',
@@ -2725,7 +2748,7 @@ function getDefaultCryptoSettings() {
                 holder: 'BNB Smart Chain (BEP20); Minimum Send 5USDT',
                 qrUrl: '',
                 payLink: '',
-                active: true
+                active: false
             },
             {
                 id: 'binance_id',

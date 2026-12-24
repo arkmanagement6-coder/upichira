@@ -444,6 +444,146 @@
             color: #065f46;
         }
 
+        /* Payment Plan Cards (Full 10% OFF vs Partial 30% + 70% COD) */
+        .plan-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .plan-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+        .plan-card:hover {
+            border-color: #94a3b8;
+            background: #f8fafc;
+        }
+        .plan-card.active {
+            border-color: #10b981;
+            background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.14);
+        }
+        .plan-card.partial-card.active {
+            border-color: #d97706;
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.14);
+        }
+        .plan-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .plan-card-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .plan-card.active .cmo-radio {
+            border-color: #10b981;
+            background: #10b981;
+        }
+        .plan-card.active .cmo-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffffff;
+        }
+        .plan-card.partial-card.active .cmo-radio {
+            border-color: #d97706;
+            background: #d97706;
+        }
+        .plan-card-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #0f172a;
+            display: block;
+            line-height: 1.25;
+        }
+        .plan-card-desc {
+            font-size: 0.79rem;
+            color: #64748b;
+            line-height: 1.45;
+            margin: 0;
+        }
+        .plan-badge {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .plan-badge.discount {
+            background: #059669;
+            color: #ffffff;
+        }
+        .plan-badge.cod {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+        .plan-numbers-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: auto;
+        }
+        .plan-card.active .plan-numbers-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #a7f3d0;
+        }
+        .plan-card.partial-card.active .plan-numbers-box {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: #fde68a;
+        }
+        .plan-num-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.81rem;
+            color: #475569;
+            gap: 8px;
+        }
+        .plan-num-row strong {
+            font-size: 0.94rem;
+            color: #0f172a;
+        }
+        .plan-num-row.highlight-green strong {
+            color: #059669;
+        }
+        .plan-num-row.highlight-amber strong {
+            color: #b45309;
+        }
+        .pb-row.cod-due {
+            background: #fffbeb;
+            border: 1px dashed #f59e0b;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            color: #92400e;
+            font-weight: 700;
+            font-size: 0.84rem;
+        }
+        @media (max-width: 640px) {
+            .plan-options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Primary CTA Buttons */
         .btn-crypto-cta {
             width: 100%;
@@ -753,7 +893,7 @@
             <div class="chk-step-divider" id="step-divider-1"></div>
             <div class="chk-step-item" id="step-indicator-payment">
                 <span class="chk-step-circle" id="step-circle-2">2</span>
-                <span>Crypto Payment</span>
+                <span>Plan &amp; Crypto Pay</span>
             </div>
         </div>
 
@@ -803,7 +943,7 @@
                             </div>
 
                             <button type="submit" class="btn-crypto-cta" style="margin-top: 22px;">
-                                Continue to Crypto Payment
+                                Continue to Payment Plan
                                 <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                             </button>
                         </form>
@@ -833,6 +973,71 @@
                             Delivering to: <strong>Customer</strong>
                         </div>
                         <button type="button" class="btn-edit-addr-pill" onclick="showWizardStep(1)">✏️ Edit</button>
+                    </div>
+
+                    <!-- PAYMENT PLAN SELECTION (Full Payment 10% OFF vs Partial 30% Advance + 70% COD) -->
+                    <div class="chk-card" style="margin-bottom: 18px;">
+                        <div class="chk-card-head">
+                            <h2 class="chk-card-title">
+                                <span class="chk-title-icon">💳</span>
+                                Choose Payment Plan
+                            </h2>
+                            <span style="font-size: 0.78rem; color: #059669; font-weight: 700;">Extra 10% OFF on Full Pay</span>
+                        </div>
+
+                        <div class="plan-options-grid">
+                            <!-- Plan 1: Full Payment with Additional 10% Discount -->
+                            <div class="plan-card active" id="plan-card-full" onclick="selectPaymentPlan('full')">
+                                <div class="plan-card-head">
+                                    <div class="plan-card-left">
+                                        <span class="cmo-radio"></span>
+                                        <span class="plan-card-title">Full Payment</span>
+                                    </div>
+                                    <span class="plan-badge discount">🔥 EXTRA 10% OFF</span>
+                                </div>
+                                <p class="plan-card-desc">Pay full amount now via Crypto &amp; get an instant <strong>additional 10% discount</strong>. Nothing due on delivery.</p>
+                                <div class="plan-numbers-box">
+                                    <div class="plan-num-row highlight-green">
+                                        <span>Pay Now (Crypto)</span>
+                                        <strong id="plan-full-pay-now">$0.00</strong>
+                                    </div>
+                                    <div class="plan-num-row">
+                                        <span>Extra 10% Savings</span>
+                                        <span id="plan-full-savings" style="color: #059669; font-weight: 700;">-$0.00</span>
+                                    </div>
+                                    <div class="plan-num-row">
+                                        <span>Cash on Delivery</span>
+                                        <span style="font-weight: 700; color: #64748b;">$0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Plan 2: Partial Payment (30% Advance Now + 70% COD) -->
+                            <div class="plan-card partial-card" id="plan-card-partial" onclick="selectPaymentPlan('partial')">
+                                <div class="plan-card-head">
+                                    <div class="plan-card-left">
+                                        <span class="cmo-radio"></span>
+                                        <span class="plan-card-title">Partial Pay + COD</span>
+                                    </div>
+                                    <span class="plan-badge cod">💵 30% NOW • 70% COD</span>
+                                </div>
+                                <p class="plan-card-desc">Pay minimum <strong>30% advance</strong> now via Crypto to confirm your order &amp; pay the remaining <strong>70% Cash on Delivery</strong>.</p>
+                                <div class="plan-numbers-box">
+                                    <div class="plan-num-row highlight-green">
+                                        <span>Pay Now (30% Advance)</span>
+                                        <strong id="plan-partial-pay-now">$0.00</strong>
+                                    </div>
+                                    <div class="plan-num-row highlight-amber">
+                                        <span>Remaining on Delivery (70% COD)</span>
+                                        <strong id="plan-partial-cod">$0.00</strong>
+                                    </div>
+                                    <div class="plan-num-row">
+                                        <span>Total Order Value</span>
+                                        <span id="plan-partial-total" style="font-weight: 700; color: #334155;">$0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Crypto Payment Method Card -->
@@ -916,18 +1121,26 @@
                             <span id="price-subtotal-val">$0.00</span>
                         </div>
                         <div class="pb-row savings" id="price-savings-row" style="display: none;">
-                            <span>Instant Discount</span>
+                            <span>Catalog Discount</span>
                             <span id="price-savings-val">-$0.00</span>
+                        </div>
+                        <div class="pb-row savings" id="price-fullpay-discount-row" style="display: none;">
+                            <span>Extra 10% Full-Pay OFF</span>
+                            <span id="price-fullpay-discount-val">-$0.00</span>
                         </div>
                         <div class="pb-row">
                             <span>Worldwide Shipping</span>
                             <span style="color: #059669; font-weight: 800;">FREE</span>
                         </div>
                         <div class="pb-row total">
-                            <span>Total Payable</span>
+                            <span id="price-final-label">Pay Now (Crypto)</span>
                             <span id="price-final-total">$0.00</span>
                         </div>
                         <div class="pb-usdt-sub" id="price-usdt-equiv">≈ 0.00 USDT</div>
+                        <div class="pb-row cod-due" id="price-cod-remaining-row" style="display: none;">
+                            <span>💵 Due on Delivery (70% COD)</span>
+                            <span id="price-cod-remaining-val">$0.00</span>
+                        </div>
                     </div>
 
                     <div class="chk-trust-grid">
@@ -943,7 +1156,7 @@
     <!-- Mobile Sticky Bottom Checkout Bar (Shown on Step 2 Mobile) -->
     <div class="mobile-crypto-sticky" id="sticky-bottom-action-bar">
         <div class="mcs-total-col">
-            <span class="mcs-label">Total Payable</span>
+            <span class="mcs-label" id="sticky-payable-label">Pay Now (10% OFF)</span>
             <span class="mcs-price" id="sticky-final-price">$0.00</span>
         </div>
         <button type="button" class="btn-crypto-cta mcs-btn" id="mobile-pay-btn" onclick="handleProceedCryptoOrder()">
@@ -953,10 +1166,55 @@
 
     <div id="footer-placeholder"></div>
 
-    <script src="app-core.js?v=42.0"></script>
+    <script src="app-core.js?v=43.0"></script>
     <script>
         let selectedCryptoTab = 'crypto'; // 'crypto' | 'other'
+        let selectedPaymentPlan = 'full'; // 'full' (10% extra off) | 'partial' (30% advance + 70% COD)
         let currentWizardStep = 1;
+
+        function computePaymentPlanAmounts(subtotal) {
+            const base = Math.max(0, Number(subtotal) || 0);
+            const fullDiscount = Number((base * 0.10).toFixed(2));
+            const fullPayNow = Number((base - fullDiscount).toFixed(2));
+            const partialPayNow = Number((base * 0.30).toFixed(2));
+            const partialCod = Number((base - partialPayNow).toFixed(2));
+
+            if (selectedPaymentPlan === 'partial') {
+                return {
+                    plan: 'partial',
+                    subtotal: base,
+                    fullPayDiscount: 0,
+                    payableNow: partialPayNow,
+                    codRemaining: partialCod,
+                    finalOrderTotal: base,
+                    fullDiscountPreview: fullDiscount,
+                    fullPayNowPreview: fullPayNow,
+                    partialPayNowPreview: partialPayNow,
+                    partialCodPreview: partialCod
+                };
+            }
+            return {
+                plan: 'full',
+                subtotal: base,
+                fullPayDiscount: fullDiscount,
+                payableNow: fullPayNow,
+                codRemaining: 0,
+                finalOrderTotal: fullPayNow,
+                fullDiscountPreview: fullDiscount,
+                fullPayNowPreview: fullPayNow,
+                partialPayNowPreview: partialPayNow,
+                partialCodPreview: partialCod
+            };
+        }
+
+        function selectPaymentPlan(plan) {
+            selectedPaymentPlan = plan === 'partial' ? 'partial' : 'full';
+            const fullCard = document.getElementById('plan-card-full');
+            const partialCard = document.getElementById('plan-card-partial');
+            if (fullCard) fullCard.classList.toggle('active', selectedPaymentPlan === 'full');
+            if (partialCard) partialCard.classList.toggle('active', selectedPaymentPlan === 'partial');
+            renderCheckoutSummary();
+        }
 
         function showWizardStep(step) {
             currentWizardStep = step;
@@ -1072,10 +1330,23 @@
             `).join('');
 
             const originalTotal = getOriginalTotal();
-            const finalTotal = getCartTotal();
-            const savings = Math.max(0, originalTotal - finalTotal);
+            const cartSubtotal = getCartTotal();
+            const savings = Math.max(0, originalTotal - cartSubtotal);
+            const planCalc = computePaymentPlanAmounts(cartSubtotal);
 
-            document.getElementById('price-subtotal-val').innerText = formatPrice(finalTotal);
+            // Populate Plan Cards preview numbers
+            const elFullNow = document.getElementById('plan-full-pay-now');
+            const elFullSav = document.getElementById('plan-full-savings');
+            const elPartNow = document.getElementById('plan-partial-pay-now');
+            const elPartCod = document.getElementById('plan-partial-cod');
+            const elPartTot = document.getElementById('plan-partial-total');
+            if (elFullNow) elFullNow.innerText = formatPrice(planCalc.fullPayNowPreview);
+            if (elFullSav) elFullSav.innerText = '-' + formatPrice(planCalc.fullDiscountPreview);
+            if (elPartNow) elPartNow.innerText = formatPrice(planCalc.partialPayNowPreview);
+            if (elPartCod) elPartCod.innerText = formatPrice(planCalc.partialCodPreview);
+            if (elPartTot) elPartTot.innerText = formatPrice(cartSubtotal);
+
+            document.getElementById('price-subtotal-val').innerText = formatPrice(cartSubtotal);
             const savingsRow = document.getElementById('price-savings-row');
             if (savings > 0.01) {
                 savingsRow.style.display = 'flex';
@@ -1084,19 +1355,58 @@
                 savingsRow.style.display = 'none';
             }
 
-            document.getElementById('price-final-total').innerText = formatPrice(finalTotal);
-            document.getElementById('sticky-final-price').innerText = formatPrice(finalTotal);
+            const fullPayDiscRow = document.getElementById('price-fullpay-discount-row');
+            const codRow = document.getElementById('price-cod-remaining-row');
+            const finalLabel = document.getElementById('price-final-label');
+            const stickyLabel = document.getElementById('sticky-payable-label');
+
+            if (planCalc.plan === 'full') {
+                if (fullPayDiscRow) {
+                    fullPayDiscRow.style.display = 'flex';
+                    document.getElementById('price-fullpay-discount-val').innerText = '-' + formatPrice(planCalc.fullPayDiscount);
+                }
+                if (codRow) codRow.style.display = 'none';
+                if (finalLabel) finalLabel.innerText = 'Pay Now (10% Extra OFF)';
+                if (stickyLabel) stickyLabel.innerText = 'Pay Now (10% OFF)';
+            } else {
+                if (fullPayDiscRow) fullPayDiscRow.style.display = 'none';
+                if (codRow) {
+                    codRow.style.display = 'flex';
+                    document.getElementById('price-cod-remaining-val').innerText = formatPrice(planCalc.codRemaining);
+                }
+                if (finalLabel) finalLabel.innerText = 'Pay Now (30% Advance)';
+                if (stickyLabel) stickyLabel.innerText = '30% Advance Now';
+            }
+
+            document.getElementById('price-final-total').innerText = formatPrice(planCalc.payableNow);
+            document.getElementById('sticky-final-price').innerText = formatPrice(planCalc.payableNow);
 
             const settings = getSettings();
             const cryptoCfg = settings.cryptoSettings || {};
             const rate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 1;
-            const usdAmt = (finalTotal / rate).toFixed(2);
+            const usdAmt = (planCalc.payableNow / rate).toFixed(2);
 
-            document.getElementById('price-usdt-equiv').innerText = `≈ ${usdAmt} USDT (1 USD = 1 USDT)`;
+            document.getElementById('price-usdt-equiv').innerText = planCalc.plan === 'partial'
+                ? `≈ ${usdAmt} USDT now • ${formatPrice(planCalc.codRemaining)} Cash on Delivery`
+                : `≈ ${usdAmt} USDT (Includes 10% Extra OFF)`;
             const hintEl = document.getElementById('checkout-crypto-usd-hint');
-            if (hintEl) hintEl.innerText = `Exact $${usdAmt} USDT • Instant QR & Wallet Address`;
+            if (hintEl) {
+                hintEl.innerText = planCalc.plan === 'partial'
+                    ? `Exact $${usdAmt} USDT (30% Advance) • $${planCalc.codRemaining.toFixed(2)} on Delivery`
+                    : `Exact $${usdAmt} USDT (10% Extra OFF) • Instant QR & Wallet Address`;
+            }
             const payBtnText = document.getElementById('desktop-pay-btn-text');
-            if (payBtnText) payBtnText.innerText = `Pay $${usdAmt} with Crypto`;
+            if (payBtnText) {
+                payBtnText.innerText = planCalc.plan === 'partial'
+                    ? `Pay $${usdAmt} Advance (30%) via Crypto`
+                    : `Pay $${usdAmt} Full Amount (10% OFF)`;
+            }
+            const mobilePayBtn = document.getElementById('mobile-pay-btn');
+            if (mobilePayBtn && !mobilePayBtn.disabled) {
+                mobilePayBtn.innerText = planCalc.plan === 'partial'
+                    ? `Pay $${usdAmt} (30%) →`
+                    : `Pay $${usdAmt} →`;
+            }
         }
 
         async function handleProceedCryptoOrder() {
@@ -1130,8 +1440,9 @@
                 const settings = getSettings();
                 const cryptoCfg = settings.cryptoSettings || {};
                 const usdRate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 1;
-                const total = getCartTotal();
-                const cryptoAmountUsd = Number((total / usdRate).toFixed(2));
+                const cartSubtotal = getCartTotal();
+                const planCalc = computePaymentPlanAmounts(cartSubtotal);
+                const cryptoAmountUsd = Number((planCalc.payableNow / usdRate).toFixed(2));
                 const orderNum = Math.floor(100000 + Math.random() * 900000);
                 const orderId = `IKKO-${orderNum}`;
                 const cryptoInvoiceCode = `USDT${Date.now()}${Math.floor(10 + Math.random() * 89)}`;
@@ -1141,6 +1452,14 @@
                     date: new Date().toISOString(),
                     status: 'pending_payment',
                     paymentMethod: 'crypto',
+                    paymentPlan: planCalc.plan,
+                    paymentPlanLabel: planCalc.plan === 'partial'
+                        ? 'Partial Payment (30% Advance + 70% COD)'
+                        : 'Full Payment (Extra 10% OFF)',
+                    originalSubtotal: planCalc.subtotal,
+                    fullPayDiscount: planCalc.fullPayDiscount,
+                    payableNow: planCalc.payableNow,
+                    codRemaining: planCalc.codRemaining,
                     utr: 'Pending Crypto',
                     cryptoInvoiceCode,
                     cryptoAmountUsd,
@@ -1149,7 +1468,7 @@
                     cryptoNetwork: 'TRC20',
                     customer: { name, phone, address, city, state, pin },
                     items: cart,
-                    total: total
+                    total: planCalc.finalOrderTotal
                 };
 
                 await saveOrder(order);

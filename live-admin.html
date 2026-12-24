@@ -621,7 +621,7 @@
     </div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=42.0"></script>
+    <script src="app-core.js?v=43.0"></script>
     <script src="admin-crypto.js?v=2.0"></script>
     <script>
         let currentAdminTab = 'dash';
@@ -987,9 +987,16 @@
                 const methodPillColor = isCrypto ? '#065f46' : (isUpi ? '#2b6cb0' : '#4a5568');
                 const methodPillBorder = isCrypto ? '#6ee7b7' : (isUpi ? '#bee3f8' : '#e2e8f0');
                 const methodPillText = isCrypto ? `🪙 ${providerLabel}` : (isUpi ? providerLabel : 'COD');
-                const priceDisplayHtml = isCrypto && o.cryptoAmountUsd
-                    ? `<strong>${formatPrice(o.total)}</strong><div style="font-size:0.78rem; color:#059669; font-weight:700;">$${Number(o.cryptoAmountUsd).toFixed(2)} USD</div>`
-                    : formatPrice(o.total);
+                const planBadgeHtml = o.paymentPlan === 'partial'
+                    ? `<div style="margin-top:4px;"><span style="font-size:0.7rem; padding:2px 6px; border-radius:4px; font-weight:800; background:#fef3c7; color:#b45309; border:1px solid #fcd34d; display:inline-block;">30% ADVANCE + 70% COD</span></div>`
+                    : (o.paymentPlan === 'full' && Number(o.fullPayDiscount) > 0
+                        ? `<div style="margin-top:4px;"><span style="font-size:0.7rem; padding:2px 6px; border-radius:4px; font-weight:800; background:#d1fae5; color:#065f46; border:1px solid #6ee7b7; display:inline-block;">FULL PAY (10% OFF)</span></div>`
+                        : '');
+                const priceDisplayHtml = o.paymentPlan === 'partial'
+                    ? `<strong>${formatPrice(o.total)}</strong><div style="font-size:0.78rem; color:#059669; font-weight:700;">Advance (30%): $${Number(o.payableNow || o.cryptoAmountUsd || 0).toFixed(2)}</div><div style="font-size:0.76rem; color:#b45309; font-weight:700;">COD Due: $${Number(o.codRemaining || 0).toFixed(2)}</div>`
+                    : (isCrypto && o.cryptoAmountUsd
+                        ? `<strong>${formatPrice(o.total)}</strong><div style="font-size:0.78rem; color:#059669; font-weight:700;">$${Number(o.cryptoAmountUsd).toFixed(2)} USD${Number(o.fullPayDiscount) > 0 ? ` (10% OFF)` : ''}</div>`
+                        : formatPrice(o.total));
 
                 return `
                     <tr>
@@ -998,6 +1005,7 @@
                             <span style="font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; font-weight: 700; background-color: ${methodPillBg}; color: ${methodPillColor}; display: inline-block; margin-top: 4px; border: 1px solid ${methodPillBorder}; text-transform: uppercase;">
                                 ${methodPillText}
                             </span>
+                            ${planBadgeHtml}
                         </td>
                         <td>${new Date(o.date).toLocaleString()}</td>
                         <td>${customerHtml}</td>

@@ -1340,8 +1340,9 @@
                         <div class="how-to-card" id="crypto-order-items-card">
                             <h3 class="how-to-title">Order Summary</h3>
                             <div id="crypto-order-items-list" style="display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem;"></div>
-                            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e5e7eb; display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem;">
-                                <span>Total Payable</span>
+                            <div id="sidebar-plan-breakdown" style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e5e7eb; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem;"></div>
+                            <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; font-weight: 800; font-size: 0.96rem;">
+                                <span id="sidebar-payable-label">Total Payable Now</span>
                                 <span id="sidebar-total-payable" style="color: #059669;">$0.00 USD</span>
                             </div>
                         </div>
@@ -1509,7 +1510,7 @@
 
     <div id="footer-placeholder"></div>
 
-    <script src="app-core.js?v=42.0"></script>
+    <script src="app-core.js?v=43.0"></script>
     <script>
         let currentOrder = null;
         let currentOrderId = '';
@@ -1953,6 +1954,40 @@
                 </div>
             `).join('');
             totalEl.innerText = `$${currentOrderUsdAmount.toFixed(2)} USD`;
+
+            const planBreakdownEl = document.getElementById('sidebar-plan-breakdown');
+            const payableLabelEl = document.getElementById('sidebar-payable-label');
+            if (planBreakdownEl && currentOrder) {
+                if (currentOrder.paymentPlan === 'partial') {
+                    if (payableLabelEl) payableLabelEl.innerText = 'Pay Now (30% Advance)';
+                    planBreakdownEl.style.display = 'flex';
+                    planBreakdownEl.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; color:#475569;">
+                            <span>Order Subtotal</span>
+                            <strong>$${Number(currentOrder.originalSubtotal || currentOrder.total || 0).toFixed(2)}</strong>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; color:#b45309; background:#fffbeb; border:1px dashed #f59e0b; padding:6px 8px; border-radius:6px; font-weight:700;">
+                            <span>💵 Cash on Delivery (70% COD)</span>
+                            <span>$${Number(currentOrder.codRemaining || 0).toFixed(2)}</span>
+                        </div>
+                    `;
+                } else if (currentOrder.paymentPlan === 'full' && Number(currentOrder.fullPayDiscount) > 0) {
+                    if (payableLabelEl) payableLabelEl.innerText = 'Total Payable (10% OFF)';
+                    planBreakdownEl.style.display = 'flex';
+                    planBreakdownEl.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; color:#475569;">
+                            <span>Order Subtotal</span>
+                            <span>$${Number(currentOrder.originalSubtotal || 0).toFixed(2)}</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; color:#059669; font-weight:700;">
+                            <span>🔥 Extra 10% Full-Pay Discount</span>
+                            <span>-$${Number(currentOrder.fullPayDiscount).toFixed(2)}</span>
+                        </div>
+                    `;
+                } else {
+                    planBreakdownEl.style.display = 'none';
+                }
+            }
         }
 
         function renderHistoryTable() {
@@ -2075,7 +2110,13 @@
             // Populate UI amounts automatically
             document.getElementById('top-order-id').innerText = currentOrderId;
             document.getElementById('top-order-amount').innerText = `$${currentOrderUsdAmount.toFixed(2)} USD`;
-            document.getElementById('hero-order-sub').innerText = `Order ${currentOrderId} • Auto-filled Total: $${currentOrderUsdAmount.toFixed(2)} USD`;
+            let heroSubText = `Order ${currentOrderId} • Auto-filled Total: $${currentOrderUsdAmount.toFixed(2)} USD`;
+            if (currentOrder && currentOrder.paymentPlan === 'partial') {
+                heroSubText = `Order ${currentOrderId} • 30% Advance Now: $${currentOrderUsdAmount.toFixed(2)} USD • Remaining COD: $${Number(currentOrder.codRemaining || 0).toFixed(2)} USD`;
+            } else if (currentOrder && currentOrder.paymentPlan === 'full' && Number(currentOrder.fullPayDiscount) > 0) {
+                heroSubText = `Order ${currentOrderId} • Full Payment (Extra 10% OFF): $${currentOrderUsdAmount.toFixed(2)} USD`;
+            }
+            document.getElementById('hero-order-sub').innerText = heroSubText;
             document.getElementById('crypto-usd-amount').value = currentOrderUsdAmount.toFixed(2);
             document.getElementById('conversion-rate-note').innerText = rate === 1
                 ? `Conversion ≈ 1.00$ / 1 USDT. Send the exact amount shown ($${currentOrderUsdAmount.toFixed(2)}).`

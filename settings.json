@@ -20,6 +20,7 @@
     "usdRate": 1,
     "usdCurrencyMigrated": true,
     "hiddenCryptoOptionsV1": true,
+    "hiddenCryptoOptionsV2": true,
     "minDepositUsd": 5,
     "noticeText": "*Minimum payment: 5 USD per invoice. Send the EXACT displayed amount on the selected network. Payments sent to the wrong network are non-refundable.",
     "manualNoticeText": "Below are manual payment methods. After completing the transfer, click Confirm Payment and submit your Transaction ID so Admin can verify and approve your order in real time.",
@@ -114,7 +115,7 @@
         "holder": "BNB Smart Chain (BEP20); Minimum Send 5USDT",
         "qrUrl": "",
         "payLink": "",
-        "active": true
+        "active": false
       },
       {
         "id": "binance_id",
