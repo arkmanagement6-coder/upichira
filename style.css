@@ -3200,9 +3200,28 @@ button, input, select, textarea {
     box-shadow: 0 16px 32px rgba(15, 23, 42, 0.09) !important;
 }
 .product-card-img-wrapper {
-    background: #ffffff !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 240px !important;
     padding: 18px !important;
+    background: #ffffff !important;
     border-bottom: 1px solid #f1f5f9;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+.product-card-img-wrapper img {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    padding: 0 !important;
+    display: block !important;
+    transition: transform 0.3s ease !important;
 }
 .card-badge-sale {
     background: linear-gradient(135deg, #e11d48, #be123c) !important;
