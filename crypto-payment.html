@@ -6,14 +6,18 @@
     <title>Crypto Payment | IKKO DIGITAL</title>
     <link rel="stylesheet" href="style.css?v=2.7">
     <style>
-        body {
+        html, body {
             background-color: #f4f6fb;
             color: #1e293b;
+            max-width: 100%;
+            overflow-x: hidden;
         }
         .crypto-page-wrapper {
             max-width: 1220px;
+            width: 100%;
             margin: 28px auto 60px auto;
             padding: 0 20px;
+            box-sizing: border-box;
             font-family: 'Inter', var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
         }
         .crypto-topbar {
@@ -112,6 +116,10 @@
             box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
             padding: 20px 24px 28px 24px;
             margin-bottom: 24px;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow: hidden;
         }
         .crypto-tabs {
             display: flex;
@@ -168,16 +176,24 @@
         /* Tab 1: Crypto Layout (Screenshot 1) */
         .crypto-main-grid {
             display: grid;
-            grid-template-columns: 1.15fr 0.95fr;
+            grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
             gap: 24px;
             align-items: start;
+        }
+        .crypto-main-grid > * {
+            min-width: 0;
+            width: 100%;
+            box-sizing: border-box;
         }
         .crypto-form-card {
             background: #ffffff;
             border: 1px solid #e5e7eb;
             border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            min-width: 0;
+            width: 100%;
+            box-sizing: border-box;
         }
         .crypto-green-hero {
             background: linear-gradient(135deg, #16a374 0%, #0d9468 100%);
@@ -229,7 +245,7 @@
         }
         .network-cards-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
             margin-bottom: 20px;
         }
@@ -244,6 +260,8 @@
             background: #ffffff;
             cursor: pointer;
             transition: all 0.18s ease;
+            min-width: 0;
+            box-sizing: border-box;
         }
         .network-card:hover {
             border-color: #94a3b8;
@@ -517,6 +535,10 @@
             padding: 22px 24px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
             margin-bottom: 18px;
+            min-width: 0;
+            width: 100%;
+            box-sizing: border-box;
+            overflow: hidden;
         }
         .how-to-title {
             font-size: 0.98rem;
@@ -652,9 +674,13 @@
         /* Tab 2: Other Methods Layout (Screenshot 3) */
         .other-methods-grid {
             display: grid;
-            grid-template-columns: 340px 1fr;
+            grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
             gap: 24px;
             align-items: start;
+        }
+        .other-methods-grid > * {
+            min-width: 0;
+            box-sizing: border-box;
         }
         .notice-lavender-box {
             background: #eef1f9;
@@ -880,16 +906,285 @@
         @media (max-width: 900px) {
             .crypto-main-grid,
             .other-methods-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
             }
         }
-        @media (max-width: 520px) {
-            .network-cards-grid {
-                grid-template-columns: 1fr;
+        @media (max-width: 768px) {
+            .crypto-page-wrapper {
+                margin: 14px auto 40px auto;
+                padding: 0 12px;
+            }
+            .crypto-topbar {
+                margin-bottom: 12px;
+                gap: 6px;
+            }
+            .crypto-page-title {
+                font-size: 1.2rem;
+            }
+            .crypto-breadcrumb {
+                font-size: 0.76rem;
+            }
+            .order-pill-bar {
+                padding: 10px 12px;
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+            .order-pill-left {
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+                font-size: 0.82rem;
+            }
+            .order-amount-chip {
+                font-size: 0.8rem;
+                padding: 4px 10px;
+            }
+            .live-sync-dot {
+                font-size: 0.74rem;
             }
             .crypto-shell-card,
             .history-card {
-                padding: 16px;
+                padding: 14px 12px 18px 12px;
+                border-radius: 10px;
+                margin-bottom: 16px;
+            }
+            .crypto-tabs {
+                display: flex;
+                width: 100%;
+                margin-bottom: 16px;
+            }
+            .crypto-tab-btn {
+                flex: 1;
+                justify-content: center;
+                padding: 10px 8px;
+                font-size: 0.86rem;
+            }
+            .crypto-green-hero {
+                padding: 20px 14px;
+            }
+            .crypto-hero-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+                margin-bottom: 8px;
+            }
+            .crypto-hero-title {
+                font-size: 0.98rem;
+            }
+            .crypto-hero-sub {
+                font-size: 0.76rem;
+            }
+            .crypto-form-body {
+                padding: 14px;
+            }
+            .network-cards-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+                margin-bottom: 16px;
+            }
+            .network-card {
+                padding: 10px 9px;
+                gap: 8px;
+                border-radius: 8px;
+            }
+            .network-coin-badge {
+                width: 28px;
+                height: 28px;
+                font-size: 0.82rem;
+            }
+            .network-token-name {
+                font-size: 0.84rem;
+            }
+            .network-chain-name {
+                font-size: 0.72rem;
+            }
+            .network-check-icon {
+                width: 17px;
+                height: 17px;
+            }
+            .amount-input-field {
+                font-size: 1rem;
+                padding: 10px 10px;
+            }
+            .btn-create-invoice,
+            .btn-confirm-paid,
+            .crypto-direct-link-btn {
+                padding: 13px 14px;
+                font-size: 0.9rem;
+            }
+            .active-invoice-box {
+                padding: 14px 12px;
+                margin-top: 16px;
+            }
+            .invoice-qr-frame {
+                padding: 10px;
+            }
+            .invoice-qr-frame img {
+                width: 185px;
+                height: 185px;
+            }
+            .exact-send-box {
+                padding: 9px 10px;
+                gap: 8px;
+            }
+            .exact-send-value {
+                font-size: 0.82rem;
+            }
+            .how-to-card {
+                padding: 16px 14px;
+                margin-bottom: 14px;
+            }
+            .how-to-step {
+                gap: 10px;
+                font-size: 0.84rem;
+                margin-bottom: 12px;
+            }
+            .notice-lavender-box {
+                padding: 14px;
+                font-size: 0.83rem;
+            }
+            .promo-card {
+                padding: 12px;
+            }
+
+            /* Mobile Card View for Other Methods Table (Zero Horizontal Scroll) */
+            .methods-table-card {
+                border: none;
+                background: transparent;
+                overflow: visible;
+            }
+            .methods-table-card table,
+            .methods-table-card tbody {
+                display: block;
+                width: 100%;
+            }
+            .methods-table-card thead {
+                display: none;
+            }
+            .methods-table-card tbody tr {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 8px 10px;
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                padding: 14px;
+                margin-bottom: 12px;
+                box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+            }
+            .methods-table-card tbody td {
+                display: block;
+                padding: 0;
+                border: none;
+            }
+            /* Col 1: Method brand (top-left) */
+            .methods-table-card tbody td:nth-child(1) {
+                grid-column: 1 / 2;
+                grid-row: 1;
+            }
+            /* Col 4: Active badge (top-right) */
+            .methods-table-card tbody td:nth-child(4) {
+                grid-column: 2 / 3;
+                grid-row: 1;
+                justify-self: end;
+                align-self: center;
+            }
+            /* Col 2: Account / Wallet + copy button (full width row 2) */
+            .methods-table-card tbody td:nth-child(2) {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 7px;
+                padding: 8px 10px;
+            }
+            .methods-table-card .account-copy-wrap {
+                justify-content: space-between;
+                width: 100%;
+            }
+            /* Col 3: Account holder note (full width row 3) */
+            .methods-table-card tbody td:nth-child(3) {
+                grid-column: 1 / -1;
+                grid-row: 3;
+                font-size: 0.8rem;
+            }
+            /* Col 5: QR / Pay button (full width row 4) */
+            .methods-table-card tbody td:nth-child(5) {
+                grid-column: 1 / -1;
+                grid-row: 4;
+                margin-top: 2px;
+            }
+            .methods-table-card .btn-pay-method {
+                width: 100%;
+                padding: 10px 14px;
+                font-size: 0.88rem;
+                border-radius: 7px;
+            }
+
+            /* Mobile Card View for Crypto History Table */
+            .history-table-wrap {
+                overflow: visible;
+            }
+            .history-table-wrap table,
+            .history-table-wrap tbody {
+                display: block;
+                width: 100%;
+            }
+            .history-table-wrap thead {
+                display: none;
+            }
+            .history-table-wrap tbody tr {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 5px 10px;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                padding: 12px;
+                margin-bottom: 10px;
+                background: #fafbfc;
+            }
+            .history-table-wrap tbody td {
+                display: block;
+                padding: 0;
+                border: none;
+                font-size: 0.82rem;
+            }
+            .history-table-wrap tbody td[colspan] {
+                grid-column: 1 / -1;
+            }
+            .history-table-wrap tbody td:nth-child(1) { grid-column: 1 / 2; font-size: 0.78rem; }
+            .history-table-wrap tbody td:nth-child(5) { grid-column: 2 / 3; grid-row: 1; justify-self: end; }
+            .history-table-wrap tbody td:nth-child(2) { grid-column: 1 / 2; }
+            .history-table-wrap tbody td:nth-child(3) { grid-column: 2 / 3; grid-row: 2; justify-self: end; }
+            .history-table-wrap tbody td:nth-child(3)::after { content: ' USDT'; font-size: 0.74rem; color: #059669; }
+            .history-table-wrap tbody td:nth-child(4) { grid-column: 1 / 2; }
+            .history-table-wrap tbody td:nth-child(6) { grid-column: 2 / 3; justify-self: end; font-size: 0.76rem; }
+
+            /* Mobile Bottom-Sheet Friendly Modals */
+            .crypto-modal-overlay {
+                padding: 10px;
+                align-items: flex-end;
+            }
+            .crypto-modal-box {
+                padding: 18px 16px 22px 16px;
+                border-radius: 14px 14px 10px 10px;
+                max-height: 90vh;
+            }
+            .modal-form-group input,
+            .modal-form-group textarea {
+                font-size: 16px; /* Prevents iOS auto-zoom on focus */
+            }
+            .copy-toast {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+                text-align: center;
+            }
+        }
+        @media (max-width: 340px) {
+            .network-cards-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
     </style>
@@ -1648,13 +1943,13 @@
                 return;
             }
             listEl.innerHTML = currentOrder.items.map(item => `
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <img src="${item.image}" alt="" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; border: 1px solid #e5e7eb;">
-                    <div style="flex: 1; min-width: 0;">
-                        <div style="font-weight: 600; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.title}</div>
-                        <div style="font-size: 0.78rem; color: #6b7280;">Qty: ${item.qty}</div>
+                <div style="display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%;">
+                    <img src="${item.image}" alt="" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; border: 1px solid #e5e7eb; flex-shrink: 0;">
+                    <div style="flex: 1; min-width: 0; overflow: hidden;">
+                        <div style="font-weight: 600; color: #111827; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; line-height: 1.35;">${item.title}</div>
+                        <div style="font-size: 0.78rem; color: #6b7280; margin-top: 2px;">Qty: ${item.qty}</div>
                     </div>
-                    <div style="font-weight: 700; color: #111827;">${item.price}</div>
+                    <div style="font-weight: 700; color: #111827; flex-shrink: 0; white-space: nowrap;">${item.price}</div>
                 </div>
             `).join('');
             totalEl.innerText = `$${currentOrderUsdAmount.toFixed(2)} USD (${formatPrice(currentOrderInr)})`;

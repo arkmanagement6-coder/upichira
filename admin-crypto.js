@@ -56,7 +56,7 @@
                     <button type="button" onclick="this.closest('.crypto-net-row').remove()" style="background:#ef4444; color:white; border:none; border-radius:4px; padding:6px 10px; font-size:0.78rem; font-weight:700; cursor:pointer;">Remove</button>
                 </div>
             </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px;">
                 <div>
                     <label style="display:block; font-size:0.75rem; font-weight:700; color:#334155; margin-bottom:4px;">Wallet Address *</label>
                     <input type="text" class="cn-address" value="${escapeAttr(net.address)}" placeholder="Paste TRC20 / BEP20 wallet address..." style="width:100%; padding:7px 9px; border:1px solid #cbd5e1; border-radius:4px; font-family:monospace; font-size:0.85rem; box-sizing:border-box;">
@@ -93,7 +93,7 @@
         row.dataset.id = id;
         row.style.cssText = 'border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 12px; background: #f8fafc;';
         row.innerHTML = `
-            <div style="display: grid; grid-template-columns: 1fr 1.5fr 1.5fr auto; gap: 10px; margin-bottom: 10px; align-items: end;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; align-items: end;">
                 <div>
                     <label style="display:block; font-size:0.75rem; font-weight:700; color:#334155; margin-bottom:4px;">Method Name</label>
                     <input type="text" class="om-name" value="${escapeAttr(m.name)}" placeholder="e.g. RedotPay / BINANCE ID" style="width:100%; padding:7px 9px; border:1px solid #cbd5e1; border-radius:4px; box-sizing:border-box;">
@@ -305,7 +305,7 @@
         if (!toast) {
             toast = document.createElement('div');
             toast.id = 'admin-realtime-toast';
-            toast.style.cssText = 'position:fixed; top:20px; right:20px; z-index:99999; background:#0f172a; color:white; border-left:4px solid #10b981; border-radius:8px; padding:14px 18px; box-shadow:0 12px 30px rgba(0,0,0,0.3); cursor:pointer; max-width:360px; font-family:sans-serif;';
+            toast.style.cssText = 'position:fixed; top:14px; right:14px; left:auto; z-index:99999; background:#0f172a; color:white; border-left:4px solid #10b981; border-radius:8px; padding:14px 16px; box-shadow:0 12px 30px rgba(0,0,0,0.3); cursor:pointer; width:calc(100vw - 28px); max-width:360px; box-sizing:border-box; font-family:sans-serif;';
             toast.onclick = function () {
                 toast.style.display = 'none';
                 if (typeof switchTab === 'function') switchTab('orders');
