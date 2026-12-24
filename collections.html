@@ -206,10 +206,13 @@
                 <div class="collections-sidebar-title">Collections</div>
                 <ul class="collections-sidebar-menu">
                     <li><a href="collections.html?type=all" class="collections-sidebar-link" id="side-all">All Products</a></li>
+                    <li><a href="collections.html?type=computers" class="collections-sidebar-link" id="side-computers">Laptops &amp; Apple</a></li>
+                    <li><a href="collections.html?type=tv-audio" class="collections-sidebar-link" id="side-tv-audio">TVs &amp; Audio</a></li>
+                    <li><a href="collections.html?type=home" class="collections-sidebar-link" id="side-home">Home &amp; Security</a></li>
                     <li><a href="collections.html?type=luggage" class="collections-sidebar-link" id="side-luggage">Luggage &amp; Travel</a></li>
+                    <li><a href="collections.html?type=baby-kids" class="collections-sidebar-link" id="side-baby-kids">Baby &amp; Kids</a></li>
                     <li><a href="collections.html?type=tablets" class="collections-sidebar-link" id="side-tablets">iPads &amp; Tablets</a></li>
                     <li><a href="collections.html?type=audio" class="collections-sidebar-link" id="side-audio">Audio &amp; Earbuds</a></li>
-                    <li><a href="collections.html?type=smart-phone" class="collections-sidebar-link" id="side-smart-phone">Smart Phones</a></li>
                 </ul>
             </aside>
 
@@ -238,7 +241,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=33.0"></script>
+    <script src="app-core.js?v=35.0"></script>
     <script>
         let currentType = 'all';
         let sortedProducts = [];
@@ -264,7 +267,11 @@
 
         function getCollectionTitle(type) {
             switch(type) {
+                case 'computers': return 'Laptops & Apple';
+                case 'tv-audio': return 'TVs & Audio';
+                case 'home': return 'Home & Security';
                 case 'luggage': return 'Luggage & Travel';
+                case 'baby-kids': return 'Baby & Kids';
                 case 'tablets': return 'iPads & Tablets';
                 case 'audio': return 'Audio & Earbuds';
                 case 'smart-phone': return 'Smart Phones';
@@ -346,16 +353,17 @@
             }
 
             grid.innerHTML = sortedProducts.map(p => {
-                const priceNum = parsePrice(p.price) || 999;
-                const compareNum = parsePrice(p.comparePrice) || 59900;
-                const percentSaved = Math.round(((compareNum - priceNum) / compareNum) * 100);
+                const priceNum = parsePrice(p.price) || 0;
+                const compareNum = parsePrice(p.comparePrice) || 0;
+                const hasDiscount = compareNum > priceNum && priceNum > 0;
+                const percentSaved = hasDiscount ? Math.round(((compareNum - priceNum) / compareNum) * 100) : 0;
 
                 let badgeHtml = '';
                 if (p.stockStatus === 'out-of-stock') {
                     badgeHtml = `<span class="card-badge-soldout">Sold Out</span>`;
                 } else if (p.badge) {
                     badgeHtml = `<span class="card-badge-sale">${p.badge}</span>`;
-                } else {
+                } else if (hasDiscount && percentSaved > 0) {
                     badgeHtml = `<span class="card-badge-sale">Save ${percentSaved}%</span>`;
                 }
 
@@ -367,12 +375,12 @@
                     <article class="product-card" id="card-${p.id}">
                         ${badgeHtml}
                         <a href="product.html?id=${p.id}" class="product-card-img-wrapper">
-                            <img src="${p.image}" alt="${p.title}" loading="lazy">
+                            <img src="${p.image}" alt="${p.title}" loading="lazy" ${p.localFallbackImage ? `onerror="this.onerror=null;this.src='${p.localFallbackImage}'"` : ''}>
                         </a>
                         <div class="product-card-info">
                             <div class="product-card-prices">
                                 <span class="product-card-sale-price">${p.price}</span>
-                                <span class="product-card-compare-price">${p.comparePrice}</span>
+                                ${hasDiscount ? `<span class="product-card-compare-price">${p.comparePrice}</span>` : ''}
                             </div>
                             <h2 class="product-card-title">
                                 <a href="product.html?id=${p.id}">${p.title}</a>

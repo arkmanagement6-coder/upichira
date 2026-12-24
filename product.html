@@ -51,7 +51,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=33.0"></script>
+    <script src="app-core.js?v=35.0"></script>
     <script>
         let selectedProduct = null;
 
@@ -210,9 +210,10 @@
             // Set page title
             document.title = `${selectedProduct.title} | IKKO DIGITAL`;
 
-            const priceNum = parsePrice(selectedProduct.price) || 999;
-            const compareNum = parsePrice(selectedProduct.comparePrice) || 59900;
-            const percentSaved = Math.round(((compareNum - priceNum) / compareNum) * 100);
+            const priceNum = parsePrice(selectedProduct.price) || 0;
+            const compareNum = parsePrice(selectedProduct.comparePrice) || 0;
+            const hasDiscount = compareNum > priceNum && priceNum > 0;
+            const percentSaved = hasDiscount ? Math.round(((compareNum - priceNum) / compareNum) * 100) : 0;
             
             const specs = selectedProduct.specs && Array.isArray(selectedProduct.specs) && selectedProduct.specs.length > 0 ? selectedProduct.specs : generateSpecs(selectedProduct);
 
@@ -348,8 +349,8 @@
 
                     <div class="pdp-prices">
                         <span class="pdp-sale-price">${selectedProduct.price}</span>
-                        <span class="pdp-compare-price">${selectedProduct.comparePrice}</span>
-                        ${selectedProduct.badge ? `<span class="pdp-badge-save">${selectedProduct.badge}</span>` : `<span class="pdp-badge-save">Save ${percentSaved}%</span>`}
+                        ${hasDiscount ? `<span class="pdp-compare-price">${selectedProduct.comparePrice}</span>` : ''}
+                        ${selectedProduct.badge ? `<span class="pdp-badge-save">${selectedProduct.badge}</span>` : (hasDiscount && percentSaved > 0 ? `<span class="pdp-badge-save">Save ${percentSaved}%</span>` : '')}
                         ${selectedProduct.stockStatus === 'out-of-stock' ? `<span class="pdp-badge-soldout">Sold Out</span>` : ''}
                     </div>
 
@@ -457,14 +458,15 @@
             }
 
             grid.innerHTML = related.map(p => {
-                const priceNum = parsePrice(p.price) || 999;
-                const compareNum = parsePrice(p.comparePrice) || 59900;
-                const percentSaved = Math.round(((compareNum - priceNum) / compareNum) * 100);
+                const priceNum = parsePrice(p.price) || 0;
+                const compareNum = parsePrice(p.comparePrice) || 0;
+                const hasDiscount = compareNum > priceNum && priceNum > 0;
+                const percentSaved = hasDiscount ? Math.round(((compareNum - priceNum) / compareNum) * 100) : 0;
 
                 let badgeHtml = '';
                 if (p.badge) {
                     badgeHtml = `<span class="card-badge-sale">${p.badge}</span>`;
-                } else {
+                } else if (hasDiscount && percentSaved > 0) {
                     badgeHtml = `<span class="card-badge-sale">Save ${percentSaved}%</span>`;
                 }
 
@@ -474,12 +476,12 @@
                     <article class="product-card" id="card-${p.id}">
                         ${badgeHtml}
                         <a href="product.html?id=${p.id}" class="product-card-img-wrapper">
-                            <img src="${p.image}" alt="${p.title}" loading="lazy">
+                            <img src="${p.image}" alt="${p.title}" loading="lazy" ${p.localFallbackImage ? `onerror="this.onerror=null;this.src='${p.localFallbackImage}'"` : ''}>
                         </a>
                         <div class="product-card-info">
                             <div class="product-card-prices">
                                 <span class="product-card-sale-price">${p.price}</span>
-                                <span class="product-card-compare-price">${p.comparePrice}</span>
+                                ${hasDiscount ? `<span class="product-card-compare-price">${p.comparePrice}</span>` : ''}
                             </div>
                             <h2 class="product-card-title">
                                 <a href="product.html?id=${p.id}">${p.title}</a>

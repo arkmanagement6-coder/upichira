@@ -88,10 +88,11 @@
     <!-- Category Filter Tabs -->
     <div class="tabs-container" id="store-listings">
         <button class="tab-btn active" id="tab-all" onclick="filterTab('all')">All Products</button>
+        <button class="tab-btn" id="tab-computers" onclick="filterTab('computers')">Laptops &amp; Apple</button>
+        <button class="tab-btn" id="tab-tv-audio" onclick="filterTab('tv-audio')">TVs &amp; Audio</button>
+        <button class="tab-btn" id="tab-home" onclick="filterTab('home')">Home &amp; Security</button>
         <button class="tab-btn" id="tab-luggage" onclick="filterTab('luggage')">Luggage &amp; Travel</button>
-        <button class="tab-btn" id="tab-tablets" onclick="filterTab('tablets')">iPads &amp; Tablets</button>
-        <button class="tab-btn" id="tab-smart-phone" onclick="filterTab('smart-phone')">Smart Phones</button>
-        <button class="tab-btn" id="tab-audio" onclick="filterTab('audio')">Audio &amp; Earbuds</button>
+        <button class="tab-btn" id="tab-baby-kids" onclick="filterTab('baby-kids')">Baby &amp; Kids</button>
     </div>
 
     <!-- Products Grid Section -->
@@ -105,7 +106,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=33.0"></script>
+    <script src="app-core.js?v=35.0"></script>
     <script>
         let currentTab = 'all';
 
@@ -138,11 +139,8 @@
             
             // Update Tab UI
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            if (category === 'all') document.getElementById('tab-all').classList.add('active');
-            if (category === 'luggage') document.getElementById('tab-luggage').classList.add('active');
-            if (category === 'tablets') document.getElementById('tab-tablets').classList.add('active');
-            if (category === 'audio') document.getElementById('tab-audio').classList.add('active');
-            if (category === 'smart-phone') document.getElementById('tab-smart-phone').classList.add('active');
+            const tabEl = document.getElementById('tab-' + category);
+            if (tabEl) tabEl.classList.add('active');
 
             renderStorefront();
         }
@@ -165,17 +163,18 @@
             }
 
             grid.innerHTML = filteredProducts.map(p => {
-                // Compute saved percentage
-                const priceNum = parsePrice(p.price) || 999;
-                const compareNum = parsePrice(p.comparePrice) || 59900;
-                const percentSaved = Math.round(((compareNum - priceNum) / compareNum) * 100);
+                // Compute saved percentage safely
+                const priceNum = parsePrice(p.price) || 0;
+                const compareNum = parsePrice(p.comparePrice) || 0;
+                const hasDiscount = compareNum > priceNum && priceNum > 0;
+                const percentSaved = hasDiscount ? Math.round(((compareNum - priceNum) / compareNum) * 100) : 0;
 
                 let badgeHtml = '';
                 if (p.stockStatus === 'out-of-stock') {
                     badgeHtml = `<span class="card-badge-soldout">Sold Out</span>`;
                 } else if (p.badge) {
                     badgeHtml = `<span class="card-badge-sale">${p.badge}</span>`;
-                } else {
+                } else if (hasDiscount && percentSaved > 0) {
                     badgeHtml = `<span class="card-badge-sale">Save ${percentSaved}%</span>`;
                 }
 
@@ -187,12 +186,12 @@
                     <article class="product-card" id="card-${p.id}">
                         ${badgeHtml}
                         <a href="product.html?id=${p.id}" class="product-card-img-wrapper">
-                            <img src="${p.image}" alt="${p.title}" loading="lazy">
+                            <img src="${p.image}" alt="${p.title}" loading="lazy" ${p.localFallbackImage ? `onerror="this.onerror=null;this.src='${p.localFallbackImage}'"` : ''}>
                         </a>
                         <div class="product-card-info">
                             <div class="product-card-prices">
                                 <span class="product-card-sale-price">${p.price}</span>
-                                <span class="product-card-compare-price">${p.comparePrice}</span>
+                                ${hasDiscount ? `<span class="product-card-compare-price">${p.comparePrice}</span>` : ''}
                             </div>
                             <h2 class="product-card-title">
                                 <a href="product.html?id=${p.id}">${p.title}</a>
@@ -213,7 +212,7 @@
         window.addEventListener('load', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const tab = urlParams.get('tab');
-            if (tab && ['all', 'luggage', 'tablets', 'audio', 'smart-phone'].includes(tab)) {
+            if (tab && ['all', 'computers', 'tv-audio', 'home', 'luggage', 'baby-kids', 'tablets', 'audio', 'smart-phone'].includes(tab)) {
                 filterTab(tab);
             } else {
                 renderStorefront();
