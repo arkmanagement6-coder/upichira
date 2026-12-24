@@ -1,6 +1,8 @@
 # Ignore large reference files
 reference_site.html
 reference_products.json
+*Walmart.com.html
+*Walmart.com_files/
 
 # Local files
 .DS_Store

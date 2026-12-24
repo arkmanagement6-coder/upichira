@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IKKO DIGITAL | Premium Electronics Flat Rs. 999.00</title>
+    <title>IKKO DIGITAL | Premium Deals & Travel Essentials in USD</title>
     <script>
     window.onerror = function(message, source, lineno, colno, error) {
         const show = () => {
@@ -88,9 +88,10 @@
     <!-- Category Filter Tabs -->
     <div class="tabs-container" id="store-listings">
         <button class="tab-btn active" id="tab-all" onclick="filterTab('all')">All Products</button>
-        <button class="tab-btn" id="tab-tablets" onclick="filterTab('tablets')">iPads & Tablets</button>
+        <button class="tab-btn" id="tab-luggage" onclick="filterTab('luggage')">Luggage &amp; Travel</button>
+        <button class="tab-btn" id="tab-tablets" onclick="filterTab('tablets')">iPads &amp; Tablets</button>
         <button class="tab-btn" id="tab-smart-phone" onclick="filterTab('smart-phone')">Smart Phones</button>
-        <button class="tab-btn" id="tab-audio" onclick="filterTab('audio')">Audio & Earbuds</button>
+        <button class="tab-btn" id="tab-audio" onclick="filterTab('audio')">Audio &amp; Earbuds</button>
     </div>
 
     <!-- Products Grid Section -->
@@ -104,7 +105,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=20.0"></script>
+    <script src="app-core.js?v=33.0"></script>
     <script>
         let currentTab = 'all';
 
@@ -117,6 +118,9 @@
         function getProductCategory(product) {
             if (product.category) return product.category;
             const title = product.title.toLowerCase();
+            if (title.includes('luggage') || title.includes('suitcase') || title.includes('travel')) {
+                return 'luggage';
+            }
             if (title.includes('ipad') || title.includes('tab')) {
                 return 'tablets';
             }
@@ -135,6 +139,7 @@
             // Update Tab UI
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             if (category === 'all') document.getElementById('tab-all').classList.add('active');
+            if (category === 'luggage') document.getElementById('tab-luggage').classList.add('active');
             if (category === 'tablets') document.getElementById('tab-tablets').classList.add('active');
             if (category === 'audio') document.getElementById('tab-audio').classList.add('active');
             if (category === 'smart-phone') document.getElementById('tab-smart-phone').classList.add('active');
@@ -208,7 +213,7 @@
         window.addEventListener('load', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const tab = urlParams.get('tab');
-            if (tab && ['all', 'tablets', 'audio', 'smart-phone'].includes(tab)) {
+            if (tab && ['all', 'luggage', 'tablets', 'audio', 'smart-phone'].includes(tab)) {
                 filterTab(tab);
             } else {
                 renderStorefront();

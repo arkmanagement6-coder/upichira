@@ -51,7 +51,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=20.0"></script>
+    <script src="app-core.js?v=33.0"></script>
     <script>
         let selectedProduct = null;
 
@@ -338,12 +338,12 @@
                     <h1 class="pdp-title">${selectedProduct.title}</h1>
                     
                     <div class="pdp-vendor" style="font-size: 0.9rem; color: #888; margin-top: 5px; margin-bottom: 12px; font-family: var(--font-body);">
-                        by <span class="vendor-name" style="color: #007c8f; font-weight: 600; text-transform: uppercase;">${selectedProduct.vendor || 'RELIANCE DIGITAL'}</span>
+                        by <span class="vendor-name" style="color: #007c8f; font-weight: 600; text-transform: uppercase;">${selectedProduct.brand || selectedProduct.vendor || 'IKKO DIGITAL'}</span>
                     </div>
                     
                     <div class="pdp-reviews">
                         <span class="stars">★★★★★</span>
-                        <span class="review-count">4.9 / 5 (182 Customer Reviews)</span>
+                        <span class="review-count">${selectedProduct.rating ? `${selectedProduct.rating} / 5 (${Number(selectedProduct.reviewsCount || 0).toLocaleString('en-US')} Customer Reviews)` : '4.9 / 5 (182 Customer Reviews)'}</span>
                     </div>
 
                     <div class="pdp-prices">

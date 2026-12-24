@@ -162,7 +162,7 @@
                         </div>
                         <div class="price-row total-row" style="margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed var(--border-color); margin-bottom: 20px;">
                             <span class="price-row-label">Total Amount</span>
-                            <span class="price-row-value" id="price-final-total" style="font-weight: 800; font-size: 1.1rem; color: var(--primary);">Rs. 0.00</span>
+                            <span class="price-row-value" id="price-final-total" style="font-weight: 800; font-size: 1.1rem; color: var(--primary);">$0.00</span>
                         </div>
                     </div>
                     <!-- Desktop checkout action button inside the card -->
@@ -217,7 +217,7 @@
         <!-- Right: Buy now at Price -->
         <button class="btn-orange-submit sticky-buynow-btn" onclick="handleOrangeOrderNowClick()" style="flex: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 48px; border-radius: 24px; border: none; background: linear-gradient(135deg, #ffa800 0%, #ff6f00 100%) !important; color: #1a1a1a !important; cursor: pointer; text-align: center; box-shadow: 0 4px 10px rgba(255, 111, 0, 0.25); box-sizing: border-box; min-width: 120px; padding: 0 !important; margin: 0 !important;">
             <span style="font-size: 0.95rem; font-weight: 800; color: #1a1a1a !important; line-height: 1.2; display: block;">Buy now</span>
-            <span id="sticky-final-price" style="font-size: 0.75rem; font-weight: 700; color: #1a1a1a !important; opacity: 0.85; line-height: 1.2; display: block;">at Rs. 0.00</span>
+            <span id="sticky-final-price" style="font-size: 0.75rem; font-weight: 700; color: #1a1a1a !important; opacity: 0.85; line-height: 1.2; display: block;">at $0.00</span>
         </button>
     </div>
 
@@ -225,7 +225,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=32.0"></script>
+    <script src="app-core.js?v=33.0"></script>
     <script>
         let selectedPaymentMethod = 'paytm'; // 'paytm'
         let currentWizardStep = 1;
@@ -274,8 +274,8 @@
                 // Calculate pricing
                 renderCheckoutSummary();
 
-                // Pre-select Paytm by default
-                selectPaymentMethod('paytm');
+                // Pre-select Crypto by default for USD checkout
+                selectPaymentMethod('crypto');
             }
         }
 
@@ -410,11 +410,11 @@
                 if (cryptoCard) {
                     cryptoCard.style.display = cryptoCfg.enabled === false ? 'none' : 'flex';
                 }
-                const rate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 85;
+                const rate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 1;
                 const usdAmt = (finalTotal / rate).toFixed(2);
                 const hintEl = document.getElementById('checkout-crypto-usd-hint');
                 if (hintEl) {
-                    hintEl.innerText = `Approx. $${usdAmt} USDT (1 USD = Rs. ${rate})`;
+                    hintEl.innerText = `Exact $${usdAmt} USD / USDT • QR & Wallet`;
                 }
             } catch (e) {}
         }
@@ -450,7 +450,7 @@
             }
             const settings = getSettings();
             const cryptoCfg = settings.cryptoSettings || {};
-            const usdRate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 85;
+            const usdRate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 1;
             const cryptoAmountUsd = Number((total / usdRate).toFixed(2));
             const cryptoInvoiceCode = `USDT${Date.now()}${Math.floor(10 + Math.random() * 89)}`;
 

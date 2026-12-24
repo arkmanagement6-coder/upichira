@@ -206,8 +206,9 @@
                 <div class="collections-sidebar-title">Collections</div>
                 <ul class="collections-sidebar-menu">
                     <li><a href="collections.html?type=all" class="collections-sidebar-link" id="side-all">All Products</a></li>
-                    <li><a href="collections.html?type=tablets" class="collections-sidebar-link" id="side-tablets">iPads & Tablets</a></li>
-                    <li><a href="collections.html?type=audio" class="collections-sidebar-link" id="side-audio">Audio & Earbuds</a></li>
+                    <li><a href="collections.html?type=luggage" class="collections-sidebar-link" id="side-luggage">Luggage &amp; Travel</a></li>
+                    <li><a href="collections.html?type=tablets" class="collections-sidebar-link" id="side-tablets">iPads &amp; Tablets</a></li>
+                    <li><a href="collections.html?type=audio" class="collections-sidebar-link" id="side-audio">Audio &amp; Earbuds</a></li>
                     <li><a href="collections.html?type=smart-phone" class="collections-sidebar-link" id="side-smart-phone">Smart Phones</a></li>
                 </ul>
             </aside>
@@ -237,7 +238,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=20.0"></script>
+    <script src="app-core.js?v=33.0"></script>
     <script>
         let currentType = 'all';
         let sortedProducts = [];
@@ -246,6 +247,9 @@
         function getProductCategory(product) {
             if (product.category) return product.category;
             const title = product.title.toLowerCase();
+            if (title.includes('luggage') || title.includes('suitcase') || title.includes('travel')) {
+                return 'luggage';
+            }
             if (title.includes('ipad') || title.includes('tab')) {
                 return 'tablets';
             }
@@ -260,6 +264,7 @@
 
         function getCollectionTitle(type) {
             switch(type) {
+                case 'luggage': return 'Luggage & Travel';
                 case 'tablets': return 'iPads & Tablets';
                 case 'audio': return 'Audio & Earbuds';
                 case 'smart-phone': return 'Smart Phones';

@@ -17,7 +17,8 @@
   },
   "cryptoSettings": {
     "enabled": true,
-    "usdRate": 85,
+    "usdRate": 1,
+    "usdCurrencyMigrated": true,
     "minDepositUsd": 5,
     "noticeText": "*Minimum payment: 5 USD per invoice. Send the EXACT displayed amount on the selected network. Payments sent to the wrong network are non-refundable.",
     "manualNoticeText": "Below are manual payment methods. After completing the transfer, click Confirm Payment and submit your Transaction ID so Admin can verify and approve your order in real time.",

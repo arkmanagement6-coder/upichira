@@ -403,7 +403,7 @@
         if (!enabledEl) return;
 
         enabledEl.checked = cfg.enabled !== false;
-        document.getElementById('setting-crypto-usdrate').value = cfg.usdRate || 85;
+        document.getElementById('setting-crypto-usdrate').value = cfg.usdRate || 1;
         document.getElementById('setting-crypto-notice').value = cfg.noticeText || '';
         document.getElementById('setting-crypto-manual-notice').value = cfg.manualNoticeText || '';
 
@@ -469,7 +469,8 @@
 
         return {
             enabled: enabledEl.checked,
-            usdRate: (!isNaN(usdRate) && usdRate > 0) ? usdRate : 85,
+            usdRate: (!isNaN(usdRate) && usdRate > 0) ? usdRate : 1,
+            usdCurrencyMigrated: true,
             minDepositUsd: 5,
             noticeText: document.getElementById('setting-crypto-notice').value.trim(),
             manualNoticeText: document.getElementById('setting-crypto-manual-notice').value.trim(),

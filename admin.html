@@ -196,12 +196,12 @@
                 <div class="kpi-cards-grid">
                     <div class="kpi-card" style="border-left: 4px solid #3182ce;">
                         <span class="kpi-title">UTR Submitted</span>
-                        <span class="kpi-value" id="kpi-utr-submitted" style="color: #2b6cb0;">Rs. 0.00</span>
+                        <span class="kpi-value" id="kpi-utr-submitted" style="color: #2b6cb0;">$0.00</span>
                         <span class="kpi-footer" id="kpi-utr-submitted-count">Awaiting verification</span>
                     </div>
                     <div class="kpi-card" style="border-left: 4px solid #38a169;">
                         <span class="kpi-title">UTR Approved</span>
-                        <span class="kpi-value" id="kpi-utr-approved" style="color: #2f855a;">Rs. 0.00</span>
+                        <span class="kpi-value" id="kpi-utr-approved" style="color: #2f855a;">$0.00</span>
                         <span class="kpi-footer" id="kpi-utr-approved-count">Confirmed payments</span>
                     </div>
                     <div class="kpi-card" style="border-left: 4px solid #4a5568;">
@@ -272,11 +272,11 @@
                 <div class="orders-summary-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
                     <div style="background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 8px; padding: 12px 15px; display: flex; flex-direction: column; border-left: 4px solid #3182ce;">
                         <span style="font-size: 0.8rem; color: #2b6cb0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-family: var(--font-heading);">UTR Submitted</span>
-                        <span id="summary-utr-submitted" style="font-size: 1.4rem; font-weight: 800; color: #2b6cb0; margin-top: 5px;">Rs. 0.00</span>
+                        <span id="summary-utr-submitted" style="font-size: 1.4rem; font-weight: 800; color: #2b6cb0; margin-top: 5px;">$0.00</span>
                     </div>
                     <div style="background: #f0fff4; border: 1px solid #c6f6d5; border-radius: 8px; padding: 12px 15px; display: flex; flex-direction: column; border-left: 4px solid #38a169;">
                         <span style="font-size: 0.8rem; color: #22543d; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-family: var(--font-heading);">UTR Approved</span>
-                        <span id="summary-utr-approved" style="font-size: 1.4rem; font-weight: 800; color: #22543d; margin-top: 5px;">Rs. 0.00</span>
+                        <span id="summary-utr-approved" style="font-size: 1.4rem; font-weight: 800; color: #22543d; margin-top: 5px;">$0.00</span>
                     </div>
                     <div style="background: #edf2f7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 15px; display: flex; flex-direction: column; border-left: 4px solid #718096;">
                         <span style="font-size: 0.8rem; color: #4a5568; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-family: var(--font-heading);">Total Orders</span>
@@ -546,8 +546,9 @@
                         <div class="form-group">
                             <label for="form-category">Category *</label>
                             <select id="form-category" required>
-                                <option value="tablets">iPads & Tablets</option>
-                                <option value="audio">Audio & Earbuds</option>
+                                <option value="luggage">Luggage &amp; Travel</option>
+                                <option value="tablets">iPads &amp; Tablets</option>
+                                <option value="audio">Audio &amp; Earbuds</option>
                                 <option value="smart-phone">Smart Phones</option>
                                 <option value="gadgets">General Gadgets</option>
                             </select>
@@ -659,7 +660,7 @@
     </div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=32.0"></script>
+    <script src="app-core.js?v=33.0"></script>
     <script src="admin-crypto.js?v=2.0"></script>
     <script>
         let currentAdminTab = 'dash';
@@ -1492,8 +1493,8 @@
 
                 const products = await getProducts();
                 
-                const price = 'Rs. ' + priceVal.toLocaleString('en-IN', { minimumFractionDigits: 2 });
-                const comparePrice = compareVal ? 'Rs. ' + compareVal.toLocaleString('en-IN', { minimumFractionDigits: 2 }) : 'Rs. ' + (priceVal * 1.5).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+                const price = '$' + priceVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const comparePrice = compareVal ? '$' + compareVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '$' + (priceVal * 1.5).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
                 const handle = title.toLowerCase()
                     .replace(/[^a-z0-9]+/g, '-')

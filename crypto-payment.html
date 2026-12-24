@@ -1210,7 +1210,7 @@
         <div class="order-pill-bar">
             <div class="order-pill-left">
                 <span>Order: <span class="order-id-chip" id="top-order-id">Loading...</span></span>
-                <span class="order-amount-chip" id="top-order-amount">$0.00 USD (Rs. 0.00)</span>
+                <span class="order-amount-chip" id="top-order-amount">$0.00 USD</span>
             </div>
             <div class="live-sync-dot" id="live-sync-indicator">Real-time Admin Sync Active</div>
         </div>
@@ -1509,7 +1509,7 @@
 
     <div id="footer-placeholder"></div>
 
-    <script src="app-core.js?v=32.0"></script>
+    <script src="app-core.js?v=33.0"></script>
     <script>
         let currentOrder = null;
         let currentOrderId = '';
@@ -1754,7 +1754,7 @@
 
             document.getElementById('om-modal-title').innerText = `Pay via ${method.name}`;
             document.getElementById('om-modal-holder').innerText = method.holder || 'Manual Transfer';
-            document.getElementById('om-modal-amount').innerText = `$${currentOrderUsdAmount.toFixed(2)} USD (${formatPrice(currentOrderInr)})`;
+            document.getElementById('om-modal-amount').innerText = `$${currentOrderUsdAmount.toFixed(2)} USD / USDT`;
             document.getElementById('om-modal-account').innerText = method.account || '-';
 
             const payLink = resolveCryptoPayLink(method.payLink, currentOrderUsdAmount, currentOrderId);
@@ -1783,7 +1783,7 @@
                 methodText = `${selectedNetwork.token} (${selectedNetwork.network})`;
             }
             document.getElementById('confirm-method-summary').innerText = methodText;
-            document.getElementById('confirm-amount-summary').innerText = `$${currentOrderUsdAmount.toFixed(2)} USD (${formatPrice(currentOrderInr)})`;
+            document.getElementById('confirm-amount-summary').innerText = `$${currentOrderUsdAmount.toFixed(2)} USD / USDT`;
             document.getElementById('crypto-txid-input').value = '';
             document.getElementById('crypto-note-input').value = '';
             document.getElementById('crypto-screenshot-input').value = '';
@@ -1952,7 +1952,7 @@
                     <div style="font-weight: 700; color: #111827; flex-shrink: 0; white-space: nowrap;">${item.price}</div>
                 </div>
             `).join('');
-            totalEl.innerText = `$${currentOrderUsdAmount.toFixed(2)} USD (${formatPrice(currentOrderInr)})`;
+            totalEl.innerText = `$${currentOrderUsdAmount.toFixed(2)} USD`;
         }
 
         function renderHistoryTable() {
@@ -2056,7 +2056,7 @@
                 }
             }
 
-            const rate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 85;
+            const rate = Number(cryptoCfg.usdRate) > 0 ? Number(cryptoCfg.usdRate) : 1;
             if (currentOrder) {
                 currentOrderInr = Number(currentOrder.total) || 0;
                 currentOrderUsdAmount = currentOrder.cryptoAmountUsd
@@ -2070,10 +2070,12 @@
 
             // Populate UI amounts automatically
             document.getElementById('top-order-id').innerText = currentOrderId;
-            document.getElementById('top-order-amount').innerText = `$${currentOrderUsdAmount.toFixed(2)} USD (${formatPrice(currentOrderInr)})`;
-            document.getElementById('hero-order-sub').innerText = `Order ${currentOrderId} • Auto-filled Total: $${currentOrderUsdAmount.toFixed(2)} USD (${formatPrice(currentOrderInr)})`;
+            document.getElementById('top-order-amount').innerText = `$${currentOrderUsdAmount.toFixed(2)} USD`;
+            document.getElementById('hero-order-sub').innerText = `Order ${currentOrderId} • Auto-filled Total: $${currentOrderUsdAmount.toFixed(2)} USD`;
             document.getElementById('crypto-usd-amount').value = currentOrderUsdAmount.toFixed(2);
-            document.getElementById('conversion-rate-note').innerText = `Order Total: ${formatPrice(currentOrderInr)} • Rate: 1 USD/USDT = Rs. ${rate}. Send the exact amount shown.`;
+            document.getElementById('conversion-rate-note').innerText = rate === 1
+                ? `Conversion ≈ 1.00$ / 1 USDT. Send the exact amount shown ($${currentOrderUsdAmount.toFixed(2)}).`
+                : `Order Total: ${formatPrice(currentOrderInr)} • Rate: ${rate}. Send the exact amount shown.`;
 
             renderNetworksGrid();
             renderOtherMethodsTab();

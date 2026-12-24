@@ -23,10 +23,10 @@
                     totalVal += price * item.qty;
                 });
                 
-                console.log(`[Pixel] Firing InitiateCheckout with value Rs. ${totalVal} and ${cart.length} items`);
+                console.log(`[Pixel] Firing InitiateCheckout with value $${totalVal} and ${cart.length} items`);
                 fbq('track', 'InitiateCheckout', {
                     value: totalVal,
-                    currency: 'INR',
+                    currency: 'USD',
                     content_ids: cart.map(item => String(item.id)),
                     content_type: 'product',
                     num_items: cart.reduce((sum, item) => sum + item.qty, 0)
@@ -56,7 +56,7 @@
                         content_name: prod.title,
                         content_type: 'product',
                         value: priceVal,
-                        currency: 'INR'
+                        currency: 'USD'
                     });
                 } else {
                     console.warn('[Pixel] fbq function not found. Could not track ViewContent.');
@@ -99,10 +99,10 @@ window.trackPurchaseEvent = function(order) {
             if (!isNaN(parsed)) totalVal = parsed;
         }
         
-        console.log(`[Pixel] Firing Purchase event for order ${order.id} with value Rs. ${totalVal}`);
+        console.log(`[Pixel] Firing Purchase event for order ${order.id} with value $${totalVal}`);
         fbq('track', 'Purchase', {
             value: totalVal,
-            currency: 'INR',
+            currency: 'USD',
             content_type: 'product',
             content_ids: order.items.map(item => String(item.id))
         }, { eventID: order.id });
@@ -135,12 +135,137 @@ window.trackPurchaseEvent = function(order) {
 };
 
 const INITIAL_PRODUCTS = [
-
+  {
+    "id": "20740613076",
+    "title": "Joyway 7 Piece Luggage Set PC Hardside Lightweight Suitcase with TSA Lock Spinner Wheels (18/20/24/28)",
+    "brand": "Joyway",
+    "handle": "joyway-7-piece-luggage-set-pc-hardside-lightweight-suitcase-tsa-lock-spinner-wheels",
+    "url": "/products/joyway-7-piece-luggage-set-pc-hardside-lightweight-suitcase-tsa-lock-spinner-wheels",
+    "category": "luggage",
+    "price": "$139.99",
+    "comparePrice": "$289.99",
+    "badge": "Best Seller",
+    "rating": 4.2,
+    "reviewsCount": 6233,
+    "stockStatus": "in-stock",
+    "image": "https://i5.walmartimages.com/seo/Joyway-7-Piece-Luggage-Set-PC-Hardside-Lightweight-Suitcase-with-TSA-Lock-Spinner-Wheels-18-20-24-28_8add2ced-7f60-49bc-864a-d4e56c845915.2aadb3a4f2097ab038cc2e57eb2e0594.jpeg",
+    "images": [
+      "https://i5.walmartimages.com/seo/Joyway-7-Piece-Luggage-Set-PC-Hardside-Lightweight-Suitcase-with-TSA-Lock-Spinner-Wheels-18-20-24-28_8add2ced-7f60-49bc-864a-d4e56c845915.2aadb3a4f2097ab038cc2e57eb2e0594.jpeg",
+      "https://i5.walmartimages.com/asr/e5806956-0c6c-4466-9656-4d2c8fa2598a.927eeafe1f71e8b20c131ac588912ce8.jpeg",
+      "https://i5.walmartimages.com/asr/08639aa2-c425-40d2-afe9-fac1583dfe7f.ee9fe8d8d859f6bb716c1acbd9208257.jpeg",
+      "https://i5.walmartimages.com/asr/d45d7f2f-cdfe-410f-812f-9f5eb508f84a.e67211693cd153e588ab9c40994314c4.jpeg",
+      "https://i5.walmartimages.com/asr/b62b3ce4-c781-46f3-9395-7f0380c0983b.77b9efde1c7176c39d822fd1bcb1edf3.jpeg",
+      "https://i5.walmartimages.com/asr/e1982ce5-834a-4555-a7ca-1f89d1abe8b4.7a7363743611cf3ee9e64ada39d44902.jpeg",
+      "https://i5.walmartimages.com/asr/f91c8273-54d3-4063-ab43-4c6462bc3e6d.cb56f9c02cb1a7384759b00e6c3dc299.jpeg",
+      "https://i5.walmartimages.com/asr/d1655f36-f674-4416-a747-49d27ed7c913.dfa590026c43806829f96bac9d3ba0a3.jpeg",
+      "https://i5.walmartimages.com/asr/753629c5-dad6-4960-820d-58123bcdb1de.7a8120774feab5400eee36e37426626f.jpeg",
+      "https://i5.walmartimages.com/asr/44f1d9c0-b108-4b33-a877-6e9fb280d7fe.b385f3a52f72537d4b0465c7cdc99c52.jpeg"
+    ],
+    "specs": [
+      {
+        "name": "Bag/case feature",
+        "value": "Airline-Approved"
+      },
+      {
+        "name": "Is tsa-approved",
+        "value": "Y"
+      },
+      {
+        "name": "Luggage & luggage set type",
+        "value": "Luggage Sets"
+      },
+      {
+        "name": "Total count",
+        "value": "7"
+      },
+      {
+        "name": "Holding capacity",
+        "value": "39 L, 64 L, 97 L"
+      },
+      {
+        "name": "Color category",
+        "value": "Blue"
+      },
+      {
+        "name": "Luggage & luggage set style",
+        "value": "Hardside"
+      },
+      {
+        "name": "Locking mechanism",
+        "value": "Combination Lock"
+      },
+      {
+        "name": "Weight",
+        "value": "25 lb"
+      },
+      {
+        "name": "Carry-on size",
+        "value": "Y"
+      },
+      {
+        "name": "Fabric material name",
+        "value": "Anti-crack ABS polycarbonate"
+      },
+      {
+        "name": "Weather",
+        "value": "All-Weather"
+      },
+      {
+        "name": "Brand",
+        "value": "Joyway"
+      },
+      {
+        "name": "Expanded depth",
+        "value": "50 cm"
+      },
+      {
+        "name": "Luggage overall dimension length",
+        "value": "29.92 in"
+      },
+      {
+        "name": "Luggage overall dimension width",
+        "value": "12.2 in"
+      },
+      {
+        "name": "Luggage overall dimension depth",
+        "value": "19.29 in"
+      },
+      {
+        "name": "Fabric content",
+        "value": "100% PC"
+      },
+      {
+        "name": "Fastener type",
+        "value": "Zipper"
+      },
+      {
+        "name": "Luggage lock type",
+        "value": "Combination Locks"
+      },
+      {
+        "name": "Count per pack",
+        "value": "7"
+      },
+      {
+        "name": "Number of compartments",
+        "value": "100"
+      },
+      {
+        "name": "Number of pockets",
+        "value": "7"
+      },
+      {
+        "name": "Material",
+        "value": "PC"
+      }
+    ],
+    "description": "<div class=\"walmart-product-description\" style=\"font-family: var(--font-body); color: #1e293b; line-height: 1.7;\">\n    <h3 style=\"font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-bottom: 12px;\">About this item</h3>\n    <div style=\"margin-bottom: 18px; font-size: 0.95rem;\">Travel with confidence using the Joyway 7-Piece Luggage Set, designed for travelers who want durability, organization, and modern style in one complete travel solution.  <br>  This all-in-one travel set includes durable hardshell suitcases plus three essential travel bags — a backpack, 7-in-1 storage bag, and travel duffel — giving you flexible packing options for different types of trips.  <br>  The suitcases are crafted from high-quality ABS+PC materials, offering a balance of lightweight construction and strong protection. The 360° spinner wheels and telescopic handle ensure effortless movement through airports, hotels, and city streets.  <br>  Additional travel bags make organizing your belongings simple, keeping electronics, clothing, and daily essentials within easy reach.  <br>  Whether you're heading out for a business trip, weekend getaway, or long vacation, the Joyway luggage set delivers convenience, durability, and style for every journey.  <br>  Should you require assistance with your purchase, please don't hesitate to reach out to us via Walmart.</div>\n    <h4 style=\"font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-bottom: 10px;\">Product Details &amp; Key Features</h4>\n    <div class=\"walmart-feature-bullets\" style=\"font-size: 0.94rem;\"><ul>  <li>7 Piece Complete Travel Set：This travel luggage set includes multiple suitcases along with a 7-in-1 storage bag, travel duffel, and backpack, giving you everything you need for short trips, business travel, or long vacations.</li>  <li>Durable Hardshell Protection：The suitcases are made from durable ABS+PC hardshell material that is lightweight, impact-resistant, and designed to protect your belongings during travel.</li>  <li>Smooth 360° Spinner Wheels：Equipped with multi-directional spinner wheels and an adjustable telescopic handle, the luggage glides smoothly through airports, stations, and hotels with minimal effort.</li>  <li>Smart Organization &amp; Extra Storage：Multiple travel bags help you easily organize your belongings. Put electronics in the travel backpack, essentials in the travel bag, and extra clothing or travel items in the storage bag.</li>  <li>Modern Travel Style with Reinforced Protection：Featuring a sleek black finish and reinforced corner protection, this luggage set combines modern style with practical durability for frequent travelers.</li> </ul></div>\n</div>"
+  },
   {
     "id": "8270415000000",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "category": "tablets",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "badge": "",
     "title": "Apple iPad Air 11″ (M2): Liquid Retina Display, 256GB, Landscape 12MP Front Camera / 12MP Back Camera, Wi-Fi 6E, Touch ID, All-Day Battery Life-Gray",
     "image": "Image/Apple iPad Air 11″ (M2) Liquid Retina Display, 256GB, Landscape 12MP Front Camera  12MP Back Camera, Wi-Fi 6E, Touch ID, All-Day Battery Life-Gray/11_0ea24f3d-9bcd-4e5f-a894-b4f66903a3c8_679x679.webp",
@@ -155,7 +280,7 @@ const INITIAL_PRODUCTS = [
     "url": "/products/apple-ipad-air-11-m2-liquid-retina-display-256gb-landscape-12mp-front-camera-12mp-back-camera-wi-fi-6e-touch-id-all-day-battery-life-gray",
     "stockStatus": "in-stock",
     "handle": "apple-ipad-air-11-m2-liquid-retina-display-256gb-landscape-12mp-front-camera-12mp-back-camera-wi-fi-6e-touch-id-all-day-battery-life-gray",
-    "comparePrice": "Rs. 59,900.00",
+    "comparePrice": "$704.71",
     "specs": [
       {
         "name": "Brand",
@@ -198,7 +323,7 @@ const INITIAL_PRODUCTS = [
     "url": "/products/samsung-galaxy-tab-s10-plus-s-pen-in-box-31-5-cm-12-4-inch-dynamic-amoled-2x-display-12-gb-ram-256-gb-storage-wi-fi-tablet-moonstone-gray",
     "handle": "samsung-galaxy-tab-s10-plus-s-pen-in-box-31-5-cm-12-4-inch-dynamic-amoled-2x-display-12-gb-ram-256-gb-storage-wi-fi-tablet-moonstone-gray",
     "stockStatus": "in-stock",
-    "comparePrice": "Rs. 90,999.00",
+    "comparePrice": "$1,070.58",
     "specs": [
       {
         "value": "Samsung",
@@ -308,11 +433,11 @@ const INITIAL_PRODUCTS = [
     "description": "<div class=\"a-row\">\n<div class=\"a-column a-span6\">\n<h1 class=\"a-size-medium a-spacing-small\">Technical Details</h1>\n</div>\n</div>\n<div data-expanded=\"true\" class=\"a-expander-content a-expander-extend-content\">\n<div class=\"a-row a-expander-container a-expander-inline-container\">\n<div data-expanded=\"true\" class=\"a-expander-content a-expander-section-content a-section-expander-inner\">\n<table id=\"productDetails_techSpec_section_1\" class=\"a-keyvalue prodDetTable\" role=\"presentation\">\n<tbody>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Brand</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Samsung</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Manufacturer</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Samsung, Dixon Technologies (India) Ltd., Plot no.6, Sector 90, Noida, Gautam Buddha Nagar, U.P. India – 201305</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Series</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Samsung Galaxy Tab S10+</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Colour</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Gray | WiFi</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Standing screen display size</th>\n<td class=\"a-size-base prodDetAttrValue\">‎12.4 Inches</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Resolution</th>\n<td class=\"a-size-base prodDetAttrValue\">‎2800 x 1752 Pixels</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Package Dimensions</th>\n<td class=\"a-size-base prodDetAttrValue\">‎30.2 x 20.3 x 2.1 cm; 571 g</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Batteries</th>\n<td class=\"a-size-base prodDetAttrValue\">‎1 Lithium Ion batteries required. (included)</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Item model number</th>\n<td class=\"a-size-base prodDetAttrValue\">‎SM-X820</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Processor Brand</th>\n<td class=\"a-size-base prodDetAttrValue\">‎MediaTek</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Processor Speed</th>\n<td class=\"a-size-base prodDetAttrValue\">‎2 GHz</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Speaker Description</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Dolby Speakers</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Graphics Chipset Brand</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Samsung</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Graphics Card Description</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Integrated</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Connectivity Type</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Wi-Fi</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Wireless Carrier</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Unlocked for All Carriers</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Rear Webcam Resolution</th>\n<td class=\"a-size-base prodDetAttrValue\">‎13 MP</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Front Webcam Resolution</th>\n<td class=\"a-size-base prodDetAttrValue\">‎12 MP</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Operating System</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Android 14</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Are Batteries Included</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Yes</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Lithium Battery Energy Content</th>\n<td class=\"a-size-base prodDetAttrValue\">‎42.21 Watt Hours</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Number of Lithium Ion Cells</th>\n<td class=\"a-size-base prodDetAttrValue\">‎1</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Included Components</th>\n<td class=\"a-size-base prodDetAttrValue\">‎USB Type C Cable, Tablet, S Pen, Ejection PIN, Quick Start Guide</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Manufacturer</th>\n<td class=\"a-size-base prodDetAttrValue\">‎Samsung</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Country of Origin</th>\n<td class=\"a-size-base prodDetAttrValue\">‎India</td>\n</tr>\n<tr>\n<th class=\"a-color-secondary a-size-base prodDetSectionEntry\">Item Weight</th>\n<td class=\"a-size-base prodDetAttrValue\">‎571 g</td>\n</tr>\n</tbody>\n</table>\n<p><img alt=\"\" src=\"Image/Samsung Galaxy Tab S10 Plus, S Pen in-Box, 31.5 cm (12.4 inch) Dynamic AMOLED 2X Display, 12 GB RAM, 256 GB Storage, Wi-Fi Tablet, Moonstone Gray/1.webp\"><img alt=\"\" src=\"Image/Samsung Galaxy Tab S10 Plus, S Pen in-Box, 31.5 cm (12.4 inch) Dynamic AMOLED 2X Display, 12 GB RAM, 256 GB Storage, Wi-Fi Tablet, Moonstone Gray/2.webp\"><img alt=\"\" src=\"Image/Samsung Galaxy Tab S10 Plus, S Pen in-Box, 31.5 cm (12.4 inch) Dynamic AMOLED 2X Display, 12 GB RAM, 256 GB Storage, Wi-Fi Tablet, Moonstone Gray/3.webp\"><img alt=\"\" src=\"Image/Samsung Galaxy Tab S10 Plus, S Pen in-Box, 31.5 cm (12.4 inch) Dynamic AMOLED 2X Display, 12 GB RAM, 256 GB Storage, Wi-Fi Tablet, Moonstone Gray/4.webp\"></p>\n</div>\n</div>\n</div>",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "category": "tablets",
-    "price": "Rs. 999.00"
+    "price": "$11.75"
   },
   {
     "id": "8270415000007",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "tablets",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "descriptionImages": [
@@ -322,7 +447,7 @@ const INITIAL_PRODUCTS = [
       "Image/Apple%20iPad%20mini%20(6th%20Gen)%20256%20GB%20ROM%208.3%20inch%20with%20Wi-Fi%2B5G/4.webp",
       "Image/Apple%20iPad%20mini%20(6th%20Gen)%20256%20GB%20ROM%208.3%20inch%20with%20Wi-Fi%2B5G/5.webp"
     ],
-    "comparePrice": "Rs. 49,900.00",
+    "comparePrice": "$587.06",
     "handle": "apple-ipad-mini-6th-gen-256-gb-rom-8-3-inch-with-wi-fi-5g",
     "stockStatus": "in-stock",
     "description": "<h1>General Specifications</h1>\n<table class=\"specs-table\" style=\"width:100%; border-collapse:collapse; margin: 15px 0;\">\n  <tbody>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Model Number</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">MK8F3HN/A</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Model Name</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">iPad mini (6th Gen)</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Ideal Usage</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Entertainment, For Kids, Reading and Browsing</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Color</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Space Grey</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Connectivity</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Wi-Fi+5G</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">OS</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">iOS</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Operating System Version</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">15</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Voice Call</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">No</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Video Call</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Supported Network</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">5G, 4G LTE, UMTS, GSM</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Processor Type</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">A15 Bionic Chip with 64-bit Architecture</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Display Size</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">21.08 cm (8.3 inch)</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Sales Package</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">iPad Mini, USB-C Charge Cable (1 metre), 20W USB-C Power Adapter</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Display Resolution</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">2266 x 1488 Pixels</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Primary Camera</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">12 megapixels</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Internal Storage</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">256 GB</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Sim Size</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Nano Sim</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Multi-touch</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Sensors</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Touch ID Sensor, Three-axis Gyro Sensor, Accelerometer, Barometer, Ambient Light Sensor</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Sim Type</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Single Sim</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Battery Type</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Lithium Polymer</td>\n    </tr>\n\n  </tbody>\n</table>\n\n<h1>Multimedia Features</h1>\n<table class=\"specs-table\" style=\"width:100%; border-collapse:collapse; margin: 15px 0;\">\n  <tbody>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Secondary Camera</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">12 Megapixels</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Video Recording Resolution</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">4K (at 24 fps, 25 fps, 30 fps or 60 fps), 1080p (at 25 fps, 30 fps or 60 fps), 720p (at 30 fps), Slow-motion Video Support for 1080p (at 120 fps or 240 fps) pixels</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Video Recording</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Full HD Recording</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">HD Recording</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Other Camera Features</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Rear Camera: Wide Camera, f/1.8 Aperture, Digital Zoom upto 5x, Five-element Lens, Quad-LED True Tone Flash, Autofocus with Focus Pixels, Panorama (up to 63MP), Smart HDR 3, Wide Colour Capture for Photos and Live Photos, Advanced Red-eye Correction, Photo Geotagging, Auto Image Stabilisation, Burst Mode, Image formats captured: HEIF and JPEG, Slow-motion Video Support for 1080p at 120 fps or 240 fps, Time-lapse Video with Stabilisation, Extended Dynamic Range for Video upto 30 fps, Cinematic Video Stabilisation (4K, 1080p and 720p), Continuous Autofocus Video, Playback Zoom, Video Formats Recorded: HEVC and H.264; Secondary Camera: Ultra Wide Front Camera, 122 Degree Field of View, f/2.4 Aperture, Smart HDR 3, 1080p HD Video Recording at 25 fps, 30 fps or 60 fps, Time-lapse Video with Stabilisation, Extended Dynamic Range for Video Upto 30 fps, Cinematic Video Stabilisation (1080p and 720p), Wide Colour Capture for Photos and Live Photos, Lens Correction, Retina Flash, Auto Image Stabilisation, Burst Mode</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Digital Zoom</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">5x</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">2G</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">3G</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">GPRS</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Bluetooth Version</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">v5.0</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Browser</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Safari</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Wi-fi Version</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">802.11 ax (Wi-Fi 6)</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Full HD Playback</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">HD Playback</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Video Playback</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Audio Formats Supported</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">AAC-LC, HE-AAC, HE-AAC v2, Protected AAC, MP3, Linear PCM, Apple Lossless, FLAC, Dolby Digital (AC-3), Dolby Digital Plus (E-AC-3), Dolby Atmos and Audible</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">GPS Support</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Yes</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Warranty</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">1 Year</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Warranty Summary</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">1 Year Warranty</td>\n    </tr>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Warranty Period</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">1 Year</td>\n    </tr>\n\n  </tbody>\n</table>",
@@ -341,7 +466,7 @@ const INITIAL_PRODUCTS = [
   },
   {
     "id": "8270415000008",
-    "comparePrice": "Rs. 33,900.00",
+    "comparePrice": "$398.82",
     "handle": "apple-ipad-10th-generation-with-a14-bionic-chip-256gb-wi-fi-6-12mp-front-12mp-back-camera-touch-id-all-day-battery-life-pink",
     "stockStatus": "in-stock",
     "description": "<h2>About this item</h2>\n<ul>\n  <li>WHY IPAD — Colourfully reimagined and more versatile than ever, iPad is great for the things you do every day. With an all-screen design, 27.69 cm (10.9″) Liquid Retina display, powerful A14 Bionic chip, superfast Wi-Fi and four gorgeous colours, iPad delivers a powerful way to create, stay connected and get things done.</li>\n<li>iPadOS + APPS — iPadOS makes iPad more productive, intuitive and versatile. With iPadOS, run multiple apps at once, use Apple Pencil to write in any text field with Scribble, and edit and share photos. iPad comes with essential apps like Safari, Messages and Keynote, with over a million more apps available on the App Store.</li>\n<li>FAST WI-FI CONNECTIVITY — Wi-Fi 6 gives you fast access to your files, uploads and downloads, and lets you seamlessly stream your favourite shows.</li>\n<li>PERFORMANCE AND STORAGE — The A14 Bionic chip delivers power and performance for any activity. And with all-day battery life, iPad is perfect for playing immersive games and editing photos and videos. Choose from 256GB storage options.</li>\n<li>APPLE PENCIL AND MAGIC KEYBOARD FOLIO — With Apple Pencil (1st generation), iPad transforms into an immersive drawing canvas and the world’s best note‑taking device. The Magic Keyboard Folio features a versatile two-piece design with a detachable keyboard and a protective back panel that both attach magnetically to iPad. (Accessories are sold separately.)</li>\n\n\n</ul>",
@@ -356,7 +481,7 @@ const INITIAL_PRODUCTS = [
       "Image/Apple%20iPad%20(10th%20Generation)%20with%20A14%20Bionic%20chip,%20256GB,%20Wi-Fi%206,%2012MP%20front12MP%20Back%20Camera,%20Touch%20ID,%20All-Day%20Battery%20Life-Pink/4_22e8c211-6655-48e3-8a56-d47a1a194eb8_869x869.jpg"
     ],
     "image": "https://look-10287.myshopify.com/cdn/shop/files/222_a31333ca-5a60-4f70-8cf4-f8d0ab6e9ae1_512x512.jpg?v=1781259494",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "tablets",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "descriptionImages": [
@@ -377,7 +502,7 @@ const INITIAL_PRODUCTS = [
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_11.webp",
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_22.webp"
     ],
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "smart-phone",
     "url": "/products/mindone-pro-card-sized-ai-smartphone-copy",
     "images": [
@@ -395,7 +520,7 @@ const INITIAL_PRODUCTS = [
     "title": "MindOne Pro Card-Sized AI Smartphone",
     "badge": "",
     "description": "This pocket-sized powerhouse packs a punch with its brilliant AMOLED display and a clever 180° rotating 50MP Sony camera. Navigating your world is a breeze thanks to the seamless blend of Android 15 and the specialized iKKO AI OS. Stay connected anywhere with built-in global internet that keeps your favorite AI tools at your fingertips. It’s the tiny tech companion that proves great things really do come in small, card-sized packages.\n\n<strong>Processor</strong>\n\n<ul>\n  <li>MediaTek MT8781\nOcta-core CPU (2× Cortex-A76 @ 2.2GHz + 6× Cortex-A55 @ 2.0GHz)\nMemory\n</li>\n</ul>\n<ul>\n  <li>8GB RAM\n256GB internal storage\nOperating System</li>\n</ul>\n\n<ul>\n  <li>Android 15\niKKO AI OS\nProcessor\n</li>\n</ul>\n\n<ul>\n  <li>MediaTek MT8781\nOcta-core CPU (2× Cortex-A76 @ 2.2GHz + 6× Cortex-A55 @ 2.0GHz)\nMemory</li>\n</ul>\n\n<ul>\n  <li>8GB RAM\n256GB internal storage\nOperating System\n</li>\n</ul>\n\n<ul>\n  <li>Android 15\nDisplay</li>\n</ul>\n\n<ul>\n  <li>AMOLED\n1240 × 1080 resolution\n90Hz refresh rate\n16.7 million colors\nDC Dimming\nSapphire Glass (9H hardness) on Pro model\nCamera\n</li>\n</ul>\n\n<ul>\n  <li>50MP Sony sensor (1/1.56\")\nf/1.88 aperture, OIS, LED flash\nH.265 video, 1440p @ 30fps\nSupports 180° flip angle</li>\n</ul>\n\n<table class=\"specs-table\" style=\"width:100%; border-collapse:collapse; margin: 15px 0;\">\n  <tbody>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Operating System</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Android 15 + iKKO AI OS</td></tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Camera</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">50MP 180° rotating Sony camera</td></tr>\n<tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Display Type</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">AMOLED Display</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Connectivity</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Built-in Global Internet</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Form Factor</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Card-Sized Compact Design</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Material</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Glass and Metal Alloy (estimated: true)</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Dimensions</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">3.4 x 2.1 x 0.4 inches (estimated: true)</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Weight</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">2.2 lbs</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Warranty</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">1-year manufacturer warranty</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Special Feature</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">AI tool integration</td>\n    </tr>\n  </tbody>\n</table>\n\n<h2>Yes, it's that compact, Only 8.9mm thin.</h2>\nOnly 8.9mm thin. Just 86×72mm. AMOLED display — protected by Sapphire Glass. We know many of you miss smaller phones, but still want something smart, stylish, and capable. That's why we set out to create one that's both ultra-portable and modern.\n\n<h2>Sapphire Glass Display</h2>\nMindOne (Pro Model) features a full Sapphire Glass screen (9H hardness), tougher than regular tempered glass. We've thickened the glass and added precision curved edges to make it even more resistant to cracks and drops. It won't scratch. It won't crack easily. That means no screen protectors, no worries!\n\n<h2>How Small is MindOne?</h2>\nMindOne never weighs you down. It’s perfect as a second phone or your go-to everyday device: smart, light, and essential.\n\n<h2>Sony 50MP Flip Camera</h2>\nMindOne packs a 50MP Sony 1/1.56” sensor with custom OIS and a bright F1.88 aperture, specs you'd normally see on a rear camera. But this one flips.\n\nUp for selfies\nDown for shots\nLocks at any angle\nProtected by scratch-resistant Sapphire Glass for long-term durability\n\n<h2>Android 15</h2>\nWe support at least 3 major Android upgrades and 5 years of security patches, so your device stays secure and up to date for the long haul.",
-    "comparePrice": "Rs. 35,699.00",
+    "comparePrice": "$419.99",
     "stockStatus": "in-stock",
     "handle": "mindone-pro-card-sized-ai-smartphone"
   },
@@ -403,7 +528,7 @@ const INITIAL_PRODUCTS = [
     "id": "8270415000030",
     "stockStatus": "in-stock",
     "handle": "apple-ipad-air-11-m2-liquid-retina-display-256gb-landscape-12mp-front-camera-12mp-back-camera-wi-fi-6e-touch-id-all-day-battery-life-gray",
-    "comparePrice": "Rs. 59,900.00",
+    "comparePrice": "$704.71",
     "description": "<h2>About this item</h2>\n<ul>\n  <li><strong>WHY IPAD AIR</strong> — iPad Air is powerful, versatile and comes in a choice of two sizes. Featuring a stunning Liquid Retina display and the amazing performance of the M2 chip, along with Touch ID, advanced cameras, superfast Wi-Fi 6E and a USB-C connector. Plus powerful productivity features in iPadOS and next-generation Apple Pencil Pro experience.</li>\n  <li><strong>LIQUID RETINA DISPLAY</strong> — The gorgeous Liquid Retina display features advanced technologies like P3 wide colour, True Tone and ultra-low reflectivity, which make everything look stunning.</li>\n  <li><strong>PERFORMANCE AND STORAGE</strong> — The M2 chip lets you multitask smoothly between powerful apps and play graphics-intensive games. And with all-day battery life, you can keep working and playing wherever you go. Choose up to 1TB of storage depending on the room you need for apps, music, movies and more.</li>\n  <li><strong>IPADOS + APPS</strong> — iPadOS makes iPad more productive, intuitive and versatile. With iPadOS, run multiple apps at once, use Apple Pencil to write in any text field with Scribble, and edit and share photos. Stage Manager makes multitasking easy with resizable, overlapping apps and external display support. iPad Air comes with essential apps like Safari, Messages and Keynote, with over a million more apps available on the App Store.</li>\n  <li><strong>APPLE PENCIL AND MAGIC KEYBOARD</strong> — Apple Pencil Pro transforms iPad Air into an immersive drawing canvas and the world’s best note‑taking device. Apple Pencil (USB-C) is also compatible with iPad Air. Magic Keyboard features a great typing experience and a built‑in trackpad, while doubling as a protective cover for iPad.</li>\n  <li><strong>ADVANCED CAMERAS</strong> — iPad Pro features a landscape 12MP Ultra Wide front camera that supports Centre Stage for video conferencing or epic Portrait mode selfies. The 12MP Wide back camera with adaptive True Tone flash is great for capturing photos or 4K video with ProRes support. Four studio-quality microphones and a four-speaker audio system provide rich audio. And AR experiences are enhanced with the LiDAR Scanner to capture a depth map of any space.</li>\n  <li><strong>CONNECTIVITY</strong> — Wi-Fi 6E gives you fast wireless connections for quick transfers of photos, documents and large video files. And when you’re away from Wi-Fi, superfast 5G gives you the flexibility to stay connected in more places.* Connect to external displays, drives and more using the USB-C connector with support for Thunderbolt / USB 4.</li>\n  <li><strong>UNLOCK WITH FACE ID</strong> — Unlock your iPad Pro, sign in to apps and more — all with just a glance.*</li>\n  <li><strong>LEGAL DISCLAIMERS</strong> — This is a summary of the main product features. See below to learn more.</li>\n</ul>",
     "image": "https://look-10287.myshopify.com/cdn/shop/files/22_87148f00-12f9-4e5e-9951-8717bdcb21de_512x512.jpg?v=1781259482",
     "images": [
@@ -418,7 +543,7 @@ const INITIAL_PRODUCTS = [
     "badge": "",
     "url": "/products/apple-ipad-air-11-m2-liquid-retina-display-256gb-landscape-12mp-front-camera-12mp-back-camera-wi-fi-6e-touch-id-all-day-battery-life-gray",
     "category": "tablets",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "descriptionImages": [
       "Image/Apple%20iPad%20Air%2011%E2%80%B3%20(M2)%20Liquid%20Retina%20Display%2C%20256GB%2C%20Landscape%2012MP%20Front%20Camera%20%2012MP%20Back%20Camera%2C%20Wi-Fi%206E%2C%20Touch%20ID%2C%20All-Day%20Battery%20Life-Gray/4.jpg",
@@ -438,22 +563,22 @@ const INITIAL_PRODUCTS = [
     "badge": "",
     "title": "Apple iPad (10th Generation): with A14 Bionic chip, 256GB, Wi-Fi 6, 12MP front/12MP Back Camera, Touch ID, All-Day Battery Life-Yellow",
     "description": ".",
-    "comparePrice": "Rs. 33,900.00",
+    "comparePrice": "$398.82",
     "handle": "apple-ipad-10th-generation-with-a14-bionic-chip-256gb-wi-fi-6-12mp-front-12mp-back-camera-touch-id-all-day-battery-life-yellow",
     "stockStatus": "out-of-stock",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "tablets"
   },
   {
     "id": "8270415000002",
     "category": "tablets",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "description": "<h1></h1>",
     "handle": "apple-ipad-10th-generation-with-a14-bionic-chip-256gb-wi-fi-6-12mp-front-12mp-back-camera-touch-id-all-day-battery-life-silver",
     "stockStatus": "out-of-stock",
-    "comparePrice": "Rs. 33,900.00",
+    "comparePrice": "$398.82",
     "images": [
       "https://look-10287.myshopify.com/cdn/shop/files/22_c4018750-ed95-469f-823b-be23e178e304_512x512.jpg?v=1781259484",
       "https://look-10287.myshopify.com/cdn/shop/files/11_3288dcab-ee13-4d9a-95cd-e9b2f7711971_512x512.jpg?v=1781259484"
@@ -468,7 +593,7 @@ const INITIAL_PRODUCTS = [
     "description": "<h1></h1>",
     "stockStatus": "out-of-stock",
     "handle": "apple-ipad-10th-generation-with-a14-bionic-chip-256gb-wi-fi-6-12mp-front-12mp-back-camera-touch-id-all-day-battery-life-blue",
-    "comparePrice": "Rs. 33,900.00",
+    "comparePrice": "$398.82",
     "title": "Apple iPad (10th Generation): with A14 Bionic chip, 256GB, Wi-Fi 6, 12MP front/12MP Back Camera, Touch ID, All-Day Battery Life-Blue",
     "badge": "",
     "image": "https://look-10287.myshopify.com/cdn/shop/files/6_2aa85041-5111-4c0d-809c-9065a678e369_512x512.webp?v=1781259485",
@@ -478,16 +603,16 @@ const INITIAL_PRODUCTS = [
     ],
     "url": "/products/apple-ipad-10th-generation-with-a14-bionic-chip-27-69-cm-10-9-liquid-retina-display-64gb-wi-fi-6-12mp-front-12mp-back-camera-touch-id-all-day-battery-life",
     "category": "tablets",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "paymentLink": "https://rzp.io/rzp/tHlmofq"
   },
   {
     "id": "8270415000004",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "tablets",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "description": "<h1></h1>",
-    "comparePrice": "Rs. 1,69,900.00",
+    "comparePrice": "$1,998.82",
     "stockStatus": "out-of-stock",
     "handle": "apple-ipad-pro-13-m4-ultra-retina-xdr-display-512gb-12mp-front-camera-12mp-back-camera-lidar-scanner-wi-fi-6e-5g-cellular-with-esim-all-day-battery-life-standard-glass-space-black",
     "url": "/products/apple-ipad-pro-13-m4-ultra-retina-xdr-display-512gb-12mp-front-camera-12mp-back-camera-lidar-scanner-wi-fi-6e-5g-cellular-with-esim-all-day-battery-life-standard-glass-space-black",
@@ -501,11 +626,11 @@ const INITIAL_PRODUCTS = [
   },
   {
     "id": "8270415000006",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "tablets",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "description": "<h1></h1>",
-    "comparePrice": "Rs. 62,649.00",
+    "comparePrice": "$737.05",
     "stockStatus": "out-of-stock",
     "handle": "apple-ipad-air-5th-gen-256-gb-rom-10-9-inch-with-wi-fi-5g",
     "url": "/products/apple-ipad-air-5th-gen-256-gb-rom-10-9-inch-with-wi-fi-5g",
@@ -520,7 +645,7 @@ const INITIAL_PRODUCTS = [
   {
     "id": "8270415000009",
     "category": "tablets",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "descriptionImages": [
       "https://picsum.photos/600/400",
       "https://picsum.photos/600/400",
@@ -530,7 +655,7 @@ const INITIAL_PRODUCTS = [
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "stockStatus": "out-of-stock",
     "handle": "apple-ipad-air-11-m2-liquid-retina-display-256gb-landscape-12mp-front-camera-12mp-back-camera-wi-fi-6e-touch-id-all-day-battery-life-blue",
-    "comparePrice": "Rs. 59,900.00",
+    "comparePrice": "$704.71",
     "description": "<h2>About this item</h2>\n<ul>\n  <li>WHY IPAD AIR — iPad Air is powerful, versatile and comes in a choice of two sizes. Featuring a stunning Liquid Retina display and the amazing performance of the M2 chip, along with Touch ID, advanced cameras, superfast Wi-Fi 6E and a USB-C connector. Plus powerful productivity features in iPadOS and next-generation Apple Pencil Pro experience.</li>\n\n<li>LIQUID RETINA DISPLAY — The gorgeous Liquid Retina display features advanced technologies like P3 wide colour, True Tone and ultra-low reflectivity, which make everything look stunning.</li>\n\n<li>PERFORMANCE AND STORAGE — The M2 chip lets you multitask smoothly between powerful apps and play graphics-intensive games. And with all-day battery life, you can keep working and playing wherever you go. Choose up to 1TB of storage depending on the room you need for apps, music, movies and more.</li>\n<li>IPADOS + APPS — iPadOS makes iPad more productive, intuitive and versatile. With iPadOS, run multiple apps at once, use Apple Pencil to write in any text field with Scribble, and edit and share photos. Stage Manager makes multitasking easy with resizable, overlapping apps and external display support. iPad Air comes with essential apps like Safari, Messages and Keynote, with over a million more apps available on the App Store.</li>\n\n<li>APPLE PENCIL AND MAGIC KEYBOARD — Apple Pencil Pro transforms iPad Air into an immersive drawing canvas and the world’s best note‑taking device. Apple Pencil (USB-C) is also compatible with iPad Air. Magic Keyboard features a great typing experience and a built‑in trackpad, while doubling as a protective cover for iPad.</li>\n<li>ADVANCED CAMERAS — iPad Pro features a landscape 12MP Ultra Wide front camera that supports Centre Stage for video conferencing or epic Portrait mode selfies. The 12MP Wide back camera with adaptive True Tone flash is great for capturing photos or 4K video with ProRes support. Four studio-quality microphones and a four-speaker audio system provide rich audio. And AR experiences are enhanced with the LiDAR Scanner to capture a depth map of any space.</li>\n<li>CONNECTIVITY — Wi-Fi 6E gives you fast wireless connections for quick transfers of photos, documents and large video files. And when you’re away from Wi-Fi, superfast 5G gives you the flexibility to stay connected in more places.* Connect to external displays, drives and more using the USB-C connector with support for Thunderbolt / USB 4.</li>\n\n<li>UNLOCK WITH FACE ID — Unlock your iPad Pro, sign in to apps and more — all with just a glance.* </li>\n\n<li>LEGAL DISCLAIMERS — This is a summary of the main product features. See below to learn more.</li>\n\n</ul>",
     "title": "Apple iPad Air 11″ (M2): Liquid Retina Display, 256GB, Landscape 12MP Front Camera / 12MP Back Camera, Wi-Fi 6E, Touch ID, All-Day Battery Life-Blue",
     "badge": "",
@@ -549,7 +674,7 @@ const INITIAL_PRODUCTS = [
     "id": "8270415000011",
     "handle": "airdopes-411-anc-with-10mm-drivers-asaptm-charge-technology-up-to-25db-anc-enx-technology-17-5-hours-playback",
     "stockStatus": "out-of-stock",
-    "comparePrice": "Rs. 14,98,500.00",
+    "comparePrice": "$17,629.41",
     "description": "<h1></h1>",
     "title": "Airdopes 411 ANC with 10mm Drivers, ASAPTM Charge Technology, Up to 25dB ANC, ENx™ Technology, 17.5 Hours Playback",
     "badge": "",
@@ -560,12 +685,12 @@ const INITIAL_PRODUCTS = [
     "image": "https://look-10287.myshopify.com/cdn/shop/files/main3_53b8f759-5b8e-4a66-8938-907d45f55b62_512x512.png?v=1781259431",
     "url": "/products/airdopes-411-anc-with-10mm-drivers-asaptm-charge-technology-up-to-25db-anc-enx%E2%84%A2-technology-17-5-hours-playback",
     "category": "audio",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "paymentLink": "https://rzp.io/rzp/tHlmofq"
   },
   {
     "id": "8270415000012",
-    "comparePrice": "Rs. 14,98,500.00",
+    "comparePrice": "$17,629.41",
     "stockStatus": "out-of-stock",
     "handle": "boat-airdopes-175-10mm-drivers-quad-mics-with-enx-technology-bluetooth-v5-2-ipx4-sweat-water-resistance-asap-fast-charge",
     "description": "<h1></h1>",
@@ -577,17 +702,17 @@ const INITIAL_PRODUCTS = [
       "https://look-10287.myshopify.com/cdn/shop/files/A175Packaging.1804_512x512.png?v=1781259433"
     ],
     "image": "https://look-10287.myshopify.com/cdn/shop/files/A175Packaging.1807_512x512.png?v=1781259432",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "audio",
     "paymentLink": "https://rzp.io/rzp/tHlmofq"
   },
   {
     "id": "8270415000013",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "audio",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "description": "<h1></h1>",
-    "comparePrice": "Rs. 14,98,500.00",
+    "comparePrice": "$17,629.41",
     "handle": "boat-airdopes-148-with-8mm-drivers-iwp-enxtm-technology-asap-fast-charge-upto-42-hours-playback-ipx4-sweat-water-resistance",
     "stockStatus": "out-of-stock",
     "url": "/products/boat-airdopes-148-with-8mm-drivers-iwp-enxtm-technology-asap-fast-charge-upto-42-hours-playback-ipx4-sweat-water-resistance",
@@ -610,15 +735,15 @@ const INITIAL_PRODUCTS = [
     "url": "/products/airdopes-441-pro-special-batman-edition-2600-mah-carry-case-6mm-drivers-upto-20h-nonstop-music-ipx7-sweat-water-resistance",
     "stockStatus": "out-of-stock",
     "handle": "airdopes-441-pro-special-batman-edition-2600-mah-carry-case-6mm-drivers-upto-20h-nonstop-music-ipx7-sweat-water-resistance",
-    "comparePrice": "Rs. 14,98,500.00",
+    "comparePrice": "$17,629.41",
     "description": "<h1></h1>",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "category": "audio",
-    "price": "Rs. 999.00"
+    "price": "$11.75"
   },
   {
     "id": "8270415000015",
-    "comparePrice": "Rs. 14,98,500.00",
+    "comparePrice": "$17,629.41",
     "stockStatus": "out-of-stock",
     "handle": "airdopes-131-batman-dc-edition-with-13-mm-drivers-bluetooth-v5-0-650mah-pocket-friendly-charging-case",
     "description": "<h1></h1>",
@@ -629,13 +754,13 @@ const INITIAL_PRODUCTS = [
       "https://look-10287.myshopify.com/cdn/shop/files/03_7a776f40-34f7-4fc0-a708-bf715f327c6f_512x512.jpg?v=1781259435"
     ],
     "image": "https://look-10287.myshopify.com/cdn/shop/files/03_7a776f40-34f7-4fc0-a708-bf715f327c6f_512x512.jpg?v=1781259435",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "audio",
     "paymentLink": "https://rzp.io/rzp/tHlmofq"
   },
   {
     "id": "8270415000016",
-    "comparePrice": "Rs. 14,98,500.00",
+    "comparePrice": "$17,629.41",
     "handle": "boat-airdopes-101-with-powerful-13mm-drivers-nonstop-music-up-to-15-hours-type-c-interface-one-touch-voice-assistant",
     "stockStatus": "out-of-stock",
     "description": "<h1></h1>",
@@ -647,7 +772,7 @@ const INITIAL_PRODUCTS = [
       "https://look-10287.myshopify.com/cdn/shop/files/product-Image_512x512.png?v=1781259436"
     ],
     "image": "https://look-10287.myshopify.com/cdn/shop/files/101_512x512.png?v=1781259436",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "audio",
     "paymentLink": "https://rzp.io/rzp/tHlmofq"
   },
@@ -655,7 +780,7 @@ const INITIAL_PRODUCTS = [
     "id": "8270415000017",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "category": "audio",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "image": "https://look-10287.myshopify.com/cdn/shop/files/7f87efa7-f1a4-46c7-b77a-0cb200c34bd1_38d8c7b5-626e-4d36-9524-95da56324c64_512x512.png?v=1781259437",
     "images": [
       "https://look-10287.myshopify.com/cdn/shop/files/7f87efa7-f1a4-46c7-b77a-0cb200c34bd1_38d8c7b5-626e-4d36-9524-95da56324c64_512x512.png?v=1781259437"
@@ -665,15 +790,15 @@ const INITIAL_PRODUCTS = [
     "url": "/products/boat-airdopes-441-with-6mm-drivers-ipx7-water-sweat-resistance-500mah-charging-case-nonstop-music-upto-20-hours",
     "handle": "boat-airdopes-441-with-6mm-drivers-ipx7-water-sweat-resistance-500mah-charging-case-nonstop-music-upto-20-hours",
     "stockStatus": "out-of-stock",
-    "comparePrice": "Rs. 14,98,500.00",
+    "comparePrice": "$17,629.41",
     "description": "<h1></h1>"
   },
   {
     "id": "8270415000018",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "audio",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
-    "comparePrice": "Rs. 14,98,500.00",
+    "comparePrice": "$17,629.41",
     "handle": "boat-airdopes-281-pro-enx-technology-with-4-mics-asap-charge-6mm-drivers-32-hours-nonstop-audio-bliss",
     "stockStatus": "out-of-stock",
     "description": "<h1></h1>",
@@ -690,7 +815,7 @@ const INITIAL_PRODUCTS = [
     "id": "8270415000019",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "category": "audio",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "title": "boAt Airdopes 641 - BEAST™️ Mode for Gamers, 500mAh Pocket Friendly Charging Case, 6mm Dual Drivers, 30H Mountainous Playback",
     "badge": "",
     "images": [
@@ -701,18 +826,18 @@ const INITIAL_PRODUCTS = [
     "url": "/products/boat-airdopes-641-beast%E2%84%A2%EF%B8%8F-mode-for-gamers-500mah-pocket-friendly-charging-case-6mm-dual-drivers-30h-mountainous-playback",
     "handle": "boat-airdopes-641-beast-mode-for-gamers-500mah-pocket-friendly-charging-case-6mm-dual-drivers-30h-mountainous-playback",
     "stockStatus": "out-of-stock",
-    "comparePrice": "Rs. 14,98,500.00",
+    "comparePrice": "$17,629.41",
     "description": "<h1></h1>"
   },
   {
     "id": "8270415000024",
     "category": "tablets",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "description": "<h1></h1>",
     "stockStatus": "out-of-stock",
     "handle": "apple-ipad-air-5th-gen-256-gb-rom-10-9-inch-with-wi-fi-5g",
-    "comparePrice": "Rs. 62,649.00",
+    "comparePrice": "$737.05",
     "images": [
       "https://look-10287.myshopify.com/cdn/shop/files/2_cd196f0b-3a1d-440f-8443-55d07c764b30_512x512.jpg?v=1781259490",
       "https://look-10287.myshopify.com/cdn/shop/files/1_47eed24d-bcca-4417-b2cb-5c753994cbcc_512x512.jpg?v=1781259490"
@@ -735,15 +860,15 @@ const INITIAL_PRODUCTS = [
     "description": "<h1></h1>",
     "handle": "samsung-galaxy-tab-s10-plus-s-pen-in-box-31-5-cm-12-4-inch-dynamic-amoled-2x-display-12-gb-ram-256-gb-storage-wi-fi-tablet-moonstone-gray",
     "stockStatus": "out-of-stock",
-    "comparePrice": "Rs. 90,999.00",
+    "comparePrice": "$1,070.58",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "category": "tablets",
-    "price": "Rs. 999.00"
+    "price": "$11.75"
   },
   {
     "id": "8270415000026",
     "description": "<h1></h1>",
-    "comparePrice": "Rs. 1,69,900.00",
+    "comparePrice": "$1,998.82",
     "stockStatus": "out-of-stock",
     "handle": "apple-ipad-pro-13-m4-ultra-retina-xdr-display-512gb-12mp-front-camera-12mp-back-camera-lidar-scanner-wi-fi-6e-5g-cellular-with-esim-all-day-battery-life-standard-glass-space-black",
     "url": "/products/apple-ipad-pro-13-m4-ultra-retina-xdr-display-512gb-12mp-front-camera-12mp-back-camera-lidar-scanner-wi-fi-6e-5g-cellular-with-esim-all-day-battery-life-standard-glass-space-black",
@@ -754,7 +879,7 @@ const INITIAL_PRODUCTS = [
     "image": "https://look-10287.myshopify.com/cdn/shop/files/2_c198a4d5-844f-486d-91d2-897053138cca_512x512.jpg?v=1781259487",
     "badge": "",
     "title": "Apple iPad Pro 13″ (M4): Ultra Retina XDR Display, 512GB, 12MP Front Camera / 12MP Back Camera, LiDAR Scanner, Wi-Fi 6E + 5G Cellular with eSIM, All-Day Battery Life, Standard Glass — Space Black",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "category": "tablets",
     "paymentLink": "https://rzp.io/rzp/tHlmofq"
   },
@@ -762,7 +887,7 @@ const INITIAL_PRODUCTS = [
     "id": "8270415000027",
     "handle": "apple-ipad-10th-generation-with-a14-bionic-chip-256gb-wi-fi-6-12mp-front-12mp-back-camera-touch-id-all-day-battery-life-blue",
     "stockStatus": "out-of-stock",
-    "comparePrice": "Rs. 33,900.00",
+    "comparePrice": "$398.82",
     "description": "<h1></h1>",
     "title": "Apple iPad (10th Generation): with A14 Bionic chip, 256GB, Wi-Fi 6, 12MP front/12MP Back Camera, Touch ID, All-Day Battery Life-Blue",
     "badge": "",
@@ -773,7 +898,7 @@ const INITIAL_PRODUCTS = [
     ],
     "url": "/products/apple-ipad-10th-generation-with-a14-bionic-chip-27-69-cm-10-9-liquid-retina-display-64gb-wi-fi-6-12mp-front-12mp-back-camera-touch-id-all-day-battery-life",
     "category": "tablets",
-    "price": "Rs. 999.00",
+    "price": "$11.75",
     "paymentLink": "https://rzp.io/rzp/tHlmofq"
   },
   {
@@ -788,11 +913,11 @@ const INITIAL_PRODUCTS = [
     "url": "/products/apple-ipad-10th-generation-with-a14-bionic-chip-27-69-cm-10-9-liquid-retina-display-64gb-wi-fi-6-12mp-front-12mp-back-camera-touch-id-all-day-battery-life-silver",
     "handle": "apple-ipad-10th-generation-with-a14-bionic-chip-256gb-wi-fi-6-12mp-front-12mp-back-camera-touch-id-all-day-battery-life-silver",
     "stockStatus": "out-of-stock",
-    "comparePrice": "Rs. 33,900.00",
+    "comparePrice": "$398.82",
     "description": "<h1></h1>",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "category": "tablets",
-    "price": "Rs. 999.00"
+    "price": "$11.75"
   },
   {
     "id": "8270415000029",
@@ -807,17 +932,63 @@ const INITIAL_PRODUCTS = [
     "description": "<h1></h1>",
     "stockStatus": "out-of-stock",
     "handle": "apple-ipad-10th-generation-with-a14-bionic-chip-256gb-wi-fi-6-12mp-front-12mp-back-camera-touch-id-all-day-battery-life-yellow",
-    "comparePrice": "Rs. 33,900.00",
+    "comparePrice": "$398.82",
     "paymentLink": "https://rzp.io/rzp/tHlmofq",
     "category": "tablets",
-    "price": "Rs. 999.00"
+    "price": "$11.75"
   }
 ];
 
-// Database Initialization
+function convertInrPriceStringToUsd(priceStr) {
+    if (!priceStr) return '$0.00';
+    const trimmed = String(priceStr).trim();
+    if (trimmed.startsWith('$')) return trimmed;
+    const num = parseFloat(trimmed.replace(/[^\d.]/g, '').replace(/^\./, ''));
+    if (isNaN(num) || num <= 0) return '$0.00';
+    const usd = Math.max(1, +(num / 85).toFixed(2));
+    return '$' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function migrateProductsToUsdCatalog(products) {
+    let changed = false;
+    let list = Array.isArray(products) ? [...products] : [];
+
+    // Convert any legacy Rs. prices to USD ($)
+    list = list.map(p => {
+        const needsPriceConv = p.price && !String(p.price).trim().startsWith('$');
+        const needsCompareConv = p.comparePrice && !String(p.comparePrice).trim().startsWith('$');
+        if (needsPriceConv || needsCompareConv) {
+            changed = true;
+            return {
+                ...p,
+                price: needsPriceConv ? convertInrPriceStringToUsd(p.price) : p.price,
+                comparePrice: needsCompareConv ? convertInrPriceStringToUsd(p.comparePrice) : p.comparePrice
+            };
+        }
+        return p;
+    });
+
+    // Ensure Joyway 7 Piece Luggage Set (id: 20740613076) is present at the top
+    const joywayDefault = INITIAL_PRODUCTS.find(p => String(p.id) === '20740613076');
+    if (joywayDefault && !list.some(p => String(p.id) === '20740613076')) {
+        list.unshift(joywayDefault);
+        changed = true;
+    }
+
+    return { products: list, changed };
+}
+
 function dbInit() {
     if (!localStorage.getItem('ikko_products')) {
         localStorage.setItem('ikko_products', JSON.stringify(INITIAL_PRODUCTS));
+    } else {
+        try {
+            const existing = JSON.parse(localStorage.getItem('ikko_products'));
+            const migrated = migrateProductsToUsdCatalog(existing);
+            if (migrated.changed) {
+                localStorage.setItem('ikko_products', JSON.stringify(migrated.products));
+            }
+        } catch (e) {}
     }
     if (!localStorage.getItem('ikko_orders')) {
         localStorage.setItem('ikko_orders', JSON.stringify([]));
@@ -928,6 +1099,15 @@ async function loadGlobalSettings() {
                             }
                             
                             const finalSettings = { ...mergedSettings, ...firestoreSettings };
+
+                            // One-time migration: Store currency switched to USD ($), so 1 USD = 1 USDT
+                            if (finalSettings.cryptoSettings && !finalSettings.cryptoSettings.usdCurrencyMigrated) {
+                                finalSettings.cryptoSettings.usdRate = 1;
+                                finalSettings.cryptoSettings.usdCurrencyMigrated = true;
+                                db.collection('settings').doc('global').set({
+                                    cryptoSettings: cleanUndefinedFields(finalSettings.cryptoSettings)
+                                }, { merge: true }).catch(e => console.warn('[Migration] Failed to sync USD rate:', e));
+                            }
                             
                             // Do NOT overwrite Firestore settings with settings.json defaults to allow admin panel overrides to persist.
                             // Simply store the merged settings in localStorage (where Firestore overrides settings.json).
@@ -954,7 +1134,8 @@ async function loadGlobalSettings() {
 function getDefaultCryptoSettings() {
     return {
         enabled: true,
-        usdRate: 85,
+        usdRate: 1,
+        usdCurrencyMigrated: true,
         minDepositUsd: 5,
         noticeText: '*Minimum payment: 5 USD per invoice. Send the EXACT displayed amount on the selected network. Payments sent to the wrong network are non-refundable.',
         manualNoticeText: 'Below are manual payment methods. After completing the transfer, click Confirm Payment and submit your Transaction ID so Admin can verify and approve your order in real time.',
@@ -1346,6 +1527,21 @@ async function syncProductsBackground(forceSync = false) {
                     }
                 }
 
+                // Auto-migrate legacy INR prices & inject new Walmart USD products into Firestore once
+                const catalogMigration = migrateProductsToUsdCatalog(products);
+                if (catalogMigration.changed) {
+                    products = catalogMigration.products;
+                    console.log("💵 Migrated Firestore catalog to USD ($) and added new products...");
+                    const CHUNK_SIZE = 100;
+                    for (let i = 0; i < products.length; i += CHUNK_SIZE) {
+                        const chunk = products.slice(i, i + CHUNK_SIZE);
+                        await db.collection('products_chunks').doc(String(Math.floor(i / CHUNK_SIZE))).set({ products: cleanUndefinedFields(chunk) });
+                    }
+                    const migratedTs = Date.now();
+                    await db.collection('settings').doc('global').set({ productsLastUpdated: migratedTs }, { merge: true });
+                    localStorage.setItem('ikko_products_last_updated', String(migratedTs));
+                }
+
                 // Commented out to enable demo product
                 // products = products.filter(p => String(p.id) !== '8270415000000_demo');
 
@@ -1646,7 +1842,7 @@ async function addToCart(productId, qty = 1) {
             content_name: product.title,
             content_type: 'product',
             value: priceVal,
-            currency: 'INR'
+            currency: 'USD'
         });
     }
 
@@ -1690,9 +1886,10 @@ function getCartCount() {
     return cart.reduce((count, item) => count + item.qty, 0);
 }
 
-// Formatting utilities
+// Formatting utilities (Site-wide USD)
 function formatPrice(num) {
-    return 'Rs. ' + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const val = Number(num) || 0;
+    return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function parsePrice(priceStr) {
