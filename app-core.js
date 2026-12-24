@@ -3795,44 +3795,60 @@ function renderHeader() {
     
     const cartCount = getCartCount();
     const customer = JSON.parse(localStorage.getItem('ikko_customer'));
-    const accountText = customer ? 'ACCOUNT' : 'LOGIN';
+    const accountText = customer ? 'My Account' : 'Account';
     
     headerPlaceholder.innerHTML = `
-        <div class="announcement-bar">
-            <div class="announcement-bar__text">Up to 90% Off Select Tablets & Smart Phone | Free Shipping All Over India |</div>
+        <div class="announcement-bar modern-announcement">
+            <div class="announcement-bar__text">
+                <span>⚡ Worldwide Free Express Shipping</span>
+                <span class="ann-sep">•</span>
+                <span>🪙 Pay Easily with USDT, USDC, BTC &amp; Binance Pay</span>
+                <span class="ann-sep hide-sm">•</span>
+                <span class="hide-sm">100% Authentic Global Brands</span>
+            </div>
         </div>
-        <header class="main-header">
+        <header class="main-header modern-header">
             <div class="header-container">
-                <a href="index.html" class="logo-link">IKKO DIGITAL</a>
+                <a href="index.html" class="logo-link modern-logo">
+                    <span class="logo-mark">I</span>
+                    <span class="logo-wordmark">IKKO<span>DIGITAL</span></span>
+                </a>
                 
                 <div class="search-bar-container">
-                    <form action="index.html" method="GET" class="search-form" onsubmit="event.preventDefault();">
-                        <input type="text" id="header-search" placeholder="What are you looking for?" autocomplete="off">
-                        <button type="submit" class="search-btn">
-                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <form action="index.html" method="GET" class="search-form modern-search" onsubmit="event.preventDefault();">
+                        <input type="text" id="header-search" placeholder="Search Apple, TCL TV, Luggage, Laptops, Home..." autocomplete="off">
+                        <button type="submit" class="search-btn" aria-label="Search">
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                         </button>
                     </form>
                     <div id="search-results-dropdown" class="search-results-dropdown"></div>
                 </div>
                 
                 <div class="header-actions">
-                    <button class="header-action-btn cart-toggle-btn" onclick="openCartDrawer()" title="View Cart">
+                    <a href="account.html" class="header-pill-link" title="My Orders & Account">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span class="hide-xs">${accountText}</span>
+                    </a>
+                    <button class="header-action-btn cart-toggle-btn modern-cart-btn" onclick="openCartDrawer()" title="View Cart">
                         <div class="cart-icon-wrapper">
-                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                             <span class="cart-badge" id="cart-badge-count">${cartCount}</span>
                         </div>
+                        <span class="hide-xs cart-btn-label">Cart</span>
                     </button>
                 </div>
             </div>
         </header>
-        <nav class="lower-nav">
+        <nav class="lower-nav modern-lower-nav">
             <div class="lower-nav-container">
-                <a href="index.html" class="nav-item">HOME</a>
-                <a href="collections.html?type=all" class="nav-item">SHOP ALL</a>
-                <a href="collections.html?type=tablets" class="nav-item">TABLETS</a>
-                <a href="collections.html?type=smart-phone" class="nav-item">SMART PHONE</a>
-                <a href="collections.html?type=audio" class="nav-item">AUDIO & EARBUDS</a>
-                <a href="account.html" class="nav-item">${accountText}</a>
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="collections.html?type=all" class="nav-item">Shop All</a>
+                <a href="collections.html?type=computers" class="nav-item">Laptops &amp; Apple</a>
+                <a href="collections.html?type=tv-audio" class="nav-item">TVs &amp; Audio</a>
+                <a href="collections.html?type=home" class="nav-item">Home &amp; Security</a>
+                <a href="collections.html?type=luggage" class="nav-item">Luggage &amp; Travel</a>
+                <a href="collections.html?type=baby-kids" class="nav-item">Baby &amp; Kids</a>
+                <a href="about-us.html" class="nav-item">About Us</a>
             </div>
         </nav>
     `;
@@ -3885,43 +3901,64 @@ function renderFooter() {
     if (!footerPlaceholder) return;
     
     footerPlaceholder.innerHTML = `
-        <footer class="main-footer">
+        <footer class="main-footer modern-footer">
             <div class="footer-container">
                 <div class="footer-col footer-about">
-                    <h3>IKKO DIGITAL</h3>
-                    <p>We bring you premium consumer electronics at unbeatable, direct-to-consumer promotional prices. Get the latest tech essentials delivered right to your doorstep.</p>
-
+                    <div class="footer-brand-row">
+                        <span class="logo-mark small">I</span>
+                        <h3>IKKO DIGITAL</h3>
+                    </div>
+                    <p>Your trusted global marketplace for top-rated tech, smart TVs, home appliances, travel luggage, and family essentials — with seamless worldwide shipping and zero-fee USD crypto checkout.</p>
+                    <div class="footer-crypto-pills">
+                        <span>USDT TRC20</span>
+                        <span>USDC</span>
+                        <span>BEP20</span>
+                        <span>Binance ID</span>
+                        <span>BTC</span>
+                        <span>ETH</span>
+                    </div>
                 </div>
                 <div class="footer-col">
-                    <h3>Quick Links</h3>
+                    <h3>Shop Categories</h3>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="index.html?tab=all">Shop All</a></li>
-                        <li><a href="account.html">My Account</a></li>
-                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="collections.html?type=all">All Products</a></li>
+                        <li><a href="collections.html?type=computers">Laptops &amp; Apple</a></li>
+                        <li><a href="collections.html?type=tv-audio">TVs &amp; Audio</a></li>
+                        <li><a href="collections.html?type=home">Home &amp; Security</a></li>
+                        <li><a href="collections.html?type=luggage">Luggage &amp; Travel</a></li>
+                        <li><a href="collections.html?type=baby-kids">Baby &amp; Kids</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h3>Customer Care</h3>
                     <ul>
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="shipping-policy.html">Shipping Policy</a></li>
+                        <li><a href="refund-policy.html">Refund &amp; Return Policy</a></li>
                         <li><a href="privacy-policy.html">Privacy Policy</a></li>
                         <li><a href="terms-of-service.html">Terms of Service</a></li>
-                        <li><a href="shipping-policy.html">Shipping Policy</a></li>
-                        <li><a href="refund-policy.html">Refund Policy</a></li>
                         <li><a href="contact-information.html">Contact Us</a></li>
                     </ul>
                 </div>
                 <div class="footer-col footer-newsletter">
-                    <h3>Subscribe to our Newsletter</h3>
-                    <p>Signup for release drops, discount codes, and stock alerts.</p>
-                    <form onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();" class="newsletter-form">
-                        <input type="email" placeholder="Your email address" required>
-                        <button type="submit">Join</button>
+                    <h3>Exclusive Drops &amp; Deals</h3>
+                    <p>Join 15,000+ global shoppers for weekly flash deals, restock alerts, and VIP crypto discounts.</p>
+                    <form onsubmit="event.preventDefault(); alert('Thank you for subscribing to IKKO DIGITAL!'); this.reset();" class="newsletter-form">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit">Subscribe</button>
                     </form>
+                    <div class="footer-support-note">
+                        Support: <a href="mailto:support@ikkodigital.com">support@ikkodigital.com</a>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 IKKO DIGITAL. All rights reserved.</p>
+                <p>&copy; 2026 IKKO DIGITAL. All rights reserved. Prices in USD ($).</p>
+                <div class="footer-bottom-links">
+                    <a href="privacy-policy.html">Privacy</a>
+                    <a href="terms-of-service.html">Terms</a>
+                    <a href="account.html">Track Order</a>
+                </div>
             </div>
         </footer>
     `;

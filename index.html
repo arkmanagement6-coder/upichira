@@ -3,53 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IKKO DIGITAL | Premium Deals & Travel Essentials in USD</title>
-    <script>
-    window.onerror = function(message, source, lineno, colno, error) {
-        const show = () => {
-            const div = document.createElement('div');
-            div.style.position = 'fixed';
-            div.style.top = '0';
-            div.style.left = '0';
-            div.style.width = '100%';
-            div.style.background = 'red';
-            div.style.color = 'white';
-            div.style.padding = '20px';
-            div.style.zIndex = '99999';
-            div.style.fontFamily = 'monospace';
-            div.innerHTML = '<strong>JS Error:</strong> ' + message + ' at ' + source + ':' + lineno + ':' + colno;
-            document.body.appendChild(div);
-        };
-        if (document.body) {
-            show();
-        } else {
-            window.addEventListener('DOMContentLoaded', show);
-        }
-        return false;
-    };
-    window.addEventListener('unhandledrejection', function(event) {
-        const show = () => {
-            const div = document.createElement('div');
-            div.style.position = 'fixed';
-            div.style.top = '0';
-            div.style.left = '0';
-            div.style.width = '100%';
-            div.style.background = 'orange';
-            div.style.color = 'black';
-            div.style.padding = '20px';
-            div.style.zIndex = '99999';
-            div.style.fontFamily = 'monospace';
-            div.innerHTML = '<strong>Unhandled Rejection:</strong> ' + (event.reason ? event.reason.message || event.reason : 'Unknown reason');
-            document.body.appendChild(div);
-        };
-        if (document.body) {
-            show();
-        } else {
-            window.addEventListener('DOMContentLoaded', show);
-        }
-    });
-    </script>
-    <link rel="stylesheet" href="style.css?v=2.7">
+    <title>IKKO DIGITAL | Global Tech, Home & Travel Deals in USD</title>
+    <link rel="stylesheet" href="style.css?v=3.0">
     <!-- Firebase SDKs for fast parallel loading and caching -->
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
@@ -73,20 +28,97 @@
 </head>
 <body>
 
-    <!-- Header will be rendered here by app-core.js?v=20.0 -->
     <div id="header-placeholder"></div>
 
-    <!-- Hero Banner Section -->
-    <section class="hero-banner">
-        <div class="hero-container">
-            <h1>Up to 90% Off</h1>
-            <p>Stunning Essentials for the Journey. Grab now!</p>
-            <a href="#store-listings" class="hero-btn" onclick="scrollToProducts(event)">SHOP NOW</a>
+    <!-- Flagship Split Hero Section -->
+    <section class="flagship-hero">
+        <div class="flagship-hero-inner">
+            <div class="hero-copy-col">
+                <div class="hero-kicker">✨ NEW 2026 COLLECTION &bull; USD &amp; CRYPTO CHECKOUT</div>
+                <h1>Top Global <span>Tech, Home &amp; Travel</span> Deals — Delivered Free</h1>
+                <p class="hero-lead">
+                    Discover curated authentic products from Apple, TCL, Lenovo, Epson, SimpliSafe &amp; Joyway with instant USDT / USDC / Crypto checkout and priority worldwide shipping.
+                </p>
+                <div class="hero-cta-row">
+                    <a href="#store-listings" class="hero-cta-primary" onclick="scrollToProducts(event)">
+                        Explore Deals
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="collections.html?type=all" class="hero-cta-secondary">Browse All Categories</a>
+                </div>
+                <div class="hero-stats-row">
+                    <div class="hero-stat">
+                        <strong>4.8 / 5 ★</strong>
+                        <span>Verified Buyer Rating</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>0% Fee</strong>
+                        <span>USDT &amp; Crypto Checkout</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Free Shipping</strong>
+                        <span>Tracked Worldwide</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive 2x2 Hero Featured Showcase -->
+            <div class="hero-showcase-grid" id="hero-featured-showcase">
+                <!-- Populated dynamically with top 4 featured products -->
+            </div>
         </div>
     </section>
 
-    <!-- Category Filter Tabs -->
-    <div class="tabs-container" id="store-listings">
+    <!-- Trust Value Props Strip -->
+    <div class="trust-strip-wrap">
+        <div class="trust-strip-grid">
+            <div class="trust-strip-item">
+                <div class="trust-strip-icon">🚚</div>
+                <div>
+                    <strong>Free Express Delivery</strong>
+                    <span>Worldwide tracked shipping</span>
+                </div>
+            </div>
+            <div class="trust-strip-item">
+                <div class="trust-strip-icon">₮</div>
+                <div>
+                    <strong>Instant Crypto Pay</strong>
+                    <span>USDT, USDC, BTC &amp; Binance</span>
+                </div>
+            </div>
+            <div class="trust-strip-item">
+                <div class="trust-strip-icon">🛡️</div>
+                <div>
+                    <strong>100% Authentic Brands</strong>
+                    <span>Factory-sealed &amp; verified</span>
+                </div>
+            </div>
+            <div class="trust-strip-item">
+                <div class="trust-strip-icon">🔄</div>
+                <div>
+                    <strong>7-Day Easy Returns</strong>
+                    <span>Fast crypto wallet refunds</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Catalog Header & Sort Toolbar -->
+    <div class="catalog-toolbar" id="store-listings">
+        <div class="catalog-heading">
+            <h2>Featured Marketplace</h2>
+            <p id="catalog-count-subtitle">Showing curated deals in USD ($)</p>
+        </div>
+        <select id="home-sort-select" class="catalog-sort-select" onchange="renderStorefront()">
+            <option value="featured">Sort: Featured Deals</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Top Rated First</option>
+        </select>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="tabs-container">
         <button class="tab-btn active" id="tab-all" onclick="filterTab('all')">All Products</button>
         <button class="tab-btn" id="tab-computers" onclick="filterTab('computers')">Laptops &amp; Apple</button>
         <button class="tab-btn" id="tab-tv-audio" onclick="filterTab('tv-audio')">TVs &amp; Audio</button>
@@ -98,15 +130,42 @@
     <!-- Products Grid Section -->
     <main class="storefront-section">
         <div class="products-grid" id="products-grid-container">
-            <!-- Products will be dynamically populated here -->
+            <!-- Populated dynamically -->
         </div>
     </main>
 
-    <!-- Footer will be rendered here by app-core.js?v=20.0 -->
+    <!-- How Crypto Checkout Works Banner -->
+    <section class="home-crypto-banner">
+        <div class="home-crypto-banner-card">
+            <div>
+                <div class="hero-kicker" style="margin-bottom: 12px;">🪙 SEAMLESS WEB3 CHECKOUT</div>
+                <h2>Pay with Crypto in Under 60 Seconds</h2>
+                <p>No bank blocks, no currency conversion surcharges. Every product price in USD matches 1:1 with USDT &amp; USDC, plus support for Binance ID, RedotPay, Bitcoin &amp; Ethereum.</p>
+                <a href="collections.html?type=all" class="hero-cta-primary" style="padding: 12px 24px; font-size: 0.9rem;">Start Shopping →</a>
+            </div>
+            <div class="crypto-steps-mini">
+                <div class="crypto-step-tile">
+                    <span>1</span>
+                    <strong>Pick Products</strong>
+                    <small>Add any item to cart &amp; enter your delivery address.</small>
+                </div>
+                <div class="crypto-step-tile">
+                    <span>2</span>
+                    <strong>Scan QR / Copy</strong>
+                    <small>Choose TRC20, BEP20, Binance ID or BTC &amp; transfer exact USD.</small>
+                </div>
+                <div class="crypto-step-tile">
+                    <span>3</span>
+                    <strong>Live Approval</strong>
+                    <small>Submit TxID &amp; get instant real-time order confirmation.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <div id="footer-placeholder"></div>
 
-    <!-- Core Scripts -->
-    <script src="app-core.js?v=35.0"></script>
+    <script src="app-core.js?v=36.0"></script>
     <script>
         let currentTab = 'all';
 
@@ -115,34 +174,56 @@
             document.getElementById('store-listings').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Categorize helper
         function getProductCategory(product) {
             if (product.category) return product.category;
-            const title = product.title.toLowerCase();
-            if (title.includes('luggage') || title.includes('suitcase') || title.includes('travel')) {
-                return 'luggage';
-            }
-            if (title.includes('ipad') || title.includes('tab')) {
-                return 'tablets';
-            }
-            if (title.includes('airdopes') || title.includes('ufo') || title.includes('earbuds') || title.includes('audio') || title.includes('tws')) {
-                return 'audio';
-            }
-            if (title.includes('smartphone') || title.includes('phone') || product.id === '8270415000010') {
-                return 'smart-phone';
-            }
+            const title = (product.title || '').toLowerCase();
+            if (title.includes('luggage') || title.includes('suitcase')) return 'luggage';
+            if (title.includes('macbook') || title.includes('laptop') || title.includes('ipad') || title.includes('apple watch')) return 'computers';
+            if (title.includes('mini split') || title.includes('security') || title.includes('sewing')) return 'home';
+            if (title.includes('stroller') || title.includes('playard') || title.includes('ride on')) return 'baby-kids';
+            if (title.includes('tv') || title.includes('soundbar') || title.includes('camera') || title.includes('printer')) return 'tv-audio';
+            if (title.includes('tab')) return 'tablets';
+            if (title.includes('airdopes') || title.includes('earbuds') || title.includes('audio')) return 'audio';
             return 'gadgets';
         }
 
         function filterTab(category) {
             currentTab = category;
-            
-            // Update Tab UI
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             const tabEl = document.getElementById('tab-' + category);
             if (tabEl) tabEl.classList.add('active');
-
             renderStorefront();
+        }
+
+        function renderHeroShowcase(products) {
+            const box = document.getElementById('hero-featured-showcase');
+            if (!box || !products || products.length === 0) return;
+
+            const heroIds = ['19717318352', '14513322750', '20740613076', '20961269689'];
+            let picks = heroIds.map(id => products.find(p => String(p.id) === id)).filter(Boolean);
+            if (picks.length < 4) {
+                picks = products.slice(0, 4);
+            }
+
+            box.innerHTML = picks.map(p => {
+                const priceNum = parsePrice(p.price) || 0;
+                const compareNum = parsePrice(p.comparePrice) || 0;
+                const hasDiscount = compareNum > priceNum && priceNum > 0;
+                const pct = hasDiscount ? Math.round(((compareNum - priceNum) / compareNum) * 100) : 0;
+                return `
+                    <a href="product.html?id=${p.id}" class="hero-mini-card">
+                        <span class="hero-mini-tag">${hasDiscount && pct > 0 ? `-${pct}% OFF` : (p.brand || 'HOT DEAL')}</span>
+                        <div class="hero-mini-img">
+                            <img src="${p.image}" alt="${p.title}" loading="eager" ${p.localFallbackImage ? `onerror="this.onerror=null;this.src='${p.localFallbackImage}'"` : ''}>
+                        </div>
+                        <div class="hero-mini-title">${p.title}</div>
+                        <div class="hero-mini-price-row">
+                            <span class="hero-mini-price">${p.price}</span>
+                            ${hasDiscount ? `<span class="hero-mini-compare">${p.comparePrice}</span>` : ''}
+                        </div>
+                    </a>
+                `;
+            }).join('');
         }
 
         async function renderStorefront() {
@@ -150,11 +231,24 @@
             if (!grid) return;
 
             const products = await getProducts();
-            
-            // Filter products
-            let filteredProducts = products;
-            if (currentTab !== 'all') {
-                filteredProducts = products.filter(p => getProductCategory(p) === currentTab);
+            renderHeroShowcase(products);
+
+            let filteredProducts = currentTab === 'all'
+                ? [...products]
+                : products.filter(p => getProductCategory(p) === currentTab);
+
+            const sortVal = document.getElementById('home-sort-select')?.value || 'featured';
+            if (sortVal === 'price-low') {
+                filteredProducts.sort((a, b) => (parsePrice(a.price) || 0) - (parsePrice(b.price) || 0));
+            } else if (sortVal === 'price-high') {
+                filteredProducts.sort((a, b) => (parsePrice(b.price) || 0) - (parsePrice(a.price) || 0));
+            } else if (sortVal === 'rating') {
+                filteredProducts.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
+            }
+
+            const countEl = document.getElementById('catalog-count-subtitle');
+            if (countEl) {
+                countEl.innerText = `Showing ${filteredProducts.length} authentic ${filteredProducts.length === 1 ? 'product' : 'products'} in USD ($)`;
             }
 
             if (filteredProducts.length === 0) {
@@ -163,7 +257,6 @@
             }
 
             grid.innerHTML = filteredProducts.map(p => {
-                // Compute saved percentage safely
                 const priceNum = parsePrice(p.price) || 0;
                 const compareNum = parsePrice(p.comparePrice) || 0;
                 const hasDiscount = compareNum > priceNum && priceNum > 0;
@@ -178,6 +271,10 @@
                     badgeHtml = `<span class="card-badge-sale">Save ${percentSaved}%</span>`;
                 }
 
+                const brandName = p.brand || (p.category ? p.category.replace('-', ' & ') : 'Featured');
+                const ratingVal = p.rating ? Number(p.rating).toFixed(1) : '4.8';
+                const reviewsTxt = p.reviewsCount ? `(${Number(p.reviewsCount).toLocaleString('en-US')})` : '(120+)';
+
                 const buttonHtml = p.stockStatus === 'out-of-stock'
                     ? `<button class="add-to-cart-btn" disabled>Sold Out</button>`
                     : `<button class="add-to-cart-btn" onclick="addToCart('${p.id}')">Add to Cart</button>`;
@@ -189,13 +286,18 @@
                             <img src="${p.image}" alt="${p.title}" loading="lazy" ${p.localFallbackImage ? `onerror="this.onerror=null;this.src='${p.localFallbackImage}'"` : ''}>
                         </a>
                         <div class="product-card-info">
-                            <div class="product-card-prices">
-                                <span class="product-card-sale-price">${p.price}</span>
-                                ${hasDiscount ? `<span class="product-card-compare-price">${p.comparePrice}</span>` : ''}
+                            <span class="product-card-brand">${brandName}</span>
+                            <div class="product-card-rating">
+                                <span class="stars-gold">★★★★★</span>
+                                <span>${ratingVal} ${reviewsTxt}</span>
                             </div>
                             <h2 class="product-card-title">
                                 <a href="product.html?id=${p.id}">${p.title}</a>
                             </h2>
+                            <div class="product-card-prices">
+                                <span class="product-card-sale-price">${p.price}</span>
+                                ${hasDiscount ? `<span class="product-card-compare-price">${p.comparePrice}</span>` : ''}
+                            </div>
                             <div class="product-card-actions">
                                 ${buttonHtml}
                                 <a href="product.html?id=${p.id}" class="view-details-btn" title="View Specifications">
@@ -208,7 +310,6 @@
             }).join('');
         }
 
-        // Handle load and tab selections from URL parameters
         window.addEventListener('load', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const tab = urlParams.get('tab');
