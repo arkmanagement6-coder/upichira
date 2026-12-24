@@ -1,4 +1,4 @@
-// Shared Admin Crypto Configuration & Real-Time Notification Module
+// Shared Admin Crypto Configuration, Per-Item Save & Real-Time Notification Module
 (function () {
     function compressQrImage(file, callback) {
         const reader = new FileReader();
@@ -27,6 +27,217 @@
         return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    function showQuickAdminNotice(message, isError = false) {
+        let el = document.getElementById('admin-save-toast');
+        if (!el) {
+            el = document.createElement('div');
+            el.id = 'admin-save-toast';
+            el.style.cssText = 'position:fixed; bottom:20px; right:20px; z-index:99999; padding:12px 18px; border-radius:8px; color:white; font-weight:700; font-size:0.88rem; box-shadow:0 10px 25px rgba(0,0,0,0.22); font-family:sans-serif; max-width:90vw; box-sizing:border-box;';
+            document.body.appendChild(el);
+        }
+        el.style.background = isError ? '#dc2626' : '#059669';
+        el.innerText = message;
+        el.style.display = 'block';
+        clearTimeout(window._adminSaveToastTimer);
+        window._adminSaveToastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    async function runPartialSave(btnEl, updaterFn, label) {
+        const origText = btnEl ? btnEl.innerText : '';
+        const origBg = btnEl ? btnEl.style.background : '';
+        if (btnEl) {
+            btnEl.disabled = true;
+            btnEl.innerText = 'Saving...';
+            btnEl.style.opacity = '0.75';
+        }
+        try {
+            const settings = getSettings();
+            if (!settings.cryptoSettings || typeof settings.cryptoSettings !== 'object') {
+                settings.cryptoSettings = typeof getDefaultCryptoSettings === 'function' ? getDefaultCryptoSettings() : {};
+            }
+            updaterFn(settings);
+            await saveSettings(settings);
+            if (btnEl) {
+                btnEl.innerText = '✓ Saved';
+                btnEl.style.background = '#16a34a';
+                btnEl.style.opacity = '1';
+                setTimeout(() => {
+                    btnEl.innerText = origText;
+                    btnEl.style.background = origBg;
+                    btnEl.disabled = false;
+                }, 1600);
+            }
+            showQuickAdminNotice(`✓ ${label} updated live!`);
+        } catch (err) {
+            console.error('[Admin Partial Save] Error:', err);
+            if (btnEl) {
+                btnEl.innerText = origText;
+                btnEl.style.background = origBg;
+                btnEl.style.opacity = '1';
+                btnEl.disabled = false;
+            }
+            showQuickAdminNotice('Failed to save: ' + err.message, true);
+        }
+    }
+
+    // Save ONLY UPI settings
+    window.saveUpiSectionOnly = async function (btnEl) {
+        const phonepeMerchantId = document.getElementById('setting-phonepe-merchantid').value.trim();
+        const phonepeClientId = document.getElementById('setting-phonepe-clientid').value.trim();
+        if (!phonepeMerchantId || !phonepeClientId) {
+            alert('Please fill Merchant UPI ID and Account Holder Name.');
+            return;
+        }
+        await runPartialSave(btnEl, (settings) => {
+            settings.phonepeEnabled = document.getElementById('setting-phonepe-enabled').checked;
+            settings.phonepeMerchantId = phonepeMerchantId;
+            settings.phonepeClientId = phonepeClientId;
+            settings.customQrUrl = document.getElementById('setting-custom-qr-url').value.trim();
+            settings.phonepeClientSecret = document.getElementById('setting-phonepe-clientsecret').value.trim();
+            settings.phonepeMode = document.getElementById('setting-phonepe-mode').value;
+        }, 'UPI Settings');
+    };
+
+    // Save ONLY Crypto General settings (Enable, USD Rate, Notices)
+    window.saveCryptoGeneralOnly = async function (btnEl) {
+        const usdRate = parseFloat(document.getElementById('setting-crypto-usdrate').value);
+        if (isNaN(usdRate) || usdRate <= 0) {
+            alert('Please enter a valid USD / USDT rate greater than 0.');
+            return;
+        }
+        await runPartialSave(btnEl, (settings) => {
+            settings.cryptoSettings.enabled = document.getElementById('setting-crypto-enabled').checked;
+            settings.cryptoSettings.usdRate = usdRate;
+            settings.cryptoSettings.noticeText = document.getElementById('setting-crypto-notice').value.trim();
+            settings.cryptoSettings.manualNoticeText = document.getElementById('setting-crypto-manual-notice').value.trim();
+        }, 'Crypto General Settings');
+    };
+
+    // Save ONLY ONE Crypto Network card
+    window.saveSingleCryptoNetwork = async function (btnEl) {
+        const row = btnEl.closest('.crypto-net-row');
+        if (!row) return;
+        const id = row.dataset.id;
+        const token = row.querySelector('.cn-token').value.trim() || 'USDT';
+        const network = row.querySelector('.cn-network').value.trim() || 'TRC20';
+        const address = row.querySelector('.cn-address').value.trim();
+        if (!address) {
+            alert(`Please enter Wallet Address for ${token} (${network}).`);
+            return;
+        }
+        const updatedItem = {
+            id,
+            token,
+            network,
+            color: row.querySelector('.cn-color').value || '#10b981',
+            address,
+            payLink: row.querySelector('.cn-paylink').value.trim(),
+            qrUrl: row.querySelector('.cn-qrurl').value.trim(),
+            active: row.querySelector('.cn-active').checked
+        };
+
+        await runPartialSave(btnEl, (settings) => {
+            const list = Array.isArray(settings.cryptoSettings.networks) ? [...settings.cryptoSettings.networks] : [];
+            const idx = list.findIndex(n => n.id === id);
+            if (idx !== -1) list[idx] = updatedItem;
+            else list.push(updatedItem);
+            settings.cryptoSettings.networks = list;
+        }, `${token} (${network})`);
+    };
+
+    // Remove ONE Crypto Network card and persist immediately
+    window.removeSingleCryptoNetwork = async function (btnEl) {
+        const row = btnEl.closest('.crypto-net-row');
+        if (!row) return;
+        const token = row.querySelector('.cn-token').value.trim() || 'Network';
+        const network = row.querySelector('.cn-network').value.trim() || '';
+        if (!confirm(`Remove ${token} ${network} from Crypto options?`)) return;
+        const id = row.dataset.id;
+        row.remove();
+        await runPartialSave(null, (settings) => {
+            const list = Array.isArray(settings.cryptoSettings.networks) ? settings.cryptoSettings.networks : [];
+            settings.cryptoSettings.networks = list.filter(n => n.id !== id);
+        }, `${token} ${network} removed &`);
+    };
+
+    // Save ONLY ONE Other Method card
+    window.saveSingleOtherMethod = async function (btnEl) {
+        const row = btnEl.closest('.crypto-other-row');
+        if (!row) return;
+        const id = row.dataset.id;
+        const name = row.querySelector('.om-name').value.trim() || 'Crypto';
+        const account = row.querySelector('.om-account').value.trim();
+        if (!account) {
+            alert(`Please enter Account Number / Wallet for ${name}.`);
+            return;
+        }
+        const updatedItem = {
+            id,
+            name,
+            account,
+            holder: row.querySelector('.om-holder').value.trim(),
+            payLink: row.querySelector('.om-paylink').value.trim(),
+            qrUrl: row.querySelector('.cn-qrurl').value.trim(),
+            active: row.querySelector('.om-active').checked
+        };
+
+        await runPartialSave(btnEl, (settings) => {
+            const list = Array.isArray(settings.cryptoSettings.otherMethods) ? [...settings.cryptoSettings.otherMethods] : [];
+            const idx = list.findIndex(m => m.id === id);
+            if (idx !== -1) list[idx] = updatedItem;
+            else list.push(updatedItem);
+            settings.cryptoSettings.otherMethods = list;
+        }, name);
+    };
+
+    // Remove ONE Other Method card and persist immediately
+    window.removeSingleOtherMethod = async function (btnEl) {
+        const row = btnEl.closest('.crypto-other-row');
+        if (!row) return;
+        const name = row.querySelector('.om-name').value.trim() || 'Method';
+        if (!confirm(`Remove "${name}" from Other Methods?`)) return;
+        const id = row.dataset.id;
+        row.remove();
+        await runPartialSave(null, (settings) => {
+            const list = Array.isArray(settings.cryptoSettings.otherMethods) ? settings.cryptoSettings.otherMethods : [];
+            settings.cryptoSettings.otherMethods = list.filter(m => m.id !== id);
+        }, `${name} removed &`);
+    };
+
+    // Save ONLY Promotions list
+    window.savePromosSectionOnly = async function (btnEl) {
+        const promotions = [];
+        document.querySelectorAll('#crypto-promos-editor .crypto-promo-row').forEach(row => {
+            const amount = row.querySelector('.cp-amount').value.trim();
+            const bonus = row.querySelector('.cp-bonus').value.trim();
+            if (amount && bonus) promotions.push({ amount, bonus });
+        });
+        await runPartialSave(btnEl, (settings) => {
+            settings.cryptoSettings.promotions = promotions;
+        }, 'Promotion Tiers');
+    };
+
+    // Save ONLY Firebase settings
+    window.saveFirebaseSectionOnly = async function (btnEl) {
+        const firebaseEnabled = document.getElementById('setting-firebase-enabled').checked;
+        let firebaseConfig = document.getElementById('setting-firebase-config').value.trim();
+        if (firebaseConfig) {
+            try {
+                firebaseConfig = JSON.parse(firebaseConfig);
+            } catch (err) {
+                try {
+                    firebaseConfig = Function("return (" + firebaseConfig + ")")();
+                } catch (err2) {
+                    alert('Warning: Firebase configuration is not valid JSON. Storing as raw text.');
+                }
+            }
+        }
+        await runPartialSave(btnEl, (settings) => {
+            settings.firebaseEnabled = firebaseEnabled;
+            settings.firebaseConfig = firebaseConfig;
+        }, 'Firebase Settings');
+    };
+
     window.addCryptoNetworkRow = function (net = {}) {
         const container = document.getElementById('crypto-networks-editor');
         if (!container) return;
@@ -36,7 +247,7 @@
         row.dataset.id = id;
         row.style.cssText = 'border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 12px; background: #f8fafc;';
         row.innerHTML = `
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 10px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 10px;">
                 <div>
                     <label style="display:block; font-size:0.75rem; font-weight:700; color:#334155; margin-bottom:4px;">Token (e.g. USDT)</label>
                     <input type="text" class="cn-token" value="${escapeAttr(net.token || 'USDT')}" placeholder="USDT" style="width:100%; padding:7px 9px; border:1px solid #cbd5e1; border-radius:4px; box-sizing:border-box;">
@@ -49,11 +260,14 @@
                     <label style="display:block; font-size:0.75rem; font-weight:700; color:#334155; margin-bottom:4px;">Badge Color</label>
                     <input type="color" class="cn-color" value="${escapeAttr(net.color || '#10b981')}" style="width:100%; height:34px; padding:2px; border:1px solid #cbd5e1; border-radius:4px; box-sizing:border-box; background:white;">
                 </div>
-                <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:8px;">
-                    <label style="display:flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:700; color:#0f766e; cursor:pointer; padding-bottom:6px;">
+                <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                    <label style="display:flex; align-items:center; gap:5px; font-size:0.82rem; font-weight:700; color:#0f766e; cursor:pointer; padding-bottom:6px;">
                         <input type="checkbox" class="cn-active" ${net.active !== false ? 'checked' : ''} style="width:16px; height:16px;"> Active
                     </label>
-                    <button type="button" onclick="this.closest('.crypto-net-row').remove()" style="background:#ef4444; color:white; border:none; border-radius:4px; padding:6px 10px; font-size:0.78rem; font-weight:700; cursor:pointer;">Remove</button>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" onclick="saveSingleCryptoNetwork(this)" style="background:#0fa97b; color:white; border:none; border-radius:4px; padding:6px 12px; font-size:0.78rem; font-weight:700; cursor:pointer;">Save</button>
+                        <button type="button" onclick="removeSingleCryptoNetwork(this)" style="background:#ef4444; color:white; border:none; border-radius:4px; padding:6px 10px; font-size:0.78rem; font-weight:700; cursor:pointer;">Remove</button>
+                    </div>
                 </div>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px;">
@@ -93,7 +307,7 @@
         row.dataset.id = id;
         row.style.cssText = 'border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 12px; background: #f8fafc;';
         row.innerHTML = `
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; align-items: end;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 10px; align-items: end;">
                 <div>
                     <label style="display:block; font-size:0.75rem; font-weight:700; color:#334155; margin-bottom:4px;">Method Name</label>
                     <input type="text" class="om-name" value="${escapeAttr(m.name)}" placeholder="e.g. RedotPay / BINANCE ID" style="width:100%; padding:7px 9px; border:1px solid #cbd5e1; border-radius:4px; box-sizing:border-box;">
@@ -106,11 +320,14 @@
                     <label style="display:block; font-size:0.75rem; font-weight:700; color:#334155; margin-bottom:4px;">Account Holder / Network Note</label>
                     <input type="text" class="om-holder" value="${escapeAttr(m.holder)}" placeholder="e.g. Tron (TRC20); Min 5USDT" style="width:100%; padding:7px 9px; border:1px solid #cbd5e1; border-radius:4px; box-sizing:border-box;">
                 </div>
-                <div style="display:flex; align-items:center; gap:8px; padding-bottom:4px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding-bottom:4px; flex-wrap:wrap;">
                     <label style="display:flex; align-items:center; gap:5px; font-size:0.8rem; font-weight:700; color:#0f766e; cursor:pointer;">
                         <input type="checkbox" class="om-active" ${m.active !== false ? 'checked' : ''} style="width:16px; height:16px;"> Active
                     </label>
-                    <button type="button" onclick="this.closest('.crypto-other-row').remove()" style="background:#ef4444; color:white; border:none; border-radius:4px; padding:6px 10px; font-size:0.78rem; font-weight:700; cursor:pointer;">&times;</button>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" onclick="saveSingleOtherMethod(this)" style="background:#0fa97b; color:white; border:none; border-radius:4px; padding:6px 12px; font-size:0.78rem; font-weight:700; cursor:pointer;">Save</button>
+                        <button type="button" onclick="removeSingleOtherMethod(this)" style="background:#ef4444; color:white; border:none; border-radius:4px; padding:6px 10px; font-size:0.78rem; font-weight:700; cursor:pointer;">&times;</button>
+                    </div>
                 </div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -267,7 +484,6 @@
     window.notifyAdminRealtimeOrders = function (orders) {
         const pendingOrders = (orders || []).filter(o => o.status === 'pending_verification');
 
-        // Update Orders sidebar badge
         const menuOrdersBtn = document.querySelector('#menu-orders button');
         if (menuOrdersBtn) {
             let badge = document.getElementById('admin-pending-orders-badge');
