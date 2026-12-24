@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buy Product | IKKO DIGITAL</title>
-    <link rel="stylesheet" href="style.css?v=3.4">
+    <link rel="stylesheet" href="style.css?v=3.5">
     <!-- Firebase SDKs for fast parallel loading and caching -->
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
@@ -51,7 +51,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=37.0"></script>
+    <script src="app-core.js?v=39.0"></script>
     <script>
         let selectedProduct = null;
 
@@ -390,7 +390,7 @@
                                 Watch Video${productVideos.length > 1 ? ` (${productVideos.length})` : ''}
                             </button>
                             <div id="pdp-video-stage" class="pdp-video-stage" style="display: none;">
-                                <video id="pdp-main-video" controls playsinline preload="metadata"></video>
+                                <video id="pdp-main-video" controls playsinline preload="metadata" referrerpolicy="no-referrer"></video>
                                 <div class="pdp-video-bar">
                                     <span id="pdp-video-title">Product Video</span>
                                     <button type="button" onclick="event.stopPropagation(); closeMainVideo(); document.querySelector('.pdp-thumb')?.classList.add('active');">✕ Back to Photos</button>

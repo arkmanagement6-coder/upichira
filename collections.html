@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Collections | IKKO DIGITAL</title>
-    <link rel="stylesheet" href="style.css?v=3.4">
+    <link rel="stylesheet" href="style.css?v=3.5">
     <style>
         .collections-container {
             max-width: 1400px;
@@ -264,7 +264,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=37.0"></script>
+    <script src="app-core.js?v=39.0"></script>
     <script>
         let currentType = 'all';
         let sortedProducts = [];
@@ -319,8 +319,8 @@
             const activeSidebarLink = document.getElementById(`side-${currentType}`);
             if (activeSidebarLink) activeSidebarLink.classList.add('active');
 
-            // Get products
-            const allProducts = await getProducts();
+            // Get in-stock products only (hide out-of-stock items)
+            const allProducts = (await getProducts()).filter(p => p.stockStatus !== 'out-of-stock');
             
             // Filter by type
             if (currentType === 'all') {
@@ -354,8 +354,8 @@
             } else if (sortVal === 'title-az') {
                 sortedProducts.sort((a, b) => a.title.localeCompare(b.title));
             } else {
-                // Featured (default load order)
-                const allProducts = await getProducts();
+                // Featured (default load order, in-stock only)
+                const allProducts = (await getProducts()).filter(p => p.stockStatus !== 'out-of-stock');
                 if (currentType === 'all') {
                     sortedProducts = [...allProducts];
                 } else {

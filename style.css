@@ -867,6 +867,7 @@ button, input, select, textarea {
     min-width: 0;
 }
 .pdp-main-image {
+    position: relative !important;
     width: 100%;
     aspect-ratio: 1;
     border: 1px solid var(--border-color);
@@ -3732,23 +3733,30 @@ button, input, select, textarea {
     padding-left: 2px;
 }
 .pdp-video-stage {
-    position: absolute;
-    inset: 0;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
     background: #000000;
     z-index: 8;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: space-between;
+    align-items: stretch;
     border-radius: inherit;
     overflow: hidden;
 }
 .pdp-video-stage video {
+    flex: 1 1 auto;
+    min-height: 0;
     width: 100%;
-    height: calc(100% - 42px);
-    max-height: 100%;
+    height: 100%;
     object-fit: contain;
     background: #000000;
+    display: block;
 }
 .pdp-video-bar {
     width: 100%;
