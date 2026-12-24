@@ -2801,13 +2801,16 @@ button, input, select, textarea {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 8px 14px;
+    height: 40px;
+    padding: 0 16px;
     border-radius: 999px;
     border: 1px solid #e2e8f0;
     background: #ffffff;
     color: #0f172a;
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     font-weight: 600;
+    white-space: nowrap;
+    box-sizing: border-box;
     transition: all 0.18s ease;
 }
 .header-pill-link:hover {
@@ -2818,26 +2821,36 @@ button, input, select, textarea {
 .modern-cart-btn {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 8px !important;
-    padding: 8px 15px !important;
+    justify-content: center !important;
+    width: auto !important;
+    height: 40px !important;
+    gap: 11px !important;
+    padding: 0 18px 0 15px !important;
     border-radius: 999px !important;
     background: #0b1324 !important;
     color: #ffffff !important;
     border: none !important;
-    font-size: 0.85rem !important;
+    font-size: 0.86rem !important;
     font-weight: 700 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
     box-shadow: 0 4px 12px rgba(11, 19, 36, 0.14);
     transition: all 0.18s ease !important;
 }
 .modern-cart-btn:hover {
     background: #059669 !important;
-    transform: translateY(-1px);
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
 }
 .modern-cart-btn .cart-badge {
     background: #10b981 !important;
     color: #ffffff !important;
-    top: -7px !important;
+    top: -6px !important;
     right: -8px !important;
+    width: 17px !important;
+    height: 17px !important;
+    font-size: 0.66rem !important;
+    border: 1.5px solid #0b1324;
 }
 
 /* Modern Lower Nav */
@@ -3876,8 +3889,13 @@ button, input, select, textarea {
         width: 38px !important;
         height: 38px !important;
         padding: 0 !important;
+        gap: 0 !important;
         justify-content: center !important;
         border-radius: 50% !important;
+    }
+    .modern-header .hide-xs,
+    .modern-header .cart-btn-label {
+        display: none !important;
     }
     .modern-header .search-bar-container {
         grid-column: auto !important;
