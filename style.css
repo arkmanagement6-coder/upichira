@@ -3808,3 +3808,384 @@ button, input, select, textarea {
     color: #ffffff;
     letter-spacing: 0.6px;
 }
+
+
+/* =========================================================================
+   PROFESSIONAL MOBILE APP-GRADE POLISH (OVERRIDES LEGACY <= 768px RULES)
+   ========================================================================= */
+@media (max-width: 768px) {
+    html, body {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+    }
+
+    /* 1. Compact Single-Line Announcement Bar */
+    .modern-announcement {
+        padding: 6px 10px !important;
+        font-size: 0.7rem !important;
+        line-height: 1.35 !important;
+    }
+    .modern-announcement .announcement-bar__text {
+        gap: 6px !important;
+    }
+    .modern-announcement .ann-sep:first-of-type {
+        display: inline !important;
+    }
+
+    /* 2. Crisp 2-Row Mobile Header (Row 1: Logo + Account/Cart, Row 2: 100% Search) */
+    .modern-header .header-container {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 10px 12px !important;
+        gap: 10px !important;
+    }
+    .modern-header .logo-link {
+        grid-column: auto !important;
+        order: 1 !important;
+        text-align: left !important;
+        margin: 0 !important;
+    }
+    .modern-header .logo-mark {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.96rem !important;
+        border-radius: 8px !important;
+    }
+    .modern-header .logo-wordmark {
+        font-size: 1.08rem !important;
+    }
+    .modern-header .header-actions {
+        grid-column: auto !important;
+        order: 2 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin: 0 !important;
+    }
+    .modern-header .header-pill-link {
+        width: 38px !important;
+        height: 38px !important;
+        padding: 0 !important;
+        justify-content: center !important;
+        border-radius: 50% !important;
+    }
+    .modern-header .modern-cart-btn {
+        width: 38px !important;
+        height: 38px !important;
+        padding: 0 !important;
+        justify-content: center !important;
+        border-radius: 50% !important;
+    }
+    .modern-header .search-bar-container {
+        grid-column: auto !important;
+        order: 3 !important;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .modern-header .modern-search {
+        height: 40px !important;
+        width: 100% !important;
+    }
+    .modern-header .modern-search input {
+        font-size: 15px !important;
+        padding: 8px 12px !important;
+    }
+    .modern-header .modern-search .search-btn {
+        width: 42px !important;
+        height: 32px !important;
+    }
+
+    /* 3. Single-Row Horizontal Scrollable Pill Nav (Saves 140px Vertical Height!) */
+    .modern-lower-nav .lower-nav-container {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 8px !important;
+        padding: 8px 12px !important;
+        scrollbar-width: none !important;
+    }
+    .modern-lower-nav .lower-nav-container::-webkit-scrollbar {
+        display: none !important;
+    }
+    .modern-lower-nav .nav-item {
+        flex-shrink: 0 !important;
+        background: #f1f5f9 !important;
+        color: #1e293b !important;
+        border-radius: 999px !important;
+        padding: 6px 13px !important;
+        font-size: 0.77rem !important;
+        font-weight: 600 !important;
+        border-bottom: none !important;
+        white-space: nowrap !important;
+    }
+    .modern-lower-nav .nav-item:hover,
+    .modern-lower-nav .nav-item:active {
+        background: #0b1324 !important;
+        color: #ffffff !important;
+    }
+
+    /* 4. Tighter, Punchier Mobile Hero */
+    .flagship-hero {
+        padding: 22px 14px 36px 14px !important;
+    }
+    .hero-kicker {
+        font-size: 0.68rem !important;
+        padding: 5px 11px !important;
+        margin-bottom: 12px !important;
+    }
+    .flagship-hero h1 {
+        font-size: 1.65rem !important;
+        line-height: 1.16 !important;
+        margin-bottom: 10px !important;
+    }
+    .hero-lead {
+        font-size: 0.86rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 18px !important;
+    }
+    .hero-cta-row {
+        gap: 10px !important;
+        margin-bottom: 20px !important;
+    }
+    .hero-cta-primary,
+    .hero-cta-secondary {
+        padding: 11px 18px !important;
+        font-size: 0.84rem !important;
+    }
+    .hero-stats-row {
+        gap: 14px !important;
+        padding-top: 14px !important;
+        justify-content: space-between;
+    }
+    .hero-stat strong {
+        font-size: 1rem !important;
+    }
+    .hero-stat span {
+        font-size: 0.7rem !important;
+    }
+
+    /* 5. Modern 2-Column Mobile Product Cards Grid (Home + Collections + Related) */
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+    .product-card {
+        border-radius: 12px !important;
+    }
+    .product-card-img-wrapper {
+        height: 155px !important;
+        padding: 10px !important;
+    }
+    .card-badge-sale,
+    .card-badge-soldout {
+        top: 8px !important;
+        left: 8px !important;
+        padding: 3px 7px !important;
+        font-size: 0.64rem !important;
+    }
+    .card-video-badge {
+        bottom: 6px !important;
+        right: 6px !important;
+        font-size: 0.62rem !important;
+        padding: 3px 7px !important;
+    }
+    .product-card-info {
+        padding: 10px !important;
+    }
+    .product-card-brand {
+        font-size: 0.64rem !important;
+        margin-bottom: 2px !important;
+    }
+    .product-card-rating {
+        font-size: 0.66rem !important;
+        margin-bottom: 4px !important;
+        gap: 3px !important;
+    }
+    .product-card-title {
+        font-size: 0.8rem !important;
+        line-height: 1.3 !important;
+        margin-bottom: 6px !important;
+        min-height: 2.6em;
+    }
+    .product-card-prices {
+        gap: 6px !important;
+        margin-bottom: 8px !important;
+        flex-wrap: wrap !important;
+    }
+    .product-card-sale-price {
+        font-size: 0.98rem !important;
+    }
+    .product-card-compare-price {
+        font-size: 0.72rem !important;
+    }
+    .product-card-actions {
+        gap: 6px !important;
+    }
+    .add-to-cart-btn {
+        padding: 8px 8px !important;
+        font-size: 0.76rem !important;
+        border-radius: 8px !important;
+    }
+    .view-details-btn {
+        display: none !important;
+    }
+
+    /* 6. Professional Product Detail Page (PDP) Mobile Polish */
+    .pdp-container {
+        padding: 10px 12px 40px 12px !important;
+        margin: 0 auto !important;
+        max-width: 100% !important;
+    }
+    .pdp-grid {
+        padding: 14px !important;
+        gap: 18px !important;
+        border-radius: 14px !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+    }
+    .pdp-main-image {
+        height: 280px !important;
+        min-height: 250px !important;
+        border-radius: 12px !important;
+        border: 1px solid #f1f5f9 !important;
+        background: #ffffff !important;
+        padding: 12px !important;
+    }
+    .pdp-watch-video-pill {
+        bottom: 10px !important;
+        left: 10px !important;
+        padding: 7px 13px !important;
+        font-size: 0.78rem !important;
+    }
+    .pdp-thumbnails {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 8px !important;
+        padding-bottom: 4px !important;
+        scrollbar-width: none !important;
+    }
+    .pdp-thumbnails::-webkit-scrollbar {
+        display: none !important;
+    }
+    .pdp-thumb {
+        width: 58px !important;
+        height: 58px !important;
+        flex-shrink: 0 !important;
+        border-radius: 8px !important;
+    }
+    .pdp-title {
+        font-size: 1.2rem !important;
+        line-height: 1.35 !important;
+        font-weight: 800 !important;
+        margin-bottom: 6px !important;
+        letter-spacing: -0.2px !important;
+    }
+    .pdp-vendor {
+        font-size: 0.8rem !important;
+        margin-bottom: 8px !important;
+    }
+    .pdp-reviews {
+        font-size: 0.8rem !important;
+        margin-bottom: 12px !important;
+    }
+    .pdp-prices {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px 10px !important;
+        margin-bottom: 16px !important;
+    }
+    .pdp-sale-price {
+        font-size: 1.6rem !important;
+        font-weight: 800 !important;
+        color: #0b1324 !important;
+        line-height: 1.1 !important;
+    }
+    .pdp-compare-price {
+        font-size: 1rem !important;
+    }
+    .pdp-badge-save {
+        padding: 4px 10px !important;
+        font-size: 0.74rem !important;
+        border-radius: 999px !important;
+        margin: 0 !important;
+    }
+    .pdp-actions-card {
+        padding: 14px !important;
+        border-radius: 12px !important;
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        margin-bottom: 16px !important;
+    }
+    .pdp-actions-row {
+        margin-bottom: 12px !important;
+    }
+    .pdp-btns-wrapper {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+    .pdp-add-btn,
+    .pdp-buy-btn {
+        padding: 12px 10px !important;
+        font-size: 0.88rem !important;
+        border-radius: 10px !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+    .pdp-buy-btn {
+        background: linear-gradient(135deg, #10b981, #059669) !important;
+        color: #ffffff !important;
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28) !important;
+    }
+    .trust-badges {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-top: 14px !important;
+        padding-top: 14px !important;
+    }
+    .trust-badge-item {
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 10px !important;
+        padding: 10px 6px !important;
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 5px !important;
+        font-size: 0.7rem !important;
+        line-height: 1.25 !important;
+    }
+    .trust-badge-item svg {
+        width: 20px !important;
+        height: 20px !important;
+        color: #059669 !important;
+    }
+
+    /* 7. Clean Catalog Toolbar on Mobile */
+    .catalog-toolbar {
+        margin: 8px auto 12px auto !important;
+        gap: 10px !important;
+    }
+    .catalog-heading h2 {
+        font-size: 1.25rem !important;
+    }
+    .catalog-heading p {
+        font-size: 0.78rem !important;
+    }
+    .catalog-sort-select {
+        width: 100% !important;
+        font-size: 0.84rem !important;
+        padding: 8px 12px !important;
+    }
+}
