@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Collections | IKKO DIGITAL</title>
-    <link rel="stylesheet" href="style.css?v=3.1">
+    <link rel="stylesheet" href="style.css?v=3.2">
     <style>
         .collections-container {
             max-width: 1400px;
@@ -241,7 +241,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=36.0"></script>
+    <script src="app-core.js?v=37.0"></script>
     <script>
         let currentType = 'all';
         let sortedProducts = [];
@@ -376,6 +376,7 @@
                         ${badgeHtml}
                         <a href="product.html?id=${p.id}" class="product-card-img-wrapper">
                             <img src="${p.image}" alt="${p.title}" loading="lazy" ${p.localFallbackImage ? `onerror="this.onerror=null;this.src='${p.localFallbackImage}'"` : ''}>
+                            ${Array.isArray(p.videos) && p.videos.length > 0 ? `<span class="card-video-badge">▶ Video</span>` : ''}
                         </a>
                         <div class="product-card-info">
                             <div class="product-card-prices">

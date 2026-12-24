@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IKKO DIGITAL | Global Tech, Home & Travel Deals in USD</title>
-    <link rel="stylesheet" href="style.css?v=3.1">
+    <link rel="stylesheet" href="style.css?v=3.2">
     <!-- Firebase SDKs for fast parallel loading and caching -->
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
@@ -165,7 +165,7 @@
 
     <div id="footer-placeholder"></div>
 
-    <script src="app-core.js?v=36.0"></script>
+    <script src="app-core.js?v=37.0"></script>
     <script>
         let currentTab = 'all';
 
@@ -284,6 +284,7 @@
                         ${badgeHtml}
                         <a href="product.html?id=${p.id}" class="product-card-img-wrapper">
                             <img src="${p.image}" alt="${p.title}" loading="lazy" ${p.localFallbackImage ? `onerror="this.onerror=null;this.src='${p.localFallbackImage}'"` : ''}>
+                            ${Array.isArray(p.videos) && p.videos.length > 0 ? `<span class="card-video-badge">▶ Video</span>` : ''}
                         </a>
                         <div class="product-card-info">
                             <span class="product-card-brand">${brandName}</span>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buy Product | IKKO DIGITAL</title>
-    <link rel="stylesheet" href="style.css?v=3.1">
+    <link rel="stylesheet" href="style.css?v=3.2">
     <!-- Firebase SDKs for fast parallel loading and caching -->
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
@@ -51,7 +51,7 @@
     <div id="footer-placeholder"></div>
 
     <!-- Core Scripts -->
-    <script src="app-core.js?v=36.0"></script>
+    <script src="app-core.js?v=37.0"></script>
     <script>
         let selectedProduct = null;
 
@@ -102,23 +102,74 @@
             return specs;
         }
 
-        // Change PDP main preview image
+        // Change PDP main preview image (pauses any playing product video)
         function changeMainImage(src, element) {
+            closeMainVideo();
             const img = document.getElementById('pdp-large-img');
             if (img) {
                 img.src = src;
+                img.style.display = 'block';
                 img.style.transform = 'scale(1)';
                 img.style.transformOrigin = 'center center';
             }
             document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
-            element.classList.add('active');
+            if (element) element.classList.add('active');
             
-            // Reset zoom state on container
             const container = document.querySelector('.pdp-main-image');
             if (container) {
                 container.isZoomed = false;
                 container.style.cursor = 'zoom-in';
             }
+        }
+
+        // Play Walmart-style Product Video inside the main PDP stage
+        function playMainVideo(videoIdx, element) {
+            if (!selectedProduct || !Array.isArray(selectedProduct.videos) || !selectedProduct.videos[videoIdx]) return;
+            const vidObj = selectedProduct.videos[videoIdx];
+            const img = document.getElementById('pdp-large-img');
+            const stage = document.getElementById('pdp-video-stage');
+            const videoEl = document.getElementById('pdp-main-video');
+            const titleEl = document.getElementById('pdp-video-title');
+            const floatBtn = document.getElementById('pdp-watch-video-pill');
+            const container = document.querySelector('.pdp-main-image');
+
+            if (img) img.style.display = 'none';
+            if (floatBtn) floatBtn.style.display = 'none';
+            if (container) {
+                container.isZoomed = false;
+                container.style.cursor = 'default';
+            }
+            if (titleEl) titleEl.innerText = vidObj.title || 'Product Video';
+            if (stage) stage.style.display = 'flex';
+            if (videoEl) {
+                videoEl.poster = vidObj.poster || selectedProduct.image || '';
+                videoEl.src = vidObj.url;
+                videoEl.load();
+                videoEl.play().catch(() => {});
+            }
+
+            document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            } else {
+                const vThumb = document.getElementById('pdp-video-thumb-' + videoIdx);
+                if (vThumb) vThumb.classList.add('active');
+            }
+        }
+
+        function closeMainVideo() {
+            const stage = document.getElementById('pdp-video-stage');
+            const videoEl = document.getElementById('pdp-main-video');
+            const img = document.getElementById('pdp-large-img');
+            const floatBtn = document.getElementById('pdp-watch-video-pill');
+            if (videoEl) {
+                videoEl.pause();
+                videoEl.removeAttribute('src');
+                videoEl.load();
+            }
+            if (stage) stage.style.display = 'none';
+            if (img) img.style.display = 'block';
+            if (floatBtn) floatBtn.style.display = 'inline-flex';
         }
 
         // Initialize professional product image zoom
@@ -142,12 +193,18 @@
 
             // Desktop Hover Events
             container.addEventListener('mouseenter', () => {
+                const vStage = document.getElementById('pdp-video-stage');
+                if (vStage && vStage.style.display !== 'none') return;
                 if (!container.isZoomed) {
                     img.style.transform = 'scale(2)';
                 }
             });
 
-            container.addEventListener('mousemove', handleMove);
+            container.addEventListener('mousemove', (e) => {
+                const vStage = document.getElementById('pdp-video-stage');
+                if (vStage && vStage.style.display !== 'none') return;
+                handleMove(e);
+            });
 
             container.addEventListener('mouseleave', () => {
                 if (!container.isZoomed) {
@@ -158,6 +215,8 @@
 
             // Click Toggle Event (Mobile tap-to-zoom / Desktop click-to-lock zoom)
             container.addEventListener('click', (e) => {
+                const vStage = document.getElementById('pdp-video-stage');
+                if (vStage && vStage.style.display !== 'none') return;
                 if (e.target !== container && e.target !== img) return;
                 
                 container.isZoomed = !container.isZoomed;
@@ -217,8 +276,9 @@
             
             const specs = selectedProduct.specs && Array.isArray(selectedProduct.specs) && selectedProduct.specs.length > 0 ? selectedProduct.specs : generateSpecs(selectedProduct);
 
-            // Setup gallery images
+            // Setup gallery images & videos
             let galleryImages = selectedProduct.images && selectedProduct.images.length > 0 ? selectedProduct.images : [selectedProduct.image];
+            let productVideos = Array.isArray(selectedProduct.videos) ? selectedProduct.videos : [];
             
             // Build spec table rows
             const specRows = specs.map(s => `
@@ -320,15 +380,37 @@
             }
 
             container.innerHTML = `
-                <!-- Left Image Gallery Column -->
+                <!-- Left Image & Video Gallery Column -->
                 <div class="pdp-images">
                     <div class="pdp-main-image">
-                        <img src="${selectedProduct.image}" id="pdp-large-img" alt="${selectedProduct.title}">
+                        <img src="${selectedProduct.image}" id="pdp-large-img" alt="${selectedProduct.title}" ${selectedProduct.localFallbackImage ? `onerror="this.onerror=null;this.src='${selectedProduct.localFallbackImage}'"` : ''}>
+                        ${productVideos.length > 0 ? `
+                            <button type="button" id="pdp-watch-video-pill" class="pdp-watch-video-pill" onclick="event.stopPropagation(); playMainVideo(0);">
+                                <span class="wv-play-dot">▶</span>
+                                Watch Video${productVideos.length > 1 ? ` (${productVideos.length})` : ''}
+                            </button>
+                            <div id="pdp-video-stage" class="pdp-video-stage" style="display: none;">
+                                <video id="pdp-main-video" controls playsinline preload="metadata"></video>
+                                <div class="pdp-video-bar">
+                                    <span id="pdp-video-title">Product Video</span>
+                                    <button type="button" onclick="event.stopPropagation(); closeMainVideo(); document.querySelector('.pdp-thumb')?.classList.add('active');">✕ Back to Photos</button>
+                                </div>
+                            </div>
+                        ` : ''}
                     </div>
                     <div class="pdp-thumbnails">
                         ${galleryImages.map((img, idx) => `
                             <div class="pdp-thumb ${idx === 0 ? 'active' : ''}" onclick="changeMainImage('${img}', this)">
                                 <img src="${img}" alt="Thumbnail ${idx + 1}">
+                            </div>
+                        `).join('')}
+                        ${productVideos.map((vid, vIdx) => `
+                            <div class="pdp-thumb pdp-video-thumb" id="pdp-video-thumb-${vIdx}" onclick="playMainVideo(${vIdx}, this)" title="${vid.title || 'Play Product Video'}">
+                                <img src="${vid.poster || selectedProduct.image}" alt="Video ${vIdx + 1}">
+                                <span class="pdp-vthumb-overlay">
+                                    <span class="pdp-vthumb-play">▶</span>
+                                    <span class="pdp-vthumb-label">VIDEO</span>
+                                </span>
                             </div>
                         `).join('')}
                     </div>
